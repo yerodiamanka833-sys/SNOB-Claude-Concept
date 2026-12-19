@@ -1,7 +1,17 @@
 "use client";
 import { create } from "zustand";
 
-export type FitCtx = { fitId: string; score: number; personId: string; date: string; approval?: number; intensity?: "supportive" | "honest" | "ruthless" };
+export type FitCtx = {
+  fitId: string;
+  score: number;
+  personId: string;
+  date: string;
+  approval?: number;
+  intensity?: "supportive" | "honest" | "ruthless";
+  /** same seed/variant the feed used, so the full review repeats the headline the user just read */
+  seed?: string;
+  variant?: number;
+};
 
 type UI = {
   capture: boolean;

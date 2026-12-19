@@ -28,7 +28,7 @@ export function FitSheet() {
   const open = !!f;
   const fit = f ? getFit(f.fitId) : null;
   const intensity = f?.intensity ?? "honest";
-  const c = fit && f && f.score ? critique(fit, f.score, intensity, f.personId === ME_ID ? fit.id : f.fitId + f.personId) : null;
+  const c = fit && f && f.score ? critique(fit, f.score, intensity, f.seed ?? (f.personId === ME_ID ? fit.id : f.fitId + f.personId), f.variant ?? 0) : null;
   const who = f ? (f.personId === ME_ID ? name : person(f.personId).name) : "";
   return (
     <Sheet open={open} onClose={() => ui.showFit(null)} height="92%" label="Fit review">
@@ -317,7 +317,8 @@ function AppealStatus() {
   if (!sub?.appeal) return null;
   const a = sub.appeal;
   const progress = Math.min(1, (now - a.startedAt) / 14000);
-  const up = a.humanScore > sub.score;
+  const from = a.originalScore ?? sub.score;
+  const up = a.humanScore > from;
   return (
     <div className="mx-5 mt-6 p-4 bg-bg-2">
       <div className="flex items-center justify-between">
@@ -327,12 +328,12 @@ function AppealStatus() {
       {a.status === "done" ? (
         <div className="flex items-end justify-between mt-3">
           <div>
-            <div className="t-wide text-[17px] uppercase">{up ? "Appeal upheld" : a.humanScore === sub.score ? "Score affirmed" : "Appeal backfired"}</div>
+            <div className="t-wide text-[17px] uppercase">{up ? "Appeal upheld" : a.humanScore === from ? "Score affirmed" : "Appeal backfired"}</div>
             <div className="text-[13px] text-ink-2 mt-1">{up ? "The jury sided with you. Official score amended." : "The jury agreed with SNOB. Or worse."}</div>
           </div>
-          <div className="t-cond text-[40px]">
-            {sub.score}
-            <span className="text-ink-3 text-[24px]"> → </span>
+          <div className="t-cond text-[34px] whitespace-nowrap shrink-0 pl-3">
+            {from}
+            <span className="text-ink-3 text-[20px]"> → </span>
             <span className={up ? "text-flare" : ""}>{a.humanScore}</span>
           </div>
         </div>
@@ -350,7 +351,10 @@ export function AppealSheet() {
   const sub = useSnob((s) => s.submission);
   const startAppeal = useSnob((s) => s.startAppeal);
   if (!sub) return null;
-  const human = Math.max(0, Math.min(100, sub.score + ((hash(sub.fitId + "jury") % 9) - 3)));
+  // Juries are blunt but rarely generous at the top: high scores move less, and nobody gets a 100 on appeal.
+  const h = hash(sub.fitId + "jury");
+  const delta = sub.score >= 90 ? (h % 5) - 2 : (h % 9) - 3;
+  const human = Math.max(0, Math.min(98, sub.score + delta));
   return (
     <Sheet open={ui.appeal} onClose={() => ui.close("appeal")} height="70%" label="Appeal">
       <div className="px-5 pb-10">

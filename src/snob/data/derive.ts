@@ -47,6 +47,12 @@ export type Row = {
   todayScore: number | null;
 };
 
+/** League order: best-three average; ties go to the higher single fit, then to whoever posted more. */
+const r1 = (n: number) => Math.round(n * 10) / 10;
+export function compareRows(a: { avg: number; top: number[]; count: number }, b: { avg: number; top: number[]; count: number }) {
+  return r1(b.avg) - r1(a.avg) || (b.top[0] ?? 0) - (a.top[0] ?? 0) || b.count - a.count;
+}
+
 export function standings(group: Group, sub: Submission | null): Row[] {
   const calc = (includeToday: boolean) =>
     group.members
@@ -56,7 +62,7 @@ export function standings(group: Group, sub: Submission | null): Row[] {
         const t = s.find((x) => x.date === DEMO_DATE);
         return { pid, top: b.top, avg: b.avg, count: s.length, postedToday: !!t, todayScore: t?.score ?? null };
       })
-      .sort((a, b) => b.avg - a.avg || b.count - a.count);
+      .sort(compareRows);
   const prev = calc(false);
   const now = calc(true);
   return now.map((r, i) => ({ ...r, rank: i + 1, prevRank: prev.findIndex((p) => p.pid === r.pid) + 1 }));
@@ -71,8 +77,8 @@ export function neededFor(group: Group, sub: Submission | null): { rank: number;
     const rival = rows.filter((r) => r.pid !== ME_ID)[target - 1];
     if (!rival) continue;
     for (let s = 40; s <= 100; s++) {
-      const b = bestThree([...mine, s]).avg;
-      if (b > rival.avg) {
+      const b = bestThree([...mine, s]);
+      if (compareRows({ avg: b.avg, top: b.top, count: mine.length + 1 }, rival) < 0) {
         if (s <= 98) return { rank: target, need: s, leaderName: person(rival.pid).name.split(" ")[0] };
         break;
       }

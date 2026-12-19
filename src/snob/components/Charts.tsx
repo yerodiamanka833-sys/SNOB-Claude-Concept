@@ -157,15 +157,19 @@ export function DayRange({ days, height = 150 }: { days: { label: string; avg: n
   const pad = { t: 22, b: 22 };
   const ih = height - pad.t - pad.b;
   const y = (v: number) => pad.t + ih - ((Math.max(min, Math.min(max, v)) - min) / (max - min)) * ih;
-  const col = w / days.length;
+  const gutter = 40; // right gutter holds the AVG label so it never collides with a data point
+  const col = (w - gutter) / days.length;
   const top = days.reduce((b, d, i) => (d.avg > days[b].avg ? i : b), 0);
   const overall = days.reduce((a, d) => a + d.avg * d.n, 0) / Math.max(1, days.reduce((a, d) => a + d.n, 0));
   return (
     <div ref={ref} style={{ height }} className="relative">
       <svg width={w} height={height} className="block" role="img" aria-label="Average score by day of week">
-        <line x1={0} x2={w} y1={y(overall)} y2={y(overall)} stroke="var(--ink-3)" strokeDasharray="2 4" />
-        <text x={w} y={y(overall) - 5} textAnchor="end" className="t-label" style={{ fontSize: 8.5, fill: "var(--ink-3)" }}>
-          AVG {overall.toFixed(1)}
+        <line x1={0} x2={w - gutter + 4} y1={y(overall)} y2={y(overall)} stroke="var(--ink-3)" strokeDasharray="2 4" />
+        <text x={w} y={y(overall) - 2} textAnchor="end" className="t-label" style={{ fontSize: 8.5, fill: "var(--ink-3)" }}>
+          AVG
+        </text>
+        <text x={w} y={y(overall) + 9} textAnchor="end" className="t-label" style={{ fontSize: 8.5, fill: "var(--ink-2)" }}>
+          {overall.toFixed(1)}
         </text>
         {days.map((d, i) => {
           const cx = col * i + col / 2;

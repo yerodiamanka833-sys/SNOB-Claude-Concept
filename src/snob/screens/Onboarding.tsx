@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSnob } from "../store";
 import { INTENSITIES, critique, type Intensity } from "../data/critic";
 import { ROLL, TODAY_POSTS } from "../data/world";
@@ -20,7 +20,12 @@ export default function Onboarding() {
     chime();
     set({ onboarded: true, name: name.trim() || "Yero", handle: (name.trim() || "yero").toLowerCase().replace(/[^a-z0-9._]/g, ""), criticDefault: critic });
   };
+  const lastNext = useRef(0);
   const next = () => {
+    // ignore double taps while the outgoing step is still animating out
+    const now = performance.now();
+    if (now - lastNext.current < 450) return;
+    lastNext.current = now;
     tap();
     setStep((s) => s + 1);
   };
@@ -51,7 +56,7 @@ export default function Onboarding() {
         >
           {step === 0 && <Opening onNext={next} />}
           {step === 1 && (
-            <div className="flex-1 flex flex-col" onClick={next}>
+            <div className="flex-1 flex flex-col">
               <div className="flex-1 flex flex-col justify-center">
                 <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 160, damping: 14 }}>
                   <Wordmark size={46} />

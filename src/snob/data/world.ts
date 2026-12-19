@@ -3,7 +3,7 @@
  * Everything is deterministic so the prototype behaves identically on every load.
  * All people, scores and votes are simulated demonstration data.
  */
-import { FITS, type Fit } from "./fits";
+import { FIT, FITS, type Fit } from "./fits";
 import { avg, clamp, hash, rng, round1 } from "../lib/rand";
 import { DEMO_DATE, addDays, dow } from "../lib/time";
 
@@ -216,7 +216,7 @@ const MY_SCORES: Record<string, number> = {
   "2026-11-04": 71, "2026-11-05": 76, "2026-11-06": 74, "2026-11-07": 86, "2026-11-09": 72, "2026-11-10": 78,
   "2026-11-11": 69, "2026-11-12": 80, "2026-11-13": 77, "2026-11-14": 89, "2026-11-16": 75, "2026-11-17": 81,
   "2026-11-18": 79, "2026-11-19": 83, "2026-11-20": 76, "2026-11-21": 91, "2026-11-23": 81, "2026-11-24": 84,
-  "2026-11-25": 82, "2026-11-27": 76, "2026-11-28": 90, "2026-11-30": 83, "2026-12-01": 86, "2026-12-02": 85,
+  "2026-11-25": 82, "2026-11-27": 75, "2026-11-28": 90, "2026-11-30": 83, "2026-12-01": 86, "2026-12-02": 85,
   "2026-12-04": 88, "2026-12-05": 96, "2026-12-06": 87, "2026-12-08": 82, "2026-12-09": 86, "2026-12-10": 91,
   "2026-12-11": 89, "2026-12-12": 93, "2026-12-13": 84, "2026-12-14": 81, "2026-12-15": 74, "2026-12-16": 77,
   "2026-12-17": 88, "2026-12-18": 84,
@@ -225,12 +225,31 @@ const APPROVAL_OVERRIDES: Record<string, number> = { "2026-12-08": 84, "2026-12-
 
 const historyPoolAvoid = new Set<string>([...ROLL, ...DECK.map((d) => d.fitId)].map((x) => (typeof x === "string" ? x : x.id)));
 const useCount: Record<string, number> = {};
+/** Week 50's recap story: four different jackets/coats, each scoring higher than the last. */
+export const OUTERWEAR_STREAK = ["2026-12-08", "2026-12-09", "2026-12-11", "2026-12-12"];
+export const outerwearOf = (f: Fit) => f.garments.find((g) => /blazer|jacket|coat/i.test(g.label))?.label ?? null;
+// The streak dates are allocated first (four distinct jackets), and those looks are then reserved.
+const streakFits: Record<string, string> = {};
+const reserved = new Set<string>();
+for (const date of OUTERWEAR_STREAK) {
+  const score = MY_SCORES[date];
+  const pool = FITS.filter((f) => !historyPoolAvoid.has(f.id) && !reserved.has(f.id) && outerwearOf(f));
+  const pickF = pool.sort((a, b) => Math.abs(a.suggestedScore - score) - Math.abs(b.suggestedScore - score))[0];
+  if (pickF) {
+    streakFits[date] = pickF.id;
+    reserved.add(pickF.id);
+  }
+}
 export const MY_HISTORY: HistoryEntry[] = Object.entries(MY_SCORES).map(([date, score]) => {
   // Prefer outfits that fit "your" style and haven't been worn much
   let best: Fit = FITS[0];
   let bestCost = Infinity;
   for (const f of FITS) {
-    if (historyPoolAvoid.has(f.id)) continue;
+    if (streakFits[date]) {
+      best = FIT[streakFits[date]];
+      break;
+    }
+    if (historyPoolAvoid.has(f.id) || reserved.has(f.id)) continue;
     let cost = Math.abs(f.suggestedScore - score) * 1.2 + (useCount[f.id] ?? 0) * 7;
     cost -= f.styleTags.filter((t) => ["tailored", "minimal", "neutral", "outerwear", "layered", "monochrome", "preppy"].includes(t)).length * 1.5;
     cost += (hash(date + f.id) % 100) / 50;
@@ -245,7 +264,7 @@ export const MY_HISTORY: HistoryEntry[] = Object.entries(MY_SCORES).map(([date, 
     date,
     fitId: best.id,
     score,
-    approval: APPROVAL_OVERRIDES[date] ?? clamp(Math.round(52 + (score - 70) * 1.05 + (r() - 0.5) * 16), 30, 95),
+    approval: APPROVAL_OVERRIDES[date] ?? clamp(Math.round(57 + (score - 70) * 1.05 + (r() - 0.5) * 16), 30, 95),
     votes: 30 + Math.floor(r() * 140),
     prediction: clamp(Math.round(score + (r() - 0.45) * 12), 40, 99),
   };
@@ -349,7 +368,7 @@ export const SEED_GROUPS: Group[] = [
       { week: 45, personId: "jordan", avg: 86.0 },
       { week: 44, personId: "maya", avg: 92.7 },
       { week: 43, personId: "priya", avg: 88.3 },
-      { week: 42, personId: ME_ID, avg: 87.3 },
+      { week: 42, personId: "theo", avg: 86.7 },
       { week: 41, personId: "maya", avg: 89.7 },
     ],
     records: [

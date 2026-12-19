@@ -85,7 +85,7 @@ const LINES: Record<string, Record<Intensity, string[]>> = {
     honest: [
       "You dress like your favorite restaurant has stopped accepting reservations.",
       "One small edit away from being a problem for your friends.",
-      "Quietly expensive. Loudly correct.",
+      "Quietly considered. Loudly correct.",
       "Confident, considered, and only slightly smug about it.",
     ],
     supportive: [
@@ -224,9 +224,11 @@ export type Critique = {
   cats: Cats;
 };
 
-export function critique(fit: Fit, score: number, intensity: Intensity, seed = fit.id): Critique {
+/** `variant` offsets the line choice so neighbouring posts in a feed never repeat a headline. */
+export function critique(fit: Fit, score: number, intensity: Intensity, seed = fit.id, variant = 0): Critique {
   const tier = tierFor(score);
-  const headline = pick(LINES[tier.id][intensity], seed + intensity + tier.id).replace("{s}", String(score));
+  const bank = LINES[tier.id][intensity];
+  const headline = bank[(hash(seed + intensity + tier.id) + variant) % bank.length].replace("{s}", String(score));
   const standout = fit.standout || "the confidence of the palette";
   const weakness = fit.weakness || "the proportions between top and bottom";
   let carried = cap(end(standout));
@@ -257,7 +259,7 @@ export const PROCESSING_LINES = [
   "Identifying garments…",
   "Measuring trouser break to the millimeter",
   "Checking if the shoes were a choice",
-  "Pretending to understand quiet luxury",
+  "Pretending to understand barrel-leg jeans",
   "Consulting the group chat",
   "Comparing against 41,208 Chicagoans",
   "Drafting something mean. Deleting it.",

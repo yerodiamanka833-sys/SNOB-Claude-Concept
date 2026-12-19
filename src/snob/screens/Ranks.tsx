@@ -206,7 +206,7 @@ function League({ g }: { g: Group }) {
               );
             })}
             <p className="t-label text-ink-3 mt-3 leading-relaxed" style={{ fontSize: 9.5 }}>
-              Your best three official fits of the week count · provisional until Sunday · tap anyone for head-to-head
+              Your best three official fits of the week count · ties go to the best single fit · provisional until Sunday · tap anyone for head-to-head
             </p>
           </div>
 

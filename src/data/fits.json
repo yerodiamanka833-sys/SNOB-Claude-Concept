@@ -1,0 +1,4461 @@
+[
+  {
+    "id": "f01",
+    "src": "/fits/f01.webp",
+    "thumb": "/fits/thumbs/f01.webp",
+    "cutout": "/fits/cutouts/f01.webp",
+    "w": 422,
+    "h": 680,
+    "palette": [
+      "#17111f",
+      "#423345",
+      "#8e7258",
+      "#dfd0c1"
+    ],
+    "garments": [
+      {
+        "label": "check blazer",
+        "detail": "check · waist-length",
+        "box": [
+          0.237,
+          0.0,
+          0.609,
+          0.1691
+        ]
+      },
+      {
+        "label": "shirt",
+        "detail": "stripe · loose fit",
+        "box": [
+          0.2014,
+          0.0,
+          0.6611,
+          0.3559
+        ]
+      },
+      {
+        "label": "plaid skirt",
+        "detail": "check · A-line · below the knee",
+        "box": [
+          0.218,
+          0.0559,
+          0.628,
+          0.5265
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.1374,
+          0.2309,
+          0.4882,
+          0.3221
+        ]
+      },
+      {
+        "label": "lace-up heels",
+        "detail": "",
+        "box": [
+          0.2275,
+          0.7397,
+          0.609,
+          0.2353
+        ]
+      },
+      {
+        "label": "fishnet tights",
+        "detail": "",
+        "box": [
+          0.2393,
+          0.5574,
+          0.6043,
+          0.4147
+        ]
+      }
+    ],
+    "description": "Check blazer, striped shirt, purple plaid midi skirt, fishnet tights, yellow lace-up heels, green-and-red top-handle bag",
+    "styleTags": [
+      "preppy",
+      "print",
+      "color",
+      "layered"
+    ],
+    "standout": "plaid, stripes and fishnet layered with total confidence",
+    "weakness": "the logo bag edges toward overkill",
+    "quality": 5,
+    "suggestedScore": 96,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "feaf57ce6d6018c613fc1e6646eb8d61.jpg",
+      "flickr": "https://www.pexels.com",
+      "license": "pexels"
+    },
+    "fix": "Swap the logo bag for a plain black top-handle to let the prints breathe",
+    "destination": "Fashion week, photographed twice before reaching the venue",
+    "standoutIdx": 2,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f02",
+    "src": "/fits/f02.webp",
+    "thumb": "/fits/thumbs/f02.webp",
+    "cutout": "/fits/cutouts/f02.webp",
+    "w": 448,
+    "h": 724,
+    "palette": [
+      "#4f3b3f",
+      "#7d725c",
+      "#efcbac",
+      "#25191b"
+    ],
+    "garments": [
+      {
+        "label": "satin shell top",
+        "detail": "waist-length",
+        "box": [
+          0.317,
+          0.0,
+          0.4085,
+          0.2431
+        ]
+      },
+      {
+        "label": "sequin skirt",
+        "detail": "geometric · mini · sequinned",
+        "box": [
+          0.2746,
+          0.2238,
+          0.3884,
+          0.2528
+        ]
+      },
+      {
+        "label": "platform peep-toes",
+        "detail": "",
+        "box": [
+          0.4174,
+          0.8135,
+          0.2076,
+          0.1616
+        ]
+      }
+    ],
+    "description": "Navy satin shell top, geometric sequin mini skirt, statement necklace, teal platform peep-toes",
+    "styleTags": [
+      "print",
+      "color"
+    ],
+    "standout": "the geometric sequin skirt",
+    "weakness": "teal platforms clash with the skirt's palette",
+    "quality": 2,
+    "suggestedScore": 54,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "d2eb58326f2ae516be70ba3132c4fd59.jpg",
+      "flickr": "http://farm9.staticflickr.com/8373/8569308688_56a7d76095_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the teal platforms for nude block-heel sandals",
+    "destination": "A school talent show, as the emcee",
+    "standoutIdx": 1,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f03",
+    "src": "/fits/f03.webp",
+    "thumb": "/fits/thumbs/f03.webp",
+    "cutout": "/fits/cutouts/f03.webp",
+    "w": 380,
+    "h": 614,
+    "palette": [
+      "#d6d3d0",
+      "#f2eeeb",
+      "#bab6b4",
+      "#999390"
+    ],
+    "garments": [
+      {
+        "label": "top",
+        "detail": "slim fit · waist-length",
+        "box": [
+          0.2474,
+          0.0,
+          0.5053,
+          0.1971
+        ]
+      },
+      {
+        "label": "lace pencil skirt",
+        "detail": "hobble · abstract · pencil",
+        "box": [
+          0.2842,
+          0.1906,
+          0.4237,
+          0.4967
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.6842,
+          0.4218,
+          0.0605,
+          0.1906
+        ]
+      },
+      {
+        "label": "slingback heels",
+        "detail": "",
+        "box": [
+          0.3158,
+          0.8257,
+          0.2632,
+          0.1498
+        ]
+      }
+    ],
+    "description": "Silver metallic short-sleeve top with white band, grey lace pencil skirt, black slingbacks, black clutch",
+    "styleTags": [
+      "neutral",
+      "romantic",
+      "minimal"
+    ],
+    "standout": "the lace pencil skirt's below-knee length",
+    "weakness": "the white band reads slightly costume-like",
+    "quality": 4,
+    "suggestedScore": 82,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "3109762baa95cfc50b5a454db19d4143.jpg",
+      "flickr": "http://farm6.staticflickr.com/5679/20531571802_5cc809d301_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the banded top for a fitted silver knit",
+    "destination": "A fashion-week launch party, dressed by the sponsor",
+    "standoutIdx": 1,
+    "weaknessIdx": 0
+  },
+  {
+    "id": "f04",
+    "src": "/fits/f04.webp",
+    "thumb": "/fits/thumbs/f04.webp",
+    "cutout": "/fits/cutouts/f04.webp",
+    "w": 544,
+    "h": 877,
+    "palette": [
+      "#145160",
+      "#9a9897",
+      "#5c4d3d",
+      "#33a4bc"
+    ],
+    "garments": [
+      {
+        "label": "swing dress",
+        "detail": "balloon · mini · gathered",
+        "box": [
+          0.1783,
+          0.0,
+          0.6434,
+          0.5564
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.4963,
+          0.0,
+          0.1838,
+          0.3729
+        ]
+      },
+      {
+        "label": "platform sandals",
+        "detail": "",
+        "box": [
+          0.3805,
+          0.829,
+          0.3327,
+          0.1471
+        ]
+      },
+      {
+        "label": "belt",
+        "detail": "",
+        "box": [
+          0.1783,
+          0.138,
+          0.2739,
+          0.1129
+        ]
+      }
+    ],
+    "description": "Teal swing dress with sash, white drawstring tote, tan wooden platform sandals, crossing the street",
+    "styleTags": [
+      "color",
+      "dress"
+    ],
+    "standout": "the teal dress swinging mid-stride",
+    "weakness": "the wooden platforms are clunky",
+    "quality": 3,
+    "suggestedScore": 76,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "a4f806e6b45ed0ac339db298ee287b44.jpg",
+      "flickr": "https://farm5.staticflickr.com/4026/4622699078_bee355f675_o.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the clunky platforms for tan leather slides",
+    "destination": "Lunch break, walking faster than the taxis",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f05",
+    "src": "/fits/f05.webp",
+    "thumb": "/fits/thumbs/f05.webp",
+    "cutout": "/fits/cutouts/f05.webp",
+    "w": 277,
+    "h": 418,
+    "palette": [
+      "#272633",
+      "#121114",
+      "#9aabc0",
+      "#464d5d"
+    ],
+    "garments": [
+      {
+        "label": "trench coat",
+        "detail": "single-breasted · knee-length",
+        "box": [
+          0.1155,
+          0.0,
+          0.7942,
+          0.61
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "slim fit · full-length · washed",
+        "box": [
+          0.1516,
+          0.5455,
+          0.3899,
+          0.3445
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.6498,
+          0.0431,
+          0.278,
+          0.2775
+        ]
+      },
+      {
+        "label": "white sneakers",
+        "detail": "",
+        "box": [
+          0.0722,
+          0.8397,
+          0.4188,
+          0.1364
+        ]
+      },
+      {
+        "label": "belt",
+        "detail": "",
+        "box": [
+          0.4332,
+          0.1579,
+          0.2491,
+          0.1053
+        ]
+      }
+    ],
+    "description": "Navy belted trench coat, light-wash cuffed skinny jeans, white low-top sneakers, mid-stride",
+    "styleTags": [
+      "outerwear",
+      "denim",
+      "preppy"
+    ],
+    "standout": "the navy trench over light denim",
+    "weakness": "the cuffed jeans end a little short",
+    "quality": 4,
+    "suggestedScore": 78,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "fa8cbbf127e163a2f512399049509d90.jpg",
+      "flickr": "http://farm1.staticflickr.com/886/41667969584_2521efea4f_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Let the jeans break at the ankle or switch to straight-leg",
+    "destination": "Errands that will definitely include a pastry",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f06",
+    "src": "/fits/f06.webp",
+    "thumb": "/fits/thumbs/f06.webp",
+    "cutout": "/fits/cutouts/f06.webp",
+    "w": 433,
+    "h": 700,
+    "palette": [
+      "#c78151",
+      "#cead88",
+      "#8f5532",
+      "#23281d"
+    ],
+    "garments": [
+      {
+        "label": "bomber jacket",
+        "detail": "zip-up · waist-length",
+        "box": [
+          0.1155,
+          0.0,
+          0.7691,
+          0.4786
+        ]
+      },
+      {
+        "label": "crop top",
+        "detail": "abstract · slim fit",
+        "box": [
+          0.3464,
+          0.0,
+          0.3464,
+          0.2129
+        ]
+      },
+      {
+        "label": "shorts",
+        "detail": "abstract · printed",
+        "box": [
+          0.2679,
+          0.2229,
+          0.5427,
+          0.32
+        ]
+      },
+      {
+        "label": "white sneakers",
+        "detail": "",
+        "box": [
+          0.3695,
+          0.78,
+          0.2702,
+          0.2186
+        ]
+      }
+    ],
+    "description": "Tan bomber jacket over a green-and-pink abstract-print crop top and matching shorts, white sneakers",
+    "styleTags": [
+      "print",
+      "streetwear",
+      "color"
+    ],
+    "standout": "the matching abstract-print set",
+    "weakness": "the tan bomber dulls the bright print",
+    "quality": 3,
+    "suggestedScore": 73,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "5ada94993430e73f1e6967d5ce2aecad.jpg",
+      "flickr": "https://unsplash.com",
+      "license": "unsplash"
+    },
+    "fix": "Swap the tan bomber for an oversized white shirt worn open",
+    "destination": "A day festival, arriving early for the merch tent",
+    "standoutIdx": 2,
+    "weaknessIdx": 0
+  },
+  {
+    "id": "f07",
+    "src": "/fits/f07.webp",
+    "thumb": "/fits/thumbs/f07.webp",
+    "cutout": "/fits/cutouts/f07.webp",
+    "w": 434,
+    "h": 701,
+    "palette": [
+      "#323132",
+      "#bab5c6",
+      "#a6a0b7",
+      "#4b4546"
+    ],
+    "garments": [
+      {
+        "label": "t-shirt",
+        "detail": "waist-length · printed",
+        "box": [
+          0.4124,
+          0.0,
+          0.3502,
+          0.3524
+        ]
+      },
+      {
+        "label": "skinny jeans",
+        "detail": "slim fit · full-length · low-rise",
+        "box": [
+          0.2212,
+          0.3224,
+          0.5576,
+          0.5021
+        ]
+      },
+      {
+        "label": "combat boots",
+        "detail": "",
+        "box": [
+          0.3272,
+          0.7133,
+          0.3111,
+          0.2625
+        ]
+      }
+    ],
+    "description": "Lavender-grey burnout V-neck tee, black skinny jeans, black lace-up combat boots",
+    "styleTags": [
+      "minimal",
+      "edgy"
+    ],
+    "standout": "the combat boots give the basics attitude",
+    "weakness": "the washed-out tee looks tired",
+    "quality": 3,
+    "suggestedScore": 71,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "43778dff8bac7d13784527fdba344468.jpg",
+      "flickr": "https://farm9.staticflickr.com/8204/8225520732_afcef06be8_o.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the faded tee for a crisp white or heavyweight grey tee",
+    "destination": "A record store, then nowhere in particular",
+    "standoutIdx": 2,
+    "weaknessIdx": 0
+  },
+  {
+    "id": "f08",
+    "src": "/fits/f08.webp",
+    "thumb": "/fits/thumbs/f08.webp",
+    "cutout": "/fits/cutouts/f08.webp",
+    "w": 456,
+    "h": 735,
+    "palette": [
+      "#151415",
+      "#1c1c1d",
+      "#232325",
+      "#373434"
+    ],
+    "garments": [
+      {
+        "label": "top",
+        "detail": "waist-length · gathered",
+        "box": [
+          0.3311,
+          0.0,
+          0.432,
+          0.3238
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "slim fit · washed",
+        "box": [
+          0.3224,
+          0.2898,
+          0.3947,
+          0.2558
+        ]
+      },
+      {
+        "label": "knee-high boots",
+        "detail": "",
+        "box": [
+          0.2368,
+          0.4939,
+          0.3947,
+          0.4816
+        ]
+      }
+    ],
+    "description": "Black sleeveless draped top, black skinny jeans, black leather knee-high boots worn over the jeans",
+    "styleTags": [
+      "monochrome",
+      "edgy",
+      "minimal"
+    ],
+    "standout": "tall leather boots over black denim",
+    "weakness": "all-black with no texture reads flat",
+    "quality": 3,
+    "suggestedScore": 72,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "86184f05dab0caa5e96ab1db699e91e7.jpg",
+      "flickr": "http://farm9.staticflickr.com/8256/8674154219_2d3d241e01_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Add a textured black blazer or metallic belt to break it up",
+    "destination": "A rock-doc screening, out the door at the credits",
+    "standoutIdx": 2,
+    "weaknessIdx": 0
+  },
+  {
+    "id": "f09",
+    "src": "/fits/f09.webp",
+    "thumb": "/fits/thumbs/f09.webp",
+    "cutout": "/fits/cutouts/f09.webp",
+    "w": 395,
+    "h": 637,
+    "palette": [
+      "#ffffff",
+      "#656986",
+      "#45411a",
+      "#9896a7"
+    ],
+    "garments": [
+      {
+        "label": "shift dress",
+        "detail": "tent · knee-length",
+        "box": [
+          0.2456,
+          0.0,
+          0.4532,
+          0.5856
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.1924,
+          0.303,
+          0.1342,
+          0.2025
+        ]
+      },
+      {
+        "label": "platform heels",
+        "detail": "",
+        "box": [
+          0.3671,
+          0.8163,
+          0.4405,
+          0.1586
+        ]
+      }
+    ],
+    "description": "White scalloped-hem shift dress, lime green shoulder bag, snakeskin platform heels, mid-stride",
+    "styleTags": [
+      "minimal",
+      "dress",
+      "color"
+    ],
+    "standout": "the scalloped hem on a crisp white shift",
+    "weakness": "the snakeskin platforms fight the clean white",
+    "quality": 3,
+    "suggestedScore": 72,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "68d6747a3e74f059dddb6d75f624f21c.jpg",
+      "flickr": "https://farm5.staticflickr.com/4124/4832182752_56e0887a5c_o.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the platforms for tan block heels and keep the lime bag",
+    "destination": "A lunch reservation they're already ten minutes late for",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f10",
+    "src": "/fits/f10.webp",
+    "thumb": "/fits/thumbs/f10.webp",
+    "cutout": "/fits/cutouts/f10.webp",
+    "w": 456,
+    "h": 734,
+    "palette": [
+      "#aba888",
+      "#06090b",
+      "#4c5457",
+      "#2c383d"
+    ],
+    "garments": [
+      {
+        "label": "long coat",
+        "detail": "loose fit · midi",
+        "box": [
+          0.1601,
+          0.0,
+          0.6798,
+          0.6608
+        ]
+      },
+      {
+        "label": "mini dress",
+        "detail": "tent · mini · drop waist",
+        "box": [
+          0.2259,
+          0.0,
+          0.3925,
+          0.4428
+        ]
+      },
+      {
+        "label": "ankle boots",
+        "detail": "",
+        "box": [
+          0.2193,
+          0.7575,
+          0.3202,
+          0.218
+        ]
+      },
+      {
+        "label": "tights",
+        "detail": "",
+        "box": [
+          0.2434,
+          0.406,
+          0.3268,
+          0.3951
+        ]
+      }
+    ],
+    "description": "Long black coat with printed satin lining over a sage textured mini dress, grey tights, black ankle boots",
+    "styleTags": [
+      "outerwear",
+      "layered",
+      "vintage"
+    ],
+    "standout": "the satin-lined coat over the textured sage dress",
+    "weakness": "grey tights mute the sage",
+    "quality": 4,
+    "suggestedScore": 81,
+    "season": "winter",
+    "nc": false,
+    "source": {
+      "file": "8cca49fbcf6adea78b6fe875c06edf48.jpg",
+      "flickr": "http://farm5.staticflickr.com/4095/4942436823_1a7a19de37_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the grey tights for black to sharpen the contrast",
+    "destination": "A late dinner party in a fourth-floor walk-up",
+    "standoutIdx": 0,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f11",
+    "src": "/fits/f11.webp",
+    "thumb": "/fits/thumbs/f11.webp",
+    "cutout": "/fits/cutouts/f11.webp",
+    "w": 406,
+    "h": 656,
+    "palette": [
+      "#000000",
+      "#130a09",
+      "#302220",
+      "#5c4441"
+    ],
+    "garments": [
+      {
+        "label": "mini dress",
+        "detail": "A-line · above the knee · slit",
+        "box": [
+          0.1281,
+          0.0,
+          0.5813,
+          0.5518
+        ]
+      },
+      {
+        "label": "strappy sandals",
+        "detail": "",
+        "box": [
+          0.1379,
+          0.8598,
+          0.734,
+          0.1159
+        ]
+      }
+    ],
+    "description": "Black off-shoulder bodycon mini dress with side slit and black strappy kitten-heel sandals",
+    "styleTags": [
+      "minimal",
+      "monochrome",
+      "dress"
+    ],
+    "standout": "the clean off-shoulder line in black",
+    "weakness": "kitten-heel sandals feel slightly dated here",
+    "quality": 3,
+    "suggestedScore": 73,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "4cf0603ca0e51e4ea465b2b9d5eea307.jpg",
+      "flickr": "http://farm3.staticflickr.com/2338/2145713830_7a7a48ee0a_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the kitten heels for minimal black block-heel sandals",
+    "destination": "Dinner on a cobblestone street, table outside",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f12",
+    "src": "/fits/f12.webp",
+    "thumb": "/fits/thumbs/f12.webp",
+    "cutout": "/fits/cutouts/f12.webp",
+    "w": 470,
+    "h": 822,
+    "palette": [
+      "#151312",
+      "#393030",
+      "#cabfbf",
+      "#736464"
+    ],
+    "garments": [
+      {
+        "label": "peplum top",
+        "detail": "slim fit · waist-length",
+        "box": [
+          0.2085,
+          0.0,
+          0.5106,
+          0.2993
+        ]
+      },
+      {
+        "label": "striped pencil skirt",
+        "detail": "stripe · pencil",
+        "box": [
+          0.2,
+          0.2774,
+          0.4426,
+          0.236
+        ]
+      },
+      {
+        "label": "tote",
+        "detail": "",
+        "box": [
+          0.1766,
+          0.3771,
+          0.4681,
+          0.3309
+        ]
+      },
+      {
+        "label": "platform Mary Janes",
+        "detail": "",
+        "box": [
+          0.2468,
+          0.837,
+          0.5468,
+          0.1387
+        ]
+      },
+      {
+        "label": "belt",
+        "detail": "",
+        "box": [
+          0.3128,
+          0.174,
+          0.3021,
+          0.028
+        ]
+      }
+    ],
+    "description": "Black peplum top with skinny red belt, black-and-white striped pencil skirt, black studded tote, platform Mary Janes",
+    "styleTags": [
+      "monochrome",
+      "print"
+    ],
+    "standout": "the bold stripes of the pencil skirt",
+    "weakness": "the peplum, belt and studded tote all compete",
+    "quality": 2,
+    "suggestedScore": 55,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "466e69961de78100fddae84c64fbf542.jpg",
+      "flickr": "http://farm9.staticflickr.com/8326/8080171234_55b726b684_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Lose the peplum: tuck in a plain black tee and drop the belt",
+    "destination": "An office party that started at four sharp",
+    "standoutIdx": 1,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f13",
+    "src": "/fits/f13.webp",
+    "thumb": "/fits/thumbs/f13.webp",
+    "cutout": "/fits/cutouts/f13.webp",
+    "w": 454,
+    "h": 733,
+    "palette": [
+      "#f7314d",
+      "#f1b6a4",
+      "#8f1f2b",
+      "#b67b6b"
+    ],
+    "garments": [
+      {
+        "label": "striped blouse",
+        "detail": "stripe · ruched",
+        "box": [
+          0.2181,
+          0.0,
+          0.5639,
+          0.3765
+        ]
+      },
+      {
+        "label": "pleated trousers",
+        "detail": "peg · full-length · pleated",
+        "box": [
+          0.3106,
+          0.1951,
+          0.3943,
+          0.6903
+        ]
+      },
+      {
+        "label": "platform pumps",
+        "detail": "",
+        "box": [
+          0.4692,
+          0.8172,
+          0.2159,
+          0.1583
+        ]
+      }
+    ],
+    "description": "Striped blouse with ruffled collar, coral high-waisted pleated trousers, black platform pumps",
+    "styleTags": [
+      "color",
+      "preppy",
+      "vintage"
+    ],
+    "standout": "the coral trousers' high waist and pleats",
+    "weakness": "the black platforms feel heavy below the coral",
+    "quality": 4,
+    "suggestedScore": 80,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "eb920929bad2610918b0ca9e8236d058.jpg",
+      "flickr": "http://farm8.staticflickr.com/7008/6736931023_3a3958d101_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the platforms for nude pointed pumps to lengthen the leg",
+    "destination": "A fashion-school graduation show, front row",
+    "standoutIdx": 1,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f14",
+    "src": "/fits/f14.webp",
+    "thumb": "/fits/thumbs/f14.webp",
+    "cutout": "/fits/cutouts/f14.webp",
+    "w": 443,
+    "h": 713,
+    "palette": [
+      "#1a1919",
+      "#b7a088",
+      "#a48b74",
+      "#8a725d"
+    ],
+    "garments": [
+      {
+        "label": "tweed blazer",
+        "detail": "slim fit · single-breasted · waist-length",
+        "box": [
+          0.158,
+          0.0,
+          0.684,
+          0.4292
+        ]
+      },
+      {
+        "label": "waistcoat",
+        "detail": "slim fit · waist-length",
+        "box": [
+          0.3679,
+          0.0,
+          0.2054,
+          0.3829
+        ]
+      },
+      {
+        "label": "shirt",
+        "detail": "plain",
+        "box": [
+          0.2235,
+          0.0,
+          0.4808,
+          0.4039
+        ]
+      },
+      {
+        "label": "trousers",
+        "detail": "full-length",
+        "box": [
+          0.246,
+          0.359,
+          0.4176,
+          0.5259
+        ]
+      },
+      {
+        "label": "tie",
+        "detail": "",
+        "box": [
+          0.447,
+          0.0,
+          0.0722,
+          0.1164
+        ]
+      },
+      {
+        "label": "horsebit loafers",
+        "detail": "",
+        "box": [
+          0.2009,
+          0.8612,
+          0.3679,
+          0.115
+        ]
+      }
+    ],
+    "description": "Tan tweed blazer and waistcoat, white shirt, skinny knit tie, pocket square, black trousers, horsebit loafers",
+    "styleTags": [
+      "tailored",
+      "preppy",
+      "layered",
+      "vintage"
+    ],
+    "standout": "the tweed waistcoat with a pocket square",
+    "weakness": "black trousers break up the tweed",
+    "quality": 5,
+    "suggestedScore": 91,
+    "season": "winter",
+    "nc": false,
+    "source": {
+      "file": "62c2a58de9a97c754cde718fb409402e.jpg",
+      "flickr": "http://farm1.staticflickr.com/497/19435980441_dcc83e9cf4_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the black trousers for charcoal flannel to soften the contrast",
+    "destination": "A literary premiere, quoting the book loudly",
+    "standoutIdx": 1,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f15",
+    "src": "/fits/f15.webp",
+    "thumb": "/fits/thumbs/f15.webp",
+    "cutout": "/fits/cutouts/f15.webp",
+    "w": 463,
+    "h": 745,
+    "palette": [
+      "#21466b",
+      "#122c45",
+      "#286b9c",
+      "#6a8bb3"
+    ],
+    "garments": [
+      {
+        "label": "striped top",
+        "detail": "sailor · stripe · loose fit",
+        "box": [
+          0.3348,
+          0.0,
+          0.4017,
+          0.204
+        ]
+      },
+      {
+        "label": "pleated skirt",
+        "detail": "bell · midi · pleated",
+        "box": [
+          0.2635,
+          0.1758,
+          0.406,
+          0.5919
+        ]
+      },
+      {
+        "label": "lace-up boots",
+        "detail": "",
+        "box": [
+          0.3413,
+          0.7503,
+          0.3758,
+          0.2336
+        ]
+      },
+      {
+        "label": "socks",
+        "detail": "",
+        "box": [
+          0.5335,
+          0.753,
+          0.108,
+          0.0591
+        ]
+      }
+    ],
+    "description": "Navy-and-white striped top, teal pleated midi skirt, printed teal scarf, black lace-up ankle boots",
+    "styleTags": [
+      "vintage",
+      "romantic",
+      "color"
+    ],
+    "standout": "the teal pleated midi swinging over lace-up boots",
+    "weakness": "the busy stripe fights the skirt's sheen",
+    "quality": 4,
+    "suggestedScore": 83,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "09524f427576768e445b55a1975b9d7f.jpg",
+      "flickr": "http://farm5.staticflickr.com/4535/24717822068_dfecef9e26_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the striped top for a fitted navy knit to calm it down",
+    "destination": "A vintage bookshop, then tea from a real pot",
+    "standoutIdx": 1,
+    "weaknessIdx": 0
+  },
+  {
+    "id": "f16",
+    "src": "/fits/f16.webp",
+    "thumb": "/fits/thumbs/f16.webp",
+    "cutout": "/fits/cutouts/f16.webp",
+    "w": 394,
+    "h": 636,
+    "palette": [
+      "#d3d6ca",
+      "#3b5165",
+      "#293b4f",
+      "#98b9bc"
+    ],
+    "garments": [
+      {
+        "label": "leather jacket",
+        "detail": "loose fit · zip-up · waist-length",
+        "box": [
+          0.2513,
+          0.0,
+          0.5914,
+          0.3821
+        ]
+      },
+      {
+        "label": "tank top",
+        "detail": "waist-length",
+        "box": [
+          0.3426,
+          0.0833,
+          0.3249,
+          0.316
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "loose fit · full-length · washed",
+        "box": [
+          0.2335,
+          0.3726,
+          0.4822,
+          0.4638
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.1574,
+          0.0,
+          0.3071,
+          0.4418
+        ]
+      },
+      {
+        "label": "strappy sandals",
+        "detail": "",
+        "box": [
+          0.264,
+          0.8145,
+          0.3528,
+          0.1824
+        ]
+      }
+    ],
+    "description": "Black draped leather jacket, sage tank, heavily ripped light-wash boyfriend jeans, black strappy sandals",
+    "styleTags": [
+      "edgy",
+      "denim",
+      "layered"
+    ],
+    "standout": "the draped leather jacket",
+    "weakness": "shredded jeans with strappy sandals feel unresolved",
+    "quality": 2,
+    "suggestedScore": 61,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "c20cd495aea72107c49299e4f957ef2b.jpg",
+      "flickr": "https://www.pexels.com",
+      "license": "pexels"
+    },
+    "fix": "Swap the strappy sandals for black ankle boots",
+    "destination": "A brewery patio, claiming the corner table",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f17",
+    "src": "/fits/f17.webp",
+    "thumb": "/fits/thumbs/f17.webp",
+    "cutout": null,
+    "w": 287,
+    "h": 464,
+    "palette": [
+      "#171810",
+      "#2d241c",
+      "#908f8f",
+      "#4d3d33"
+    ],
+    "garments": [
+      {
+        "label": "camp shirt",
+        "detail": "fair isle · hip-length",
+        "box": [
+          0.1777,
+          0.0,
+          0.6446,
+          0.4655
+        ]
+      },
+      {
+        "label": "t-shirt",
+        "detail": "waist-length",
+        "box": [
+          0.3693,
+          0.0065,
+          0.23,
+          0.4203
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "full-length",
+        "box": [
+          0.2892,
+          0.4203,
+          0.453,
+          0.5022
+        ]
+      },
+      {
+        "label": "boots",
+        "detail": "",
+        "box": [
+          0.2544,
+          0.9116,
+          0.554,
+          0.0862
+        ]
+      }
+    ],
+    "description": "Brown printed camp shirt worn open over a grey V-neck tee, black jeans, sunglasses hooked on",
+    "styleTags": [
+      "layered",
+      "vintage"
+    ],
+    "standout": "the open printed camp shirt over grey",
+    "weakness": "black jeans feel heavy under the shirt",
+    "quality": 3,
+    "suggestedScore": 72,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "b2686172341f1d7a8b36b72194aad82e.jpg",
+      "flickr": "https://unsplash.com",
+      "license": "unsplash"
+    },
+    "fix": "Swap the black jeans for olive chinos rolled at the ankle",
+    "destination": "A countryside wedding, as the cool cousin",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f18",
+    "src": "/fits/f18.webp",
+    "thumb": "/fits/thumbs/f18.webp",
+    "cutout": "/fits/cutouts/f18.webp",
+    "w": 478,
+    "h": 771,
+    "palette": [
+      "#0b090b",
+      "#2d292a",
+      "#555a5d",
+      "#db3b5f"
+    ],
+    "garments": [
+      {
+        "label": "crop top",
+        "detail": "fair isle · slim fit",
+        "box": [
+          0.182,
+          0.0,
+          0.636,
+          0.2296
+        ]
+      },
+      {
+        "label": "maxi skirt",
+        "detail": "floor-length · slit · low-rise",
+        "box": [
+          0.2929,
+          0.2451,
+          0.523,
+          0.725
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.7092,
+          0.118,
+          0.1004,
+          0.0973
+        ]
+      },
+      {
+        "label": "neon sandals",
+        "detail": "",
+        "box": [
+          0.4477,
+          0.8145,
+          0.3389,
+          0.1608
+        ]
+      }
+    ],
+    "description": "Pink-and-yellow geometric off-shoulder crop top, black satin slit maxi skirt, neon yellow sandals, black clutch",
+    "styleTags": [
+      "print",
+      "color"
+    ],
+    "standout": "neon sandals picking up the print's yellow",
+    "weakness": "the clingy satin skirt shows every crease",
+    "quality": 4,
+    "suggestedScore": 79,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "25b6a7dad9c5df5d9b36d681541500bf.jpg",
+      "flickr": "http://farm9.staticflickr.com/8387/8599473901_f2c93c2725_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the satin skirt for a matte black column skirt",
+    "destination": "A launch party where the DJ is somebody's cousin",
+    "standoutIdx": 3,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f19",
+    "src": "/fits/f19.webp",
+    "thumb": "/fits/thumbs/f19.webp",
+    "cutout": "/fits/cutouts/f19.webp",
+    "w": 484,
+    "h": 782,
+    "palette": [
+      "#ec1874",
+      "#d00d53",
+      "#fa2736",
+      "#e2121b"
+    ],
+    "garments": [
+      {
+        "label": "wrap blouse",
+        "detail": "slim fit · waist-length · gathered",
+        "box": [
+          0.2397,
+          0.0,
+          0.5372,
+          0.3836
+        ]
+      },
+      {
+        "label": "sarong skirt",
+        "detail": "sarong · maxi",
+        "box": [
+          0.2975,
+          0.2046,
+          0.3822,
+          0.734
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.2521,
+          0.3389,
+          0.093,
+          0.1164
+        ]
+      },
+      {
+        "label": "sandals",
+        "detail": "",
+        "box": [
+          0.2231,
+          0.899,
+          0.281,
+          0.0767
+        ]
+      }
+    ],
+    "description": "Red satin wrap blouse, magenta draped sarong maxi skirt, red clutch, black cuff, tan sandals",
+    "styleTags": [
+      "color",
+      "romantic"
+    ],
+    "standout": "the red-on-magenta colour clash, fully committed",
+    "weakness": "the tan sandals break the colour story",
+    "quality": 4,
+    "suggestedScore": 84,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "73565a1d1eab156d8d17f9f481d7d54e.jpg",
+      "flickr": "http://farm8.staticflickr.com/7102/7202774894_9633341f70_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the tan sandals for magenta or red strappy heels",
+    "destination": "A charity gala, seated far too close to the band",
+    "standoutIdx": 1,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f20",
+    "src": "/fits/f20.webp",
+    "thumb": "/fits/thumbs/f20.webp",
+    "cutout": "/fits/cutouts/f20.webp",
+    "w": 448,
+    "h": 722,
+    "palette": [
+      "#1c1818",
+      "#c0d3cd",
+      "#3f3434",
+      "#a7b2ac"
+    ],
+    "garments": [
+      {
+        "label": "long coat",
+        "detail": "midi",
+        "box": [
+          0.1585,
+          0.0,
+          0.683,
+          0.7175
+        ]
+      },
+      {
+        "label": "camisole",
+        "detail": "waist-length",
+        "box": [
+          0.3058,
+          0.0,
+          0.3326,
+          0.2036
+        ]
+      },
+      {
+        "label": "leather skirt",
+        "detail": "A-line · midi · high-waisted",
+        "box": [
+          0.279,
+          0.187,
+          0.3616,
+          0.5346
+        ]
+      },
+      {
+        "label": "strappy sandals",
+        "detail": "",
+        "box": [
+          0.3281,
+          0.7632,
+          0.2433,
+          0.2119
+        ]
+      }
+    ],
+    "description": "Mint long coat over the shoulders, burgundy velvet camisole, black leather midi skirt, black strappy sandals",
+    "styleTags": [
+      "color",
+      "outerwear",
+      "edgy",
+      "layered"
+    ],
+    "standout": "mint coat against burgundy velvet and black leather",
+    "weakness": "the strappy sandals feel underdone for the coat",
+    "quality": 5,
+    "suggestedScore": 95,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "4f9742189256a459260eb22543154825.jpg",
+      "flickr": "http://farm6.staticflickr.com/5530/14404251815_3b0ea81fc9_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the sandals for black pointed slingbacks with a covered toe",
+    "destination": "A premiere afterparty, leaving right before it gets good",
+    "standoutIdx": 0,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f21",
+    "src": "/fits/f21.webp",
+    "thumb": "/fits/thumbs/f21.webp",
+    "cutout": null,
+    "w": 285,
+    "h": 459,
+    "palette": [
+      "#0f110e",
+      "#fcf6ec",
+      "#9f2d37",
+      "#e5b9b3"
+    ],
+    "garments": [
+      {
+        "label": "wrap top",
+        "detail": "stripe · slim fit · asymmetrical",
+        "box": [
+          0.2526,
+          0.0,
+          0.4667,
+          0.4074
+        ]
+      },
+      {
+        "label": "harem trousers",
+        "detail": "loose fit · wide-leg · calf-length",
+        "box": [
+          0.2316,
+          0.305,
+          0.5368,
+          0.5229
+        ]
+      },
+      {
+        "label": "flat sandals",
+        "detail": "",
+        "box": [
+          0.3368,
+          0.9303,
+          0.3474,
+          0.0458
+        ]
+      }
+    ],
+    "description": "Red-and-white striped wrap top tied at the side, black cropped harem trousers, flat sandals",
+    "styleTags": [
+      "print",
+      "color"
+    ],
+    "standout": "the candy-stripe wrap top's diagonal lines",
+    "weakness": "ballooning cropped trousers cut the leg awkwardly",
+    "quality": 1,
+    "suggestedScore": 41,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "c1df3b91dde14c0937a259345d5c7ca7.jpg",
+      "flickr": "http://farm3.staticflickr.com/2276/1552317435_bc4e3274b3_m.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the harem capris for straight white jeans and a flat sandal",
+    "destination": "A road-trip pit stop that became a photoshoot",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f22",
+    "src": "/fits/f22.webp",
+    "thumb": "/fits/thumbs/f22.webp",
+    "cutout": "/fits/cutouts/f22.webp",
+    "w": 291,
+    "h": 464,
+    "palette": [
+      "#070708",
+      "#13181d",
+      "#353e42",
+      "#6f7674"
+    ],
+    "garments": [
+      {
+        "label": "anorak",
+        "detail": "zip-up · hip-length",
+        "box": [
+          0.0756,
+          0.0,
+          0.8488,
+          0.4612
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "slim fit · full-length",
+        "box": [
+          0.3127,
+          0.4116,
+          0.4227,
+          0.4418
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.3643,
+          0.0,
+          0.3814,
+          0.1875
+        ]
+      },
+      {
+        "label": "running sneakers",
+        "detail": "",
+        "box": [
+          0.3265,
+          0.8276,
+          0.3883,
+          0.1487
+        ]
+      }
+    ],
+    "description": "Navy hooded anorak, black slim jeans, grey suede running sneakers",
+    "styleTags": [
+      "streetwear",
+      "minimal"
+    ],
+    "standout": "the matte navy anorak",
+    "weakness": "the grey runners feel like an afterthought",
+    "quality": 3,
+    "suggestedScore": 73,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "218f45327eead3c64b19e3ddee2ec238.jpg",
+      "flickr": "https://unsplash.com",
+      "license": "unsplash"
+    },
+    "fix": "Swap the grey runners for black leather sneakers",
+    "destination": "A long walk to avoid a phone call",
+    "standoutIdx": 0,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f23",
+    "src": "/fits/f23.webp",
+    "thumb": "/fits/thumbs/f23.webp",
+    "cutout": "/fits/cutouts/f23.webp",
+    "w": 471,
+    "h": 761,
+    "palette": [
+      "#1a1a1a",
+      "#f6f8f5",
+      "#e5e7e4",
+      "#bab3af"
+    ],
+    "garments": [
+      {
+        "label": "cropped blazer",
+        "detail": "waist-length",
+        "box": [
+          0.2166,
+          0.0,
+          0.5669,
+          0.3219
+        ]
+      },
+      {
+        "label": "mini dress",
+        "detail": "pencil · mini",
+        "box": [
+          0.2803,
+          0.025,
+          0.4013,
+          0.5164
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.2654,
+          0.0,
+          0.1295,
+          0.3811
+        ]
+      },
+      {
+        "label": "platform pumps",
+        "detail": "",
+        "box": [
+          0.3291,
+          0.8108,
+          0.1868,
+          0.1643
+        ]
+      }
+    ],
+    "description": "White cropped draped blazer over a black bodycon mini dress, black platform pumps",
+    "styleTags": [
+      "monochrome",
+      "minimal"
+    ],
+    "standout": "the crisp black-and-white contrast",
+    "weakness": "chunky platform pumps weigh the whole look down",
+    "quality": 3,
+    "suggestedScore": 70,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "0c6cf79ffbf7f14a266d0f0f21219447.jpg",
+      "flickr": "http://farm9.staticflickr.com/8377/8551704036_573bbc04ff_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the cropped blazer for a longline white one",
+    "destination": "A store opening, mostly for the canapés",
+    "standoutIdx": 0,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f24",
+    "src": "/fits/f24.webp",
+    "thumb": "/fits/thumbs/f24.webp",
+    "cutout": "/fits/cutouts/f24.webp",
+    "w": 350,
+    "h": 565,
+    "palette": [
+      "#162328",
+      "#9cd4d5",
+      "#7fbbbf",
+      "#1d5b5c"
+    ],
+    "garments": [
+      {
+        "label": "logo tee",
+        "detail": "lettering · hip-length · printed",
+        "box": [
+          0.2429,
+          0.0,
+          0.56,
+          0.3929
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "slim fit · full-length · washed",
+        "box": [
+          0.1886,
+          0.3504,
+          0.5029,
+          0.5239
+        ]
+      },
+      {
+        "label": "canvas high-tops",
+        "detail": "",
+        "box": [
+          0.3657,
+          0.577,
+          0.4457,
+          0.3982
+        ]
+      }
+    ],
+    "description": "Mint logo-print tee, black skinny jeans ripped at the knee, grey canvas high-tops",
+    "styleTags": [
+      "streetwear",
+      "denim"
+    ],
+    "standout": "the mint logo tee against black skinnies",
+    "weakness": "the worn high-tops feel like an afterthought",
+    "quality": 3,
+    "suggestedScore": 71,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "2782426d99e5e0ab2555378e29953c9e.jpg",
+      "flickr": "https://unsplash.com",
+      "license": "unsplash"
+    },
+    "fix": "Swap the scuffed high-tops for clean white low-tops",
+    "destination": "A skate park, mostly to film other people",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f25",
+    "src": "/fits/f25.webp",
+    "thumb": "/fits/thumbs/f25.webp",
+    "cutout": "/fits/cutouts/f25.webp",
+    "w": 523,
+    "h": 843,
+    "palette": [
+      "#323e4f",
+      "#9d7839",
+      "#b59653",
+      "#576275"
+    ],
+    "garments": [
+      {
+        "label": "cropped jacket",
+        "detail": "double-breasted · waist-length",
+        "box": [
+          0.262,
+          0.0,
+          0.5717,
+          0.3665
+        ]
+      },
+      {
+        "label": "shirt",
+        "detail": "waist-length",
+        "box": [
+          0.3576,
+          0.0463,
+          0.3633,
+          0.3333
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "loose fit · bootcut · full-length",
+        "box": [
+          0.304,
+          0.3167,
+          0.434,
+          0.6216
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.2849,
+          0.0,
+          0.3977,
+          0.5077
+        ]
+      },
+      {
+        "label": "ankle boots",
+        "detail": "",
+        "box": [
+          0.3461,
+          0.879,
+          0.2658,
+          0.102
+        ]
+      }
+    ],
+    "description": "Mustard cropped wool jacket, white shirt hem, embroidered bootcut jeans, grey ankle boots, tan crossbody",
+    "styleTags": [
+      "vintage",
+      "denim",
+      "color",
+      "layered"
+    ],
+    "standout": "the mustard jacket against the embroidered denim",
+    "weakness": "the grey boots go flat under all that warmth",
+    "quality": 4,
+    "suggestedScore": 79,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "de8af016793ce1f2170e1ae785ed78ee.jpg",
+      "flickr": "http://farm1.staticflickr.com/281/32150084240_fa95759246_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the grey boots for cognac leather to warm up the base",
+    "destination": "A thrift-store crawl with a strict budget, soon ignored",
+    "standoutIdx": 0,
+    "weaknessIdx": 4
+  },
+  {
+    "id": "f26",
+    "src": "/fits/f26.webp",
+    "thumb": "/fits/thumbs/f26.webp",
+    "cutout": "/fits/cutouts/f26.webp",
+    "w": 447,
+    "h": 720,
+    "palette": [
+      "#084167",
+      "#f7f4e5",
+      "#081e2f",
+      "#466b7a"
+    ],
+    "garments": [
+      {
+        "label": "denim jacket",
+        "detail": "single-breasted · waist-length · washed",
+        "box": [
+          0.17,
+          0.0,
+          0.66,
+          0.4083
+        ]
+      },
+      {
+        "label": "graphic tee",
+        "detail": "hip-length · printed",
+        "box": [
+          0.311,
+          0.0,
+          0.3982,
+          0.4403
+        ]
+      },
+      {
+        "label": "denim shorts",
+        "detail": "above the knee · washed",
+        "box": [
+          0.2662,
+          0.4042,
+          0.4206,
+          0.2181
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.2148,
+          0.0,
+          0.1633,
+          0.4903
+        ]
+      },
+      {
+        "label": "canvas high-tops",
+        "detail": "",
+        "box": [
+          0.2327,
+          0.8361,
+          0.3826,
+          0.1389
+        ]
+      }
+    ],
+    "description": "Washed denim trucker jacket, graphic white tee, cuffed dark denim shorts, blue canvas high-tops, canvas tote",
+    "styleTags": [
+      "denim",
+      "streetwear",
+      "vintage"
+    ],
+    "standout": "the blue high-tops echoing the denim",
+    "weakness": "denim jacket plus denim shorts is a lot",
+    "quality": 3,
+    "suggestedScore": 74,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "c87fb99e4cbb5a408e8fa1f4d86f9204.jpg",
+      "flickr": "http://farm8.staticflickr.com/7246/7603877996_7dd700997a_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the denim shorts for khaki chino shorts",
+    "destination": "A street festival, buying a tote at every stall",
+    "standoutIdx": 4,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f27",
+    "src": "/fits/f27.webp",
+    "thumb": "/fits/thumbs/f27.webp",
+    "cutout": "/fits/cutouts/f27.webp",
+    "w": 403,
+    "h": 650,
+    "palette": [
+      "#ece2f7",
+      "#30273c",
+      "#db334c",
+      "#84263a"
+    ],
+    "garments": [
+      {
+        "label": "floral tee",
+        "detail": "floral · hip-length · printed",
+        "box": [
+          0.2159,
+          0.0,
+          0.5682,
+          0.3862
+        ]
+      },
+      {
+        "label": "white jeans",
+        "detail": "full-length",
+        "box": [
+          0.3052,
+          0.3692,
+          0.3846,
+          0.52
+        ]
+      },
+      {
+        "label": "metallic sneakers",
+        "detail": "",
+        "box": [
+          0.3176,
+          0.7785,
+          0.2903,
+          0.1969
+        ]
+      }
+    ],
+    "description": "Navy tee with red tropical floral print, white slim jeans, silver metallic sneakers",
+    "styleTags": [
+      "print",
+      "color"
+    ],
+    "standout": "the red floral print on navy",
+    "weakness": "silver sneakers push it toward costume",
+    "quality": 3,
+    "suggestedScore": 75,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "28cc10255347d209843aa9a595eaed69.jpg",
+      "flickr": "http://farm5.staticflickr.com/4399/36324039591_ef76de60c0_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the silver sneakers for clean white leather low-tops",
+    "destination": "A rooftop bar opening with a 'resort' dress code",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f28",
+    "src": "/fits/f28.webp",
+    "thumb": "/fits/thumbs/f28.webp",
+    "cutout": "/fits/cutouts/f28.webp",
+    "w": 446,
+    "h": 720,
+    "palette": [
+      "#af8789",
+      "#93544f",
+      "#172330",
+      "#d2b5c0"
+    ],
+    "garments": [
+      {
+        "label": "tunic dress",
+        "detail": "stripe · floral · knee-length",
+        "box": [
+          0.1816,
+          0.0,
+          0.5359,
+          0.5917
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.4798,
+          0.1694,
+          0.3386,
+          0.3722
+        ]
+      },
+      {
+        "label": "velvet Mary Janes",
+        "detail": "",
+        "box": [
+          0.2735,
+          0.8431,
+          0.4664,
+          0.1556
+        ]
+      }
+    ],
+    "description": "Blush silk embroidered tunic dress with striped trim, navy quilted chain bag, cobalt velvet Mary Janes",
+    "styleTags": [
+      "color",
+      "print",
+      "vintage"
+    ],
+    "standout": "the embroidered silk with its striped trim",
+    "weakness": "the classic quilted bag plays it safe",
+    "quality": 5,
+    "suggestedScore": 92,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "78c76bd3d70e760b4b59fde91b1cc03f.jpg",
+      "flickr": "http://farm5.staticflickr.com/4561/37460724154_d89c79874e_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Add sheer black socks under the Mary Janes for a sharper edge",
+    "destination": "A brownstone stoop photo, then a very long lunch",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f29",
+    "src": "/fits/f29.webp",
+    "thumb": "/fits/thumbs/f29.webp",
+    "cutout": "/fits/cutouts/f29.webp",
+    "w": 466,
+    "h": 752,
+    "palette": [
+      "#192635",
+      "#121b28",
+      "#0a0609",
+      "#473534"
+    ],
+    "garments": [
+      {
+        "label": "draped dress",
+        "detail": "asymmetrical · maxi · drop waist",
+        "box": [
+          0.1309,
+          0.0,
+          0.7382,
+          0.883
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.1502,
+          0.3564,
+          0.1223,
+          0.2939
+        ]
+      },
+      {
+        "label": "ankle-strap sandals",
+        "detail": "",
+        "box": [
+          0.2811,
+          0.7872,
+          0.2403,
+          0.1888
+        ]
+      }
+    ],
+    "description": "Navy asymmetric draped dress with handkerchief hem, black ankle-strap sandals, black clutch",
+    "styleTags": [
+      "minimal",
+      "dress",
+      "monochrome"
+    ],
+    "standout": "the asymmetric draped hem",
+    "weakness": "the clutch disappears against the navy",
+    "quality": 4,
+    "suggestedScore": 82,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "679ab015b49cb5b53d168d3efd956fad.jpg",
+      "flickr": "http://farm6.staticflickr.com/5341/17411849208_e764edc0ae_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Carry a metallic clutch to lift the navy",
+    "destination": "A magazine party, gone by the second speech",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f30",
+    "src": "/fits/f30.webp",
+    "thumb": "/fits/thumbs/f30.webp",
+    "cutout": "/fits/cutouts/f30.webp",
+    "w": 445,
+    "h": 716,
+    "palette": [
+      "#455f7b",
+      "#57718c",
+      "#201f1f",
+      "#30302e"
+    ],
+    "garments": [
+      {
+        "label": "chambray shirt",
+        "detail": "slim fit · hip-length · washed",
+        "box": [
+          0.2112,
+          0.0,
+          0.6157,
+          0.426
+        ]
+      },
+      {
+        "label": "joggers",
+        "detail": "peg · full-length",
+        "box": [
+          0.2449,
+          0.3464,
+          0.5303,
+          0.4902
+        ]
+      },
+      {
+        "label": "high-top sneakers",
+        "detail": "",
+        "box": [
+          0.1416,
+          0.7905,
+          0.7169,
+          0.1858
+        ]
+      },
+      {
+        "label": "belt",
+        "detail": "",
+        "box": [
+          0.4427,
+          0.4148,
+          0.0809,
+          0.0698
+        ]
+      }
+    ],
+    "description": "Faded chambray button-up shirt, black drawstring jogger trousers, black high-top sneakers",
+    "styleTags": [
+      "streetwear",
+      "denim"
+    ],
+    "standout": "the faded chambray shirt",
+    "weakness": "drawstring joggers drift into loungewear",
+    "quality": 3,
+    "suggestedScore": 70,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "b360c19580caf49e561173fab54bfdb2.jpg",
+      "flickr": "http://farm4.staticflickr.com/3867/14271184198_f3cd3c0449_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the joggers for slim black chinos",
+    "destination": "A blockbuster premiere as somebody's agent's plus-one",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f31",
+    "src": "/fits/f31.webp",
+    "thumb": "/fits/thumbs/f31.webp",
+    "cutout": "/fits/cutouts/f31.webp",
+    "w": 450,
+    "h": 726,
+    "palette": [
+      "#3d3b46",
+      "#2f2e34",
+      "#242227",
+      "#fcfcfb"
+    ],
+    "garments": [
+      {
+        "label": "dinner jacket",
+        "detail": "single-breasted · hip-length",
+        "box": [
+          0.18,
+          0.0,
+          0.64,
+          0.4848
+        ]
+      },
+      {
+        "label": "shirt",
+        "detail": "plain",
+        "box": [
+          0.2578,
+          0.0,
+          0.3356,
+          0.3747
+        ]
+      },
+      {
+        "label": "trousers",
+        "detail": "full-length",
+        "box": [
+          0.3244,
+          0.3994,
+          0.4067,
+          0.4862
+        ]
+      },
+      {
+        "label": "patent oxfords",
+        "detail": "",
+        "box": [
+          0.2489,
+          0.8085,
+          0.4222,
+          0.1667
+        ]
+      }
+    ],
+    "description": "Midnight-navy dinner suit with black satin shawl lapels, open-collar white shirt, black patent shoes",
+    "styleTags": [
+      "tailored",
+      "minimal"
+    ],
+    "standout": "the satin shawl lapel on midnight navy",
+    "weakness": "an open collar undercuts the formality",
+    "quality": 4,
+    "suggestedScore": 87,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "5e9318c2b27f4b6894a5f98f92845bd8.jpg",
+      "flickr": "http://farm6.staticflickr.com/5655/19919527953_6df4f95bcb_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Add a black bow tie or slim knit tie to finish the collar",
+    "destination": "A fashion launch, mostly working the room",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f32",
+    "src": "/fits/f32.webp",
+    "thumb": "/fits/thumbs/f32.webp",
+    "cutout": "/fits/cutouts/f32.webp",
+    "w": 488,
+    "h": 789,
+    "palette": [
+      "#252e38",
+      "#5d6970",
+      "#6e3f20",
+      "#f42434"
+    ],
+    "garments": [
+      {
+        "label": "longline blazer",
+        "detail": "single-breasted · hip-length",
+        "box": [
+          0.1189,
+          0.0,
+          0.7623,
+          0.4918
+        ]
+      },
+      {
+        "label": "graphic top",
+        "detail": "abstract · printed",
+        "box": [
+          0.5328,
+          0.0,
+          0.3012,
+          0.4968
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "slim fit · full-length · washed",
+        "box": [
+          0.2684,
+          0.4639,
+          0.4795,
+          0.436
+        ]
+      },
+      {
+        "label": "leopard booties",
+        "detail": "",
+        "box": [
+          0.2008,
+          0.8276,
+          0.543,
+          0.1711
+        ]
+      }
+    ],
+    "description": "Black longline blazer, red graphic top, distressed patched skinny jeans, leopard ankle booties",
+    "styleTags": [
+      "edgy",
+      "denim",
+      "layered"
+    ],
+    "standout": "the leopard booties add some bite",
+    "weakness": "the busy graphic top and shredded jeans compete",
+    "quality": 2,
+    "suggestedScore": 58,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "e9e47b85d533b0dd11b3a383444cad18.jpg",
+      "flickr": "http://farm3.staticflickr.com/2897/33326003823_df826e431c_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the graphic top for plain red and the jeans for clean dark denim",
+    "destination": "A musical's opening night, seats in the mezzanine",
+    "standoutIdx": 3,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f33",
+    "src": "/fits/f33.webp",
+    "thumb": "/fits/thumbs/f33.webp",
+    "cutout": "/fits/cutouts/f33.webp",
+    "w": 395,
+    "h": 638,
+    "palette": [
+      "#021014",
+      "#a8c5c7",
+      "#b8d5d6",
+      "#16333a"
+    ],
+    "garments": [
+      {
+        "label": "long-sleeve tee",
+        "detail": "loose fit · hip-length · printed",
+        "box": [
+          0.2354,
+          0.0,
+          0.4709,
+          0.4091
+        ]
+      },
+      {
+        "label": "shorts",
+        "detail": "lounge · loose fit · knee-length",
+        "box": [
+          0.2456,
+          0.3589,
+          0.443,
+          0.2586
+        ]
+      },
+      {
+        "label": "knit sneakers",
+        "detail": "",
+        "box": [
+          0.2861,
+          0.8495,
+          0.4785,
+          0.1254
+        ]
+      },
+      {
+        "label": "socks",
+        "detail": "",
+        "box": [
+          0.3899,
+          0.7069,
+          0.3342,
+          0.1771
+        ]
+      }
+    ],
+    "description": "White long-sleeve tee, dark green knee-length shorts, orange logo crew socks, black knit sneakers",
+    "styleTags": [
+      "streetwear",
+      "sporty"
+    ],
+    "standout": "the orange socks as the only colour",
+    "weakness": "the shorts hang a touch too long",
+    "quality": 4,
+    "suggestedScore": 83,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "627bfa841f072062e0cbeeff330787eb.jpg",
+      "flickr": "https://unsplash.com",
+      "license": "unsplash"
+    },
+    "fix": "Hem the shorts above the knee to sharpen the proportion",
+    "destination": "A sneaker release, third in line from the front",
+    "standoutIdx": 3,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f34",
+    "src": "/fits/f34.webp",
+    "thumb": "/fits/thumbs/f34.webp",
+    "cutout": "/fits/cutouts/f34.webp",
+    "w": 398,
+    "h": 644,
+    "palette": [
+      "#1f1e20",
+      "#a39e83",
+      "#c0bba4",
+      "#dfdaca"
+    ],
+    "garments": [
+      {
+        "label": "brocade jacket",
+        "detail": "floral · slim fit · single-breasted",
+        "box": [
+          0.2236,
+          0.0,
+          0.5528,
+          0.4301
+        ]
+      },
+      {
+        "label": "top",
+        "detail": "slim fit",
+        "box": [
+          0.3945,
+          0.0,
+          0.1281,
+          0.191
+        ]
+      },
+      {
+        "label": "wide-leg trousers",
+        "detail": "floral · loose fit · wide-leg",
+        "box": [
+          0.2814,
+          0.2873,
+          0.3769,
+          0.663
+        ]
+      },
+      {
+        "label": "peep-toe heels",
+        "detail": "",
+        "box": [
+          0.4196,
+          0.9161,
+          0.1131,
+          0.059
+        ]
+      }
+    ],
+    "description": "Green-and-cream embroidered brocade jacket, black top, black lace wide-leg trousers, black peep-toe heels",
+    "styleTags": [
+      "vintage",
+      "print"
+    ],
+    "standout": "the embroidered brocade jacket",
+    "weakness": "the lace trousers puddle over the shoes",
+    "quality": 3,
+    "suggestedScore": 77,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "5fc2853754a2d370b75869fe467672a5.jpg",
+      "flickr": "http://farm8.staticflickr.com/7244/7202984722_a305a9943d_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Hem the wide trousers to skim the floor and show the shoe",
+    "destination": "A museum gala, cornering the curator about textiles",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f35",
+    "src": "/fits/f35.webp",
+    "thumb": "/fits/thumbs/f35.webp",
+    "cutout": "/fits/cutouts/f35.webp",
+    "w": 431,
+    "h": 634,
+    "palette": [
+      "#daf9bb",
+      "#edfcd9",
+      "#789360",
+      "#c0e59d"
+    ],
+    "garments": [
+      {
+        "label": "maxi dress",
+        "detail": "fit-and-flare · floor-length",
+        "box": [
+          0.0905,
+          0.0,
+          0.8376,
+          0.9464
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.1995,
+          0.0,
+          0.4432,
+          0.3644
+        ]
+      },
+      {
+        "label": "sandals",
+        "detail": "",
+        "box": [
+          0.0719,
+          0.877,
+          0.6288,
+          0.0994
+        ]
+      }
+    ],
+    "description": "Acid-lime maxi dress with textured bodice, seen from behind, with a white structured chain tote",
+    "styleTags": [
+      "color",
+      "dress",
+      "romantic"
+    ],
+    "standout": "the acid-lime colour in one full sweep",
+    "weakness": "the stiff white tote fights the floaty skirt",
+    "quality": 3,
+    "suggestedScore": 71,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "2ede08066feaa38aa9127fccf570a4a9.jpg",
+      "flickr": "http://farm6.staticflickr.com/5452/9349126419_fa8fee8ce3_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the boxy tote for a soft woven shoulder bag",
+    "destination": "A garden wedding where the invite said 'bright'",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f36",
+    "src": "/fits/f36.webp",
+    "thumb": "/fits/thumbs/f36.webp",
+    "cutout": "/fits/cutouts/f36.webp",
+    "w": 514,
+    "h": 829,
+    "palette": [
+      "#090909",
+      "#f0e9d6",
+      "#d0c9b7",
+      "#9a9387"
+    ],
+    "garments": [
+      {
+        "label": "long coat",
+        "detail": "plain",
+        "box": [
+          0.179,
+          0.0,
+          0.642,
+          0.4897
+        ]
+      },
+      {
+        "label": "lace dress",
+        "detail": "knee-length · appliqué · high-waisted",
+        "box": [
+          0.321,
+          0.0,
+          0.3794,
+          0.5452
+        ]
+      },
+      {
+        "label": "patent pumps",
+        "detail": "",
+        "box": [
+          0.2763,
+          0.737,
+          0.286,
+          0.2388
+        ]
+      },
+      {
+        "label": "belt",
+        "detail": "",
+        "box": [
+          0.4027,
+          0.0832,
+          0.2121,
+          0.1037
+        ]
+      }
+    ],
+    "description": "Long black textured coat open over an ivory dress with black lace bodice and belt, black pumps",
+    "styleTags": [
+      "romantic",
+      "monochrome",
+      "outerwear"
+    ],
+    "standout": "the black lace bodice framed by the long coat",
+    "weakness": "the plain patent pumps feel like an afterthought",
+    "quality": 4,
+    "suggestedScore": 85,
+    "season": "winter",
+    "nc": false,
+    "source": {
+      "file": "03fc99c4deaf14724ef6277dec16b8e8.jpg",
+      "flickr": "http://farm6.staticflickr.com/5504/10623629034_826f87a5c7_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the pumps for black lace-up ankle boots",
+    "destination": "A string-quartet concert with a very strict coat check",
+    "standoutIdx": 1,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f37",
+    "src": "/fits/f37.webp",
+    "thumb": "/fits/thumbs/f37.webp",
+    "cutout": null,
+    "w": 586,
+    "h": 945,
+    "palette": [
+      "#212022",
+      "#bdb8ba",
+      "#2d4144",
+      "#9c9a9e"
+    ],
+    "garments": [
+      {
+        "label": "sweatshirt",
+        "detail": "lettering · waist-length · appliqué",
+        "box": [
+          0.2065,
+          0.0,
+          0.628,
+          0.4042
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "full-length · washed · distressed",
+        "box": [
+          0.2235,
+          0.3746,
+          0.5307,
+          0.5026
+        ]
+      },
+      {
+        "label": "sneakers",
+        "detail": "",
+        "box": [
+          0.1655,
+          0.8487,
+          0.5444,
+          0.127
+        ]
+      }
+    ],
+    "description": "Grey-and-burgundy colour-block sweatshirt with script, distressed teal-wash jeans, white sneakers",
+    "styleTags": [
+      "streetwear",
+      "denim"
+    ],
+    "standout": "the grey-and-burgundy colour-block sweatshirt",
+    "weakness": "busy distressing on the jeans",
+    "quality": 3,
+    "suggestedScore": 70,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "c2c99badba75ede1d3612cfbd7aee9aa.jpg",
+      "flickr": "https://unsplash.com",
+      "license": "unsplash"
+    },
+    "fix": "Swap the ripped jeans for clean black denim",
+    "destination": "A golden-hour shoot for a friend's new brand",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f38",
+    "src": "/fits/f38.webp",
+    "thumb": "/fits/thumbs/f38.webp",
+    "cutout": "/fits/cutouts/f38.webp",
+    "w": 396,
+    "h": 774,
+    "palette": [
+      "#9b9ca2",
+      "#c8c5c9",
+      "#ebe8e9",
+      "#818087"
+    ],
+    "garments": [
+      {
+        "label": "plaid shirt",
+        "detail": "check",
+        "box": [
+          0.1919,
+          0.0,
+          0.8081,
+          0.4354
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "full-length · washed",
+        "box": [
+          0.3485,
+          0.3217,
+          0.6136,
+          0.5982
+        ]
+      },
+      {
+        "label": "slip-on sneakers",
+        "detail": "",
+        "box": [
+          0.3763,
+          0.8475,
+          0.6237,
+          0.1512
+        ]
+      },
+      {
+        "label": "belt",
+        "detail": "",
+        "box": [
+          0.3788,
+          0.323,
+          0.4268,
+          0.0401
+        ]
+      }
+    ],
+    "description": "Grey-and-white plaid button-down tucked into grey straight jeans, braided brown belt, black slip-on sneakers",
+    "styleTags": [
+      "preppy",
+      "neutral"
+    ],
+    "standout": "the neat tuck with a braided belt",
+    "weakness": "grey on grey with no contrast or shape",
+    "quality": 1,
+    "suggestedScore": 48,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "0a45b6b033bf0077a15f484e98f3dbfe.jpg",
+      "flickr": "http://farm3.staticflickr.com/2921/14230248759_b8d56eea1e_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the grey jeans for dark indigo and roll the sleeves twice",
+    "destination": "A convention signing table, somewhere around row G",
+    "standoutIdx": 3,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f39",
+    "src": "/fits/f39.webp",
+    "thumb": "/fits/thumbs/f39.webp",
+    "cutout": "/fits/cutouts/f39.webp",
+    "w": 576,
+    "h": 868,
+    "palette": [
+      "#232323",
+      "#cc7210",
+      "#e68a35",
+      "#635f60"
+    ],
+    "garments": [
+      {
+        "label": "track jacket",
+        "detail": "loose fit · waist-length",
+        "box": [
+          0.2899,
+          0.0,
+          0.4271,
+          0.2823
+        ]
+      },
+      {
+        "label": "t-shirt",
+        "detail": "hip-length",
+        "box": [
+          0.375,
+          0.1843,
+          0.3021,
+          0.0565
+        ]
+      },
+      {
+        "label": "track pants",
+        "detail": "full-length",
+        "box": [
+          0.2292,
+          0.1993,
+          0.5486,
+          0.6786
+        ]
+      },
+      {
+        "label": "retro runners",
+        "detail": "",
+        "box": [
+          0.0729,
+          0.7339,
+          0.8542,
+          0.2419
+        ]
+      },
+      {
+        "label": "socks",
+        "detail": "",
+        "box": [
+          0.1927,
+          0.7408,
+          0.5139,
+          0.1624
+        ]
+      }
+    ],
+    "description": "Orange cropped track jacket, black tapered track pants, burgundy retro runners, red bandana in hand",
+    "styleTags": [
+      "streetwear",
+      "sporty",
+      "color"
+    ],
+    "standout": "the orange jacket against snow and black",
+    "weakness": "the track pants bunch at the ankle",
+    "quality": 5,
+    "suggestedScore": 90,
+    "season": "winter",
+    "nc": false,
+    "source": {
+      "file": "a6507cc61e40a08435a5a210450a47c1.jpg",
+      "flickr": "https://unsplash.com",
+      "license": "unsplash"
+    },
+    "fix": "Taper the pants so they sit cleanly above the runners",
+    "destination": "A sneaker drop, camped out since dawn",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f40",
+    "src": "/fits/f40.webp",
+    "thumb": "/fits/thumbs/f40.webp",
+    "cutout": "/fits/cutouts/f40.webp",
+    "w": 477,
+    "h": 771,
+    "palette": [
+      "#700a1c",
+      "#53030b",
+      "#991c3b",
+      "#be4f64"
+    ],
+    "garments": [
+      {
+        "label": "gown",
+        "detail": "trumpet · maxi · pleated",
+        "box": [
+          0.2788,
+          0.0,
+          0.4423,
+          0.9131
+        ]
+      },
+      {
+        "label": "platform sandals",
+        "detail": "",
+        "box": [
+          0.3962,
+          0.8988,
+          0.2474,
+          0.0895
+        ]
+      }
+    ],
+    "description": "Raspberry crushed-velvet draped gown with a high slit and gold platform sandals",
+    "styleTags": [
+      "romantic",
+      "color",
+      "dress"
+    ],
+    "standout": "the crushed velvet's draped, pooling train",
+    "weakness": "chunky gold platforms fight the velvet",
+    "quality": 3,
+    "suggestedScore": 74,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "1c906b2d4f414e1e7ed064abc0606a0a.jpg",
+      "flickr": "http://farm9.staticflickr.com/8035/8048878883_8ca45786c4_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the gold platforms for slim black strappy sandals",
+    "destination": "A perfume ad shoot that ran three hours over",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f41",
+    "src": "/fits/f41.webp",
+    "thumb": "/fits/thumbs/f41.webp",
+    "cutout": "/fits/cutouts/f41.webp",
+    "w": 467,
+    "h": 754,
+    "palette": [
+      "#501c30",
+      "#a3033a",
+      "#714771",
+      "#e9dcf2"
+    ],
+    "garments": [
+      {
+        "label": "camisole",
+        "detail": "slim fit · waist-length · printed",
+        "box": [
+          0.3148,
+          0.0,
+          0.3683,
+          0.2016
+        ]
+      },
+      {
+        "label": "bubble skirt",
+        "detail": "prairie · geometric · bell",
+        "box": [
+          0.1842,
+          0.1817,
+          0.5675,
+          0.374
+        ]
+      },
+      {
+        "label": "studded booties",
+        "detail": "",
+        "box": [
+          0.3084,
+          0.8236,
+          0.2784,
+          0.1525
+        ]
+      },
+      {
+        "label": "belt",
+        "detail": "",
+        "box": [
+          0.5439,
+          0.2082,
+          0.1071,
+          0.179
+        ]
+      }
+    ],
+    "description": "Red lace-trim camisole, navy-and-lilac print bubble skirt with red ribbon, studded black peep-toe booties",
+    "styleTags": [
+      "print",
+      "color"
+    ],
+    "standout": "the red lace trim on the camisole",
+    "weakness": "the puffy print skirt and studded booties clash",
+    "quality": 1,
+    "suggestedScore": 47,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "e9276aedf39f09ebe6ded9e203982fea.jpg",
+      "flickr": "http://farm6.staticflickr.com/5735/21082063715_46a144cc1b_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the bubble skirt for a black A-line mini",
+    "destination": "Karaoke night, already signed up for three songs",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f42",
+    "src": "/fits/f42.webp",
+    "thumb": "/fits/thumbs/f42.webp",
+    "cutout": "/fits/cutouts/f42.webp",
+    "w": 483,
+    "h": 778,
+    "palette": [
+      "#191818",
+      "#1d1b1b",
+      "#110f0d",
+      "#513e33"
+    ],
+    "garments": [
+      {
+        "label": "sheath dress",
+        "detail": "pencil · below the knee · appliqué",
+        "box": [
+          0.2878,
+          0.0,
+          0.4244,
+          0.6851
+        ]
+      },
+      {
+        "label": "pointed pumps",
+        "detail": "",
+        "box": [
+          0.3499,
+          0.8162,
+          0.2195,
+          0.1594
+        ]
+      }
+    ],
+    "description": "Black knee-length sheath dress with a textured lace yoke and black pointed pumps",
+    "styleTags": [
+      "minimal",
+      "monochrome",
+      "dress"
+    ],
+    "standout": "the textured yoke breaking up the plain black",
+    "weakness": "the plain pumps add nothing to the story",
+    "quality": 3,
+    "suggestedScore": 77,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "f03e9cedb170c1d764705c994865af13.jpg",
+      "flickr": "http://farm9.staticflickr.com/8361/8431553837_eb7eab31a7_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Add a slim metallic belt to break up the black",
+    "destination": "A gallery opening, standing close to the wine",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f43",
+    "src": "/fits/f43.webp",
+    "thumb": "/fits/thumbs/f43.webp",
+    "cutout": "/fits/cutouts/f43.webp",
+    "w": 321,
+    "h": 519,
+    "palette": [
+      "#38424e",
+      "#677585",
+      "#98343b",
+      "#dbbfbb"
+    ],
+    "garments": [
+      {
+        "label": "leather blazer",
+        "detail": "single-breasted · waist-length · appliqué",
+        "box": [
+          0.1869,
+          0.0,
+          0.6667,
+          0.3372
+        ]
+      },
+      {
+        "label": "t-shirt",
+        "detail": "waist-length",
+        "box": [
+          0.2991,
+          0.0,
+          0.3364,
+          0.2775
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "full-length · washed · distressed",
+        "box": [
+          0.296,
+          0.2678,
+          0.4766,
+          0.5742
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.1215,
+          0.1445,
+          0.2773,
+          0.2158
+        ]
+      },
+      {
+        "label": "suede pumps",
+        "detail": "",
+        "box": [
+          0.4517,
+          0.6127,
+          0.4268,
+          0.3622
+        ]
+      }
+    ],
+    "description": "Red leather blazer over a grey tee, ripped light-wash jeans, teal suede pumps, monogram bag",
+    "styleTags": [
+      "edgy",
+      "denim",
+      "color"
+    ],
+    "standout": "the red leather blazer",
+    "weakness": "the monogram bag and teal pumps crowd the red",
+    "quality": 3,
+    "suggestedScore": 70,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "6b6582dc900f463d0fc31a95c3fbeb49.jpg",
+      "flickr": "http://farm5.staticflickr.com/4462/38115412676_fbba74551b_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Pick one statement: keep the red, swap the teal pumps for black",
+    "destination": "A rooftop brunch with a dress code nobody explained",
+    "standoutIdx": 0,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f44",
+    "src": "/fits/f44.webp",
+    "thumb": "/fits/thumbs/f44.webp",
+    "cutout": "/fits/cutouts/f44.webp",
+    "w": 420,
+    "h": 678,
+    "palette": [
+      "#170c0c",
+      "#322221",
+      "#463535",
+      "#5f4e4d"
+    ],
+    "garments": [
+      {
+        "label": "shell top",
+        "detail": "abstract · asymmetrical · hip-length",
+        "box": [
+          0.3024,
+          0.0,
+          0.481,
+          0.3879
+        ]
+      },
+      {
+        "label": "trousers",
+        "detail": "full-length",
+        "box": [
+          0.2952,
+          0.3422,
+          0.4143,
+          0.528
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.2167,
+          0.4233,
+          0.1,
+          0.1313
+        ]
+      },
+      {
+        "label": "strappy sandals",
+        "detail": "",
+        "box": [
+          0.4024,
+          0.8614,
+          0.1714,
+          0.1136
+        ]
+      }
+    ],
+    "description": "Grey textured sleeveless shell top, black slim trousers, black strappy sandals, small black bag",
+    "styleTags": [
+      "minimal",
+      "neutral"
+    ],
+    "standout": "the textured grey shell top",
+    "weakness": "the trousers stop awkwardly above the sandals",
+    "quality": 2,
+    "suggestedScore": 64,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "a2f2fb31d3d5ee496df28eb7c43304da.jpg",
+      "flickr": "http://farm5.staticflickr.com/4661/39861642711_e4dc390556_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the strappy sandals for pointed black flats",
+    "destination": "A movie premiere, holding somebody else's coat",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f45",
+    "src": "/fits/f45.webp",
+    "thumb": "/fits/thumbs/f45.webp",
+    "cutout": "/fits/cutouts/f45.webp",
+    "w": 345,
+    "h": 556,
+    "palette": [
+      "#fdc589",
+      "#fed2a2",
+      "#fab267",
+      "#f19b45"
+    ],
+    "garments": [
+      {
+        "label": "sundress",
+        "detail": "circle · midi · gathered",
+        "box": [
+          0.1971,
+          0.0,
+          0.6058,
+          0.777
+        ]
+      },
+      {
+        "label": "platform sandals",
+        "detail": "",
+        "box": [
+          0.4493,
+          0.8129,
+          0.1246,
+          0.1619
+        ]
+      },
+      {
+        "label": "belt",
+        "detail": "",
+        "box": [
+          0.2986,
+          0.1601,
+          0.3681,
+          0.0755
+        ]
+      }
+    ],
+    "description": "Apricot tiered midi sundress with a wide tan woven belt and pale pink platform sandals",
+    "styleTags": [
+      "color",
+      "dress",
+      "romantic"
+    ],
+    "standout": "the warm apricot tiers moving freely",
+    "weakness": "the heavy woven belt chops up the soft tiers",
+    "quality": 3,
+    "suggestedScore": 71,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "0420c7e0454fbbe11fadd23eb1f40d38.jpg",
+      "flickr": "http://farm1.staticflickr.com/944/40211297790_cda751697a_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Drop the belt, let the tiers fall, and switch to tan slides",
+    "destination": "A farmers market, mostly for the peaches",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f46",
+    "src": "/fits/f46.webp",
+    "thumb": "/fits/thumbs/f46.webp",
+    "cutout": "/fits/cutouts/f46.webp",
+    "w": 418,
+    "h": 588,
+    "palette": [
+      "#24262d",
+      "#fdfcf3",
+      "#eee2d8",
+      "#c3c1c1"
+    ],
+    "garments": [
+      {
+        "label": "duster coat",
+        "detail": "single-breasted · midi",
+        "box": [
+          0.0718,
+          0.0,
+          0.8565,
+          0.7976
+        ]
+      },
+      {
+        "label": "slip dress",
+        "detail": "pencil · maxi",
+        "box": [
+          0.2081,
+          0.0408,
+          0.3038,
+          0.7381
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.0885,
+          0.4507,
+          0.1675,
+          0.4558
+        ]
+      },
+      {
+        "label": "pointed pumps",
+        "detail": "",
+        "box": [
+          0.1842,
+          0.8418,
+          0.299,
+          0.1344
+        ]
+      }
+    ],
+    "description": "Long ivory duster coat over a black slip midi dress, pink top-handle bag, nude pointed pumps",
+    "styleTags": [
+      "minimal",
+      "neutral",
+      "outerwear"
+    ],
+    "standout": "the ivory duster swinging open over black",
+    "weakness": "the pink bag is a little sweet for it",
+    "quality": 5,
+    "suggestedScore": 90,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "ad1a3b0fb188342ec29f22275b434f04.jpg",
+      "flickr": "http://farm1.staticflickr.com/907/42177189251_3299b96ce1_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the pink bag for a black or tan structured top-handle",
+    "destination": "A gallery walkthrough, then an aperitivo that lasts hours",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f47",
+    "src": "/fits/f47.webp",
+    "thumb": "/fits/thumbs/f47.webp",
+    "cutout": "/fits/cutouts/f47.webp",
+    "w": 410,
+    "h": 661,
+    "palette": [
+      "#c35a3d",
+      "#d67b5a",
+      "#d59a7b",
+      "#b87655"
+    ],
+    "garments": [
+      {
+        "label": "shirt dress",
+        "detail": "circle · maxi · gathered",
+        "box": [
+          0.1683,
+          0.0,
+          0.722,
+          0.9092
+        ]
+      },
+      {
+        "label": "strappy sandals",
+        "detail": "",
+        "box": [
+          0.1098,
+          0.8427,
+          0.7268,
+          0.1331
+        ]
+      },
+      {
+        "label": "belt",
+        "detail": "",
+        "box": [
+          0.3293,
+          0.177,
+          0.2732,
+          0.236
+        ]
+      }
+    ],
+    "description": "Coral palm-print sleeveless maxi shirt dress with tie waist, clear strappy sandals",
+    "styleTags": [
+      "print",
+      "color",
+      "dress"
+    ],
+    "standout": "the coral palm print in a long column",
+    "weakness": "the clear sandals vanish beneath the hem",
+    "quality": 3,
+    "suggestedScore": 74,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "04f6e414deea516f05612aa595c7a65e.jpg",
+      "flickr": "http://farm3.staticflickr.com/2499/32954119155_a334334f67_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Add tan leather flat sandals and a woven belt",
+    "destination": "A beach-club lunch that somehow ends at sunset",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f48",
+    "src": "/fits/f48.webp",
+    "thumb": "/fits/thumbs/f48.webp",
+    "cutout": "/fits/cutouts/f48.webp",
+    "w": 493,
+    "h": 796,
+    "palette": [
+      "#1f1c1e",
+      "#17b8a4",
+      "#12a38f",
+      "#754e3d"
+    ],
+    "garments": [
+      {
+        "label": "shift dress",
+        "detail": "pencil · mini",
+        "box": [
+          0.2718,
+          0.0,
+          0.5132,
+          0.4849
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.215,
+          0.0,
+          0.1988,
+          0.3618
+        ]
+      },
+      {
+        "label": "ankle boots",
+        "detail": "",
+        "box": [
+          0.3753,
+          0.7751,
+          0.3408,
+          0.2236
+        ]
+      },
+      {
+        "label": "tights",
+        "detail": "",
+        "box": [
+          0.3793,
+          0.4774,
+          0.3813,
+          0.5188
+        ]
+      }
+    ],
+    "description": "Emerald shift mini dress with black side panels and collar, black opaque tights, black ankle boots",
+    "styleTags": [
+      "color",
+      "vintage"
+    ],
+    "standout": "the emerald colour-blocked panels",
+    "weakness": "flat black tights and boots weigh down the hem",
+    "quality": 3,
+    "suggestedScore": 70,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "eb20c87403d09323d402b3461afbdb0e.jpg",
+      "flickr": "http://farm9.staticflickr.com/8536/8674155573_f7f3bea62d_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Lose the insignia pin and swap opaque tights for sheer black",
+    "destination": "A premiere where the theme was taken very seriously",
+    "standoutIdx": 0,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f49",
+    "src": "/fits/f49.webp",
+    "thumb": "/fits/thumbs/f49.webp",
+    "cutout": "/fits/cutouts/f49.webp",
+    "w": 470,
+    "h": 759,
+    "palette": [
+      "#a3f2b5",
+      "#87d296",
+      "#c2fed4",
+      "#71ac7a"
+    ],
+    "garments": [
+      {
+        "label": "maxi dress",
+        "detail": "A-line · maxi · gathered",
+        "box": [
+          0.2532,
+          0.0,
+          0.4681,
+          0.9065
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.5702,
+          0.2885,
+          0.1766,
+          0.087
+        ]
+      },
+      {
+        "label": "platform pumps",
+        "detail": "",
+        "box": [
+          0.3128,
+          0.863,
+          0.4319,
+          0.112
+        ]
+      }
+    ],
+    "description": "Kelly-green deep-V maxi dress with gathered waist, bronze platform pumps, white flower clutch",
+    "styleTags": [
+      "color",
+      "dress",
+      "romantic"
+    ],
+    "standout": "the saturated green in one long fluid line",
+    "weakness": "the bronze platforms look dated with it",
+    "quality": 3,
+    "suggestedScore": 72,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "deab9c33ce187b69cff3e1b226ddd8ac.jpg",
+      "flickr": "http://farm9.staticflickr.com/8411/8698852029_ca80f4433a_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the bronze platforms for gold flat sandals",
+    "destination": "A rehearsal dinner, seated right next to the toasts",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f50",
+    "src": "/fits/f50.webp",
+    "thumb": "/fits/thumbs/f50.webp",
+    "cutout": "/fits/cutouts/f50.webp",
+    "w": 457,
+    "h": 738,
+    "palette": [
+      "#9a9692",
+      "#8c8884",
+      "#191817",
+      "#373430"
+    ],
+    "garments": [
+      {
+        "label": "cowl-neck sweater",
+        "detail": "plain",
+        "box": [
+          0.2363,
+          0.0,
+          0.5274,
+          0.4512
+        ]
+      },
+      {
+        "label": "leather shorts",
+        "detail": "short · loose fit · gathered",
+        "box": [
+          0.3392,
+          0.2493,
+          0.3939,
+          0.2398
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.2626,
+          0.3076,
+          0.0985,
+          0.1924
+        ]
+      },
+      {
+        "label": "peep-toe booties",
+        "detail": "",
+        "box": [
+          0.4114,
+          0.771,
+          0.1926,
+          0.2046
+        ]
+      }
+    ],
+    "description": "Grey cowl-neck cropped sweater, black leather pleated shorts, black peep-toe ankle booties",
+    "styleTags": [
+      "edgy",
+      "neutral"
+    ],
+    "standout": "the soft cowl knit against leather shorts",
+    "weakness": "the peep-toe booties feel dated",
+    "quality": 3,
+    "suggestedScore": 72,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "f084bd0f4fe67b11b0e3a8a64db58e7f.jpg",
+      "flickr": "http://farm4.staticflickr.com/3855/14434680246_5f0fdb4451_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the peep-toe booties for sleek closed-toe ankle boots",
+    "destination": "An action-movie premiere, pretending to love action movies",
+    "standoutIdx": 0,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f51",
+    "src": "/fits/f51.webp",
+    "thumb": "/fits/thumbs/f51.webp",
+    "cutout": "/fits/cutouts/f51.webp",
+    "w": 477,
+    "h": 770,
+    "palette": [
+      "#2e474d",
+      "#495d64",
+      "#13221e",
+      "#babcbc"
+    ],
+    "garments": [
+      {
+        "label": "crop top",
+        "detail": "abstract · slim fit",
+        "box": [
+          0.3124,
+          0.0,
+          0.3522,
+          0.2182
+        ]
+      },
+      {
+        "label": "wrap skirt",
+        "detail": "pencil · asymmetrical · maxi",
+        "box": [
+          0.2474,
+          0.2078,
+          0.4193,
+          0.6494
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.2201,
+          0.0,
+          0.4382,
+          0.4416
+        ]
+      },
+      {
+        "label": "running sneakers",
+        "detail": "",
+        "box": [
+          0.3459,
+          0.7922,
+          0.2851,
+          0.1831
+        ]
+      }
+    ],
+    "description": "Black-and-white spotted knotted crop top, grey jersey wrap maxi skirt, grey running sneakers, crossbody bag",
+    "styleTags": [
+      "sporty",
+      "print"
+    ],
+    "standout": "the wrap skirt's slit adds movement",
+    "weakness": "running sneakers flatten the long skirt",
+    "quality": 2,
+    "suggestedScore": 57,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "84fae07c92d39a7347fadf145330f4bc.jpg",
+      "flickr": "http://farm2.staticflickr.com/1582/25834617686_660d4dd789_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the running shoes for white leather sneakers or flat sandals",
+    "destination": "A farmers market, mostly to sample the honey",
+    "standoutIdx": 1,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f52",
+    "src": "/fits/f52.webp",
+    "thumb": "/fits/thumbs/f52.webp",
+    "cutout": "/fits/cutouts/f52.webp",
+    "w": 462,
+    "h": 746,
+    "palette": [
+      "#080a0e",
+      "#3e3e4e",
+      "#6d878d",
+      "#dfccd2"
+    ],
+    "garments": [
+      {
+        "label": "skater dress",
+        "detail": "floral · fit-and-flare · mini",
+        "box": [
+          0.1732,
+          0.0,
+          0.4307,
+          0.5013
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.4459,
+          0.492,
+          0.381,
+          0.3673
+        ]
+      },
+      {
+        "label": "platform sandals",
+        "detail": "",
+        "box": [
+          0.2554,
+          0.8029,
+          0.21,
+          0.1729
+        ]
+      }
+    ],
+    "description": "Navy floral fit-and-flare mini dress with side cut-outs, vinyl-record handbag, white platform sandals",
+    "styleTags": [
+      "print",
+      "color",
+      "dress"
+    ],
+    "standout": "the vinyl-record bag as a witty accent",
+    "weakness": "the white platforms feel clunky",
+    "quality": 3,
+    "suggestedScore": 73,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "926e547ae973c4ff47a63ac941fe6be1.jpg",
+      "flickr": "http://farm6.staticflickr.com/5478/10975569196_8e97dff579_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the white platforms for navy ankle-strap sandals",
+    "destination": "A listening party for an album nobody has heard yet",
+    "standoutIdx": 1,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f53",
+    "src": "/fits/f53.webp",
+    "thumb": "/fits/thumbs/f53.webp",
+    "cutout": "/fits/cutouts/f53.webp",
+    "w": 408,
+    "h": 659,
+    "palette": [
+      "#7b785e",
+      "#87856a",
+      "#433d2c",
+      "#645f47"
+    ],
+    "garments": [
+      {
+        "label": "maxi dress",
+        "detail": "trumpet · floor-length · gathered",
+        "box": [
+          0.2181,
+          0.0,
+          0.5686,
+          0.9272
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.5686,
+          0.0,
+          0.0809,
+          0.3293
+        ]
+      },
+      {
+        "label": "wedge sandals",
+        "detail": "",
+        "box": [
+          0.2132,
+          0.783,
+          0.5662,
+          0.1927
+        ]
+      }
+    ],
+    "description": "Olive jersey maxi dress seen from behind, gold chain bag strap, tan cork wedge sandals",
+    "styleTags": [
+      "minimal",
+      "dress"
+    ],
+    "standout": "the fluid olive jersey moving with each step",
+    "weakness": "cork wedges make it read like holiday wear",
+    "quality": 3,
+    "suggestedScore": 70,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "c7a789f6eaa33502f0d3d17a69c07732.jpg",
+      "flickr": "http://farm4.staticflickr.com/3758/9349117595_d89e1c4520_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the wedges for flat leather sandals and add a woven tote",
+    "destination": "Brunch on a terrace that doesn't take reservations",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f54",
+    "src": "/fits/f54.webp",
+    "thumb": "/fits/thumbs/f54.webp",
+    "cutout": "/fits/cutouts/f54.webp",
+    "w": 466,
+    "h": 752,
+    "palette": [
+      "#302a2b",
+      "#ed5ea0",
+      "#b5495f",
+      "#a3d5d7"
+    ],
+    "garments": [
+      {
+        "label": "blazer",
+        "detail": "waist-length",
+        "box": [
+          0.1996,
+          0.0,
+          0.6009,
+          0.2872
+        ]
+      },
+      {
+        "label": "printed dress",
+        "detail": "peacock · above the knee",
+        "box": [
+          0.2532,
+          0.0,
+          0.4785,
+          0.5944
+        ]
+      },
+      {
+        "label": "knee boots",
+        "detail": "",
+        "box": [
+          0.3004,
+          0.6303,
+          0.2489,
+          0.3684
+        ]
+      },
+      {
+        "label": "tights",
+        "detail": "",
+        "box": [
+          0.3047,
+          0.5811,
+          0.2532,
+          0.1037
+        ]
+      }
+    ],
+    "description": "Black blazer over a pink-and-teal peacock-print dress, black opaque tights, black knee-high boots",
+    "styleTags": [
+      "print",
+      "color",
+      "layered"
+    ],
+    "standout": "the peacock print's bold pink and teal",
+    "weakness": "the boxy blazer and heavy boots smother the print",
+    "quality": 2,
+    "suggestedScore": 52,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "069223d02dcbfbe69af905daeb7fae26.jpg",
+      "flickr": "http://farm8.staticflickr.com/7275/7739349854_80b8855ed6_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the blazer for a cropped black cardigan and sheer tights",
+    "destination": "A book launch, stationed firmly by the snacks",
+    "standoutIdx": 1,
+    "weaknessIdx": 0
+  },
+  {
+    "id": "f55",
+    "src": "/fits/f55.webp",
+    "thumb": "/fits/thumbs/f55.webp",
+    "cutout": "/fits/cutouts/f55.webp",
+    "w": 461,
+    "h": 743,
+    "palette": [
+      "#e8eff1",
+      "#cfdae0",
+      "#0d1211",
+      "#9ba2a7"
+    ],
+    "garments": [
+      {
+        "label": "gown",
+        "detail": "asymmetrical · floor-length · slit",
+        "box": [
+          0.2777,
+          0.0,
+          0.4447,
+          0.9798
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.2993,
+          0.2005,
+          0.1844,
+          0.0767
+        ]
+      },
+      {
+        "label": "platform heels",
+        "detail": "",
+        "box": [
+          0.3688,
+          0.7927,
+          0.2408,
+          0.183
+        ]
+      }
+    ],
+    "description": "White plunging asymmetric gown with a high slit, black platform heels, black box clutch",
+    "styleTags": [
+      "minimal",
+      "dress",
+      "monochrome"
+    ],
+    "standout": "the asymmetric slit hem in crisp white",
+    "weakness": "the chunky black platforms are far too heavy",
+    "quality": 3,
+    "suggestedScore": 76,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "7229de52add8dfb593d50f63cc39df10.jpg",
+      "flickr": "http://farm8.staticflickr.com/7318/11149414775_6d3ce6a9eb_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Trade the black platforms for barely-there metallic sandals",
+    "destination": "A tourism-board launch party with an open bar",
+    "standoutIdx": 0,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f56",
+    "src": "/fits/f56.webp",
+    "thumb": "/fits/thumbs/f56.webp",
+    "cutout": "/fits/cutouts/f56.webp",
+    "w": 462,
+    "h": 745,
+    "palette": [
+      "#44232d",
+      "#dda6a2",
+      "#cb8e8c",
+      "#eebeb7"
+    ],
+    "garments": [
+      {
+        "label": "paisley shirt",
+        "detail": "abstract · loose fit · hip-length",
+        "box": [
+          0.1861,
+          0.0,
+          0.6277,
+          0.4013
+        ]
+      },
+      {
+        "label": "chinos",
+        "detail": "floor-length",
+        "box": [
+          0.2749,
+          0.3826,
+          0.3939,
+          0.4859
+        ]
+      },
+      {
+        "label": "suede sneakers",
+        "detail": "",
+        "box": [
+          0.2186,
+          0.8242,
+          0.4091,
+          0.1517
+        ]
+      }
+    ],
+    "description": "Faded pink paisley short-sleeve shirt, burgundy chinos, brown suede low-top sneakers",
+    "styleTags": [
+      "color",
+      "print",
+      "vintage"
+    ],
+    "standout": "the faded pink paisley shirt",
+    "weakness": "burgundy chinos muddy the pink",
+    "quality": 2,
+    "suggestedScore": 63,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "a81789ee4548b9ea8aafde83cc5eaccc.jpg",
+      "flickr": "http://farm9.staticflickr.com/8505/8385541197_9a2979ef5a_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Swap the burgundy chinos for cream or stone trousers",
+    "destination": "A magazine party, posing for every single photo",
+    "standoutIdx": 0,
+    "weaknessIdx": 1
+  },
+  {
+    "id": "f57",
+    "src": "/fits/f57.webp",
+    "thumb": "/fits/thumbs/f57.webp",
+    "cutout": "/fits/cutouts/f57.webp",
+    "w": 503,
+    "h": 671,
+    "palette": [
+      "#02594d",
+      "#f6dca9",
+      "#038f83",
+      "#ccb071"
+    ],
+    "garments": [
+      {
+        "label": "anarkali",
+        "detail": "paisley · floral · circle",
+        "box": [
+          0.2843,
+          0.0,
+          0.6839,
+          0.6736
+        ]
+      },
+      {
+        "label": "churidar",
+        "detail": "full-length",
+        "box": [
+          0.5308,
+          0.6647,
+          0.2207,
+          0.228
+        ]
+      },
+      {
+        "label": "dupatta",
+        "detail": "",
+        "box": [
+          0.0,
+          0.1788,
+          1.0,
+          0.6498
+        ]
+      },
+      {
+        "label": "strappy heels",
+        "detail": "",
+        "box": [
+          0.5089,
+          0.8495,
+          0.2525,
+          0.1267
+        ]
+      }
+    ],
+    "description": "Teal anarkali with gold embroidered bodice and border, sheer teal dupatta, fitted churidar, gold strappy heels",
+    "styleTags": [
+      "color",
+      "dress",
+      "romantic"
+    ],
+    "standout": "the gold border against saturated teal",
+    "weakness": "the strappy heels feel too modern for it",
+    "quality": 4,
+    "suggestedScore": 86,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "fd567ffad275955ac945eeeacc1fdac5.jpg",
+      "flickr": "http://farm6.staticflickr.com/5178/5420850558_f9fa153f53_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the strappy heels for embroidered gold juttis",
+    "destination": "A sangeet where they'll be pulled onto the dance floor first",
+    "standoutIdx": 0,
+    "weaknessIdx": 3
+  },
+  {
+    "id": "f58",
+    "src": "/fits/f58.webp",
+    "thumb": "/fits/thumbs/f58.webp",
+    "cutout": "/fits/cutouts/f58.webp",
+    "w": 488,
+    "h": 788,
+    "palette": [
+      "#1b2435",
+      "#0b1221",
+      "#313a50",
+      "#665f6c"
+    ],
+    "garments": [
+      {
+        "label": "biker jacket",
+        "detail": "zip-up · waist-length",
+        "box": [
+          0.1701,
+          0.0,
+          0.6598,
+          0.3515
+        ]
+      },
+      {
+        "label": "t-shirt",
+        "detail": "waist-length",
+        "box": [
+          0.3299,
+          0.1865,
+          0.3975,
+          0.1789
+        ]
+      },
+      {
+        "label": "jeans",
+        "detail": "slim fit · full-length · washed",
+        "box": [
+          0.334,
+          0.3211,
+          0.375,
+          0.5673
+        ]
+      },
+      {
+        "label": "scarf",
+        "detail": "",
+        "box": [
+          0.3648,
+          0.0,
+          0.2848,
+          0.297
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.2459,
+          0.0165,
+          0.375,
+          0.3959
+        ]
+      },
+      {
+        "label": "canvas sneakers",
+        "detail": "",
+        "box": [
+          0.4631,
+          0.7525,
+          0.2029,
+          0.2234
+        ]
+      }
+    ],
+    "description": "Black leather biker jacket, burgundy patterned scarf, cuffed skinny jeans, white canvas sneakers, brown crossbody",
+    "styleTags": [
+      "edgy",
+      "denim",
+      "outerwear"
+    ],
+    "standout": "the patterned scarf warming up the black leather",
+    "weakness": "the cuffed skinny jeans play it a little safe",
+    "quality": 4,
+    "suggestedScore": 80,
+    "season": "transitional",
+    "nc": false,
+    "source": {
+      "file": "4d3fd642c9d08290f6262759a51d252f.jpg",
+      "flickr": "http://farm8.staticflickr.com/7669/17283840341_b0172a5fe7_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Trade the skinny jeans for straight-leg raw denim to modernize the line",
+    "destination": "Coffee with a friend, then pretending to browse records",
+    "standoutIdx": 3,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f59",
+    "src": "/fits/f59.webp",
+    "thumb": "/fits/thumbs/f59.webp",
+    "cutout": "/fits/cutouts/f59.webp",
+    "w": 370,
+    "h": 598,
+    "palette": [
+      "#a80405",
+      "#d40d10",
+      "#4c484a",
+      "#79737b"
+    ],
+    "garments": [
+      {
+        "label": "tank top",
+        "detail": "hip-length",
+        "box": [
+          0.2865,
+          0.0,
+          0.3919,
+          0.3328
+        ]
+      },
+      {
+        "label": "skinny jeans",
+        "detail": "slim fit · full-length",
+        "box": [
+          0.2892,
+          0.2876,
+          0.4541,
+          0.5936
+        ]
+      },
+      {
+        "label": "sport sandals",
+        "detail": "",
+        "box": [
+          0.2568,
+          0.8244,
+          0.4676,
+          0.1505
+        ]
+      }
+    ],
+    "description": "Grey tank top, red skinny jeans, black chunky sport sandals",
+    "styleTags": [
+      "color",
+      "sporty"
+    ],
+    "standout": "the punchy red jeans",
+    "weakness": "orthopedic-looking sandals and a limp tank top",
+    "quality": 1,
+    "suggestedScore": 44,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "08680e1257c83a5a603ae3ef67ef3dde.jpg",
+      "flickr": "http://farm3.staticflickr.com/2837/9451036527_8953577b47_n.jpg",
+      "license": "Attribution License"
+    },
+    "fix": "Swap the sport sandals for white canvas sneakers and a crisp tee",
+    "destination": "A neighbor's stoop to collect a misdelivered package",
+    "standoutIdx": 1,
+    "weaknessIdx": 2
+  },
+  {
+    "id": "f60",
+    "src": "/fits/f60.webp",
+    "thumb": "/fits/thumbs/f60.webp",
+    "cutout": "/fits/cutouts/f60.webp",
+    "w": 452,
+    "h": 730,
+    "palette": [
+      "#eff0ee",
+      "#d1d0d2",
+      "#3a2d2a",
+      "#8d7975"
+    ],
+    "garments": [
+      {
+        "label": "high-low dress",
+        "detail": "A-line · floor-length",
+        "box": [
+          0.1814,
+          0.0,
+          0.5442,
+          0.9192
+        ]
+      },
+      {
+        "label": "bag",
+        "detail": "",
+        "box": [
+          0.4491,
+          0.2589,
+          0.3695,
+          0.1918
+        ]
+      },
+      {
+        "label": "platform pumps",
+        "detail": "",
+        "box": [
+          0.3783,
+          0.8041,
+          0.2235,
+          0.1712
+        ]
+      }
+    ],
+    "description": "White mini dress with sheer high-low overlay, orange suede platform pumps, black-and-gold clutch",
+    "styleTags": [
+      "minimal",
+      "color",
+      "dress"
+    ],
+    "standout": "orange pumps popping against the white",
+    "weakness": "the sheer train overlay looks unfinished",
+    "quality": 3,
+    "suggestedScore": 71,
+    "season": "summer",
+    "nc": false,
+    "source": {
+      "file": "67ec64b00cd3aa7ab1d92c59e5d8fd85.jpg",
+      "flickr": "http://farm9.staticflickr.com/8513/8551702402_480fe55210_n.jpg",
+      "license": "Attribution-ShareAlike License"
+    },
+    "fix": "Choose one length: drop the sheer train and keep the mini",
+    "destination": "An awards night where they're presenting, not winning",
+    "standoutIdx": 2,
+    "weaknessIdx": 0
+  }
+]

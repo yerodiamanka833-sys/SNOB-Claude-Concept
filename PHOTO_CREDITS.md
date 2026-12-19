@@ -1,0 +1,72 @@
+# Photo credits
+
+All outfit photos come from the Fashionpedia dataset (val2020 split), which collects Flickr images under the licenses listed per image. Each image was cropped (collar-down framing, no faces) and a background-removed cutout was derived from it. Original photographers retain their rights under the stated license; follow the original URL for attribution details.
+
+- f01 — https://www.pexels.com — pexels (https://www.pexels.com/photo-license) — Fashionpedia (val2020), cropped & background-removed
+- f02 — http://farm9.staticflickr.com/8373/8569308688_56a7d76095_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f03 — http://farm6.staticflickr.com/5679/20531571802_5cc809d301_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f04 — https://farm5.staticflickr.com/4026/4622699078_bee355f675_o.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f05 — http://farm1.staticflickr.com/886/41667969584_2521efea4f_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f06 — https://unsplash.com — unsplash (https://unsplash.com/license) — Fashionpedia (val2020), cropped & background-removed
+- f07 — https://farm9.staticflickr.com/8204/8225520732_afcef06be8_o.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f08 — http://farm9.staticflickr.com/8256/8674154219_2d3d241e01_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f09 — https://farm5.staticflickr.com/4124/4832182752_56e0887a5c_o.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f10 — http://farm5.staticflickr.com/4095/4942436823_1a7a19de37_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f11 — http://farm3.staticflickr.com/2338/2145713830_7a7a48ee0a_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f12 — http://farm9.staticflickr.com/8326/8080171234_55b726b684_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f13 — http://farm8.staticflickr.com/7008/6736931023_3a3958d101_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f14 — http://farm1.staticflickr.com/497/19435980441_dcc83e9cf4_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f15 — http://farm5.staticflickr.com/4535/24717822068_dfecef9e26_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f16 — https://www.pexels.com — pexels (https://www.pexels.com/photo-license) — Fashionpedia (val2020), cropped & background-removed
+- f17 — https://unsplash.com — unsplash (https://unsplash.com/license) — Fashionpedia (val2020), cropped & background-removed
+- f18 — http://farm9.staticflickr.com/8387/8599473901_f2c93c2725_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f19 — http://farm8.staticflickr.com/7102/7202774894_9633341f70_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f20 — http://farm6.staticflickr.com/5530/14404251815_3b0ea81fc9_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f21 — http://farm3.staticflickr.com/2276/1552317435_bc4e3274b3_m.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f22 — https://unsplash.com — unsplash (https://unsplash.com/license) — Fashionpedia (val2020), cropped & background-removed
+- f23 — http://farm9.staticflickr.com/8377/8551704036_573bbc04ff_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f24 — https://unsplash.com — unsplash (https://unsplash.com/license) — Fashionpedia (val2020), cropped & background-removed
+- f25 — http://farm1.staticflickr.com/281/32150084240_fa95759246_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f26 — http://farm8.staticflickr.com/7246/7603877996_7dd700997a_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f27 — http://farm5.staticflickr.com/4399/36324039591_ef76de60c0_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f28 — http://farm5.staticflickr.com/4561/37460724154_d89c79874e_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f29 — http://farm6.staticflickr.com/5341/17411849208_e764edc0ae_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f30 — http://farm4.staticflickr.com/3867/14271184198_f3cd3c0449_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f31 — http://farm6.staticflickr.com/5655/19919527953_6df4f95bcb_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f32 — http://farm3.staticflickr.com/2897/33326003823_df826e431c_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f33 — https://unsplash.com — unsplash (https://unsplash.com/license) — Fashionpedia (val2020), cropped & background-removed
+- f34 — http://farm8.staticflickr.com/7244/7202984722_a305a9943d_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f35 — http://farm6.staticflickr.com/5452/9349126419_fa8fee8ce3_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f36 — http://farm6.staticflickr.com/5504/10623629034_826f87a5c7_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f37 — https://unsplash.com — unsplash (https://unsplash.com/license) — Fashionpedia (val2020), cropped & background-removed
+- f38 — http://farm3.staticflickr.com/2921/14230248759_b8d56eea1e_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f39 — https://unsplash.com — unsplash (https://unsplash.com/license) — Fashionpedia (val2020), cropped & background-removed
+- f40 — http://farm9.staticflickr.com/8035/8048878883_8ca45786c4_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f41 — http://farm6.staticflickr.com/5735/21082063715_46a144cc1b_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f42 — http://farm9.staticflickr.com/8361/8431553837_eb7eab31a7_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f43 — http://farm5.staticflickr.com/4462/38115412676_fbba74551b_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f44 — http://farm5.staticflickr.com/4661/39861642711_e4dc390556_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f45 — http://farm1.staticflickr.com/944/40211297790_cda751697a_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f46 — http://farm1.staticflickr.com/907/42177189251_3299b96ce1_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f47 — http://farm3.staticflickr.com/2499/32954119155_a334334f67_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f48 — http://farm9.staticflickr.com/8536/8674155573_f7f3bea62d_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f49 — http://farm9.staticflickr.com/8411/8698852029_ca80f4433a_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f50 — http://farm4.staticflickr.com/3855/14434680246_5f0fdb4451_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f51 — http://farm2.staticflickr.com/1582/25834617686_660d4dd789_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f52 — http://farm6.staticflickr.com/5478/10975569196_8e97dff579_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f53 — http://farm4.staticflickr.com/3758/9349117595_d89e1c4520_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f54 — http://farm8.staticflickr.com/7275/7739349854_80b8855ed6_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f55 — http://farm8.staticflickr.com/7318/11149414775_6d3ce6a9eb_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f56 — http://farm9.staticflickr.com/8505/8385541197_9a2979ef5a_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f57 — http://farm6.staticflickr.com/5178/5420850558_f9fa153f53_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f58 — http://farm8.staticflickr.com/7669/17283840341_b0172a5fe7_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f59 — http://farm3.staticflickr.com/2837/9451036527_8953577b47_n.jpg — Attribution License (https://creativecommons.org/licenses/by/2.0/) — Fashionpedia (val2020), cropped & background-removed
+- f60 — http://farm9.staticflickr.com/8513/8551702402_480fe55210_n.jpg — Attribution-ShareAlike License (https://creativecommons.org/licenses/by-sa/2.0/) — Fashionpedia (val2020), cropped & background-removed
+
+## Notes on reuse
+
+- **ShareAlike:** the crops and cutouts derived from images marked *Attribution-ShareAlike* (CC BY-SA 2.0) are themselves shared under CC BY-SA 2.0.
+- **Unsplash / Pexels:** Fashionpedia records only the site homepage for these images, so the individual photo page can't be linked. They are used under the Unsplash and Pexels licenses.
+- **No faces:** every image is cropped collar-down. One out-of-focus bystander in f47's background was blurred.
+- **Captions and scores:** the garment labels, scores and critiques shown in the app are fictional and generated for this concept. They are about the clothing only and are not statements about the people photographed.
+- **Fashionpedia annotations:** CC BY 4.0 (Jia et al., "Fashionpedia: Ontology, Segmentation, and an Attribute Localization Dataset", ECCV 2020).

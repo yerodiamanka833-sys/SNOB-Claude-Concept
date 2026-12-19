@@ -68,7 +68,8 @@ export function MarkedPhoto({ fit, maxHeight = 520, showWeak = true, delay = 0.3
   const squig = useMemo(() => {
     if (!wk) return null;
     const [x, y, w, h] = wk.box;
-    return penSquiggle(x * W, (x + w) * W, Math.min(H - 10, (y + h) * H + 10), 6);
+    // Underline the garment itself (inside its box, near the hem), never the body below it.
+    return penSquiggle((x + w * 0.1) * W, (x + w * 0.9) * W, (y + h * 0.84) * H, 6);
   }, [wk, W, H]);
   const sLabelLeft = s ? s.box[0] + s.box[2] / 2 > 0.5 : false;
   return (
@@ -119,7 +120,7 @@ export function MarkedPhoto({ fit, maxHeight = 520, showWeak = true, delay = 0.3
       {wk && (
         <motion.div
           className="absolute t-critic text-[17px] text-flare whitespace-nowrap drop-shadow-[0_1px_6px_rgba(0,0,0,.35)]"
-          style={{ top: `${Math.min(94, (wk.box[1] + wk.box[3]) * 100 + 2)}%`, left: `${Math.max(2, wk.box[0] * 100)}%` }}
+          style={{ top: `${Math.min(94, (wk.box[1] + wk.box[3] * 0.84) * 100 + 1.5)}%`, left: `${Math.max(2, (wk.box[0] + wk.box[2] * 0.1) * 100)}%` }}
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : undefined}
           transition={{ delay: delay + 1.5 }}

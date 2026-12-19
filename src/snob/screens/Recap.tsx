@@ -3,7 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSnob } from "../store";
 import { useUI } from "../ui";
-import { AWARDS_W50, ALIGNMENT, ME_ID, MY_HISTORY, person } from "../data/world";
+import { AWARDS_W50, ALIGNMENT, ME_ID, MY_HISTORY, OUTERWEAR_STREAK, outerwearOf, person } from "../data/world";
+import { getFit } from "../data/fits";
 import { myStats } from "../data/derive";
 import { FitImg, toast } from "../components/Bits";
 import { Stamp, Wordmark } from "../components/Brand";
@@ -11,6 +12,7 @@ import { IClose, IShare } from "../components/Icons";
 import { swoosh, tap } from "../lib/feedback";
 
 const W50 = MY_HISTORY.filter((h) => h.date >= "2026-12-07" && h.date <= "2026-12-13");
+const STREAK = MY_HISTORY.filter((h) => OUTERWEAR_STREAK.includes(h.date));
 
 export default function Recap() {
   const ui = useUI();
@@ -39,7 +41,7 @@ export default function Recap() {
           <Wordmark size={14} ring="#ff5a2c" />
           <div className="mt-auto">
             <div className="t-label opacity-60">Dec 7 – Dec 13 · Your week in fits</div>
-            <div className="t-display leading-[0.8] mt-4" style={{ fontSize: 118 }}>
+            <div className="t-display leading-[0.8] mt-4" style={{ fontSize: "min(118px, 21cqw)" }}>
               Week
               <br />
               50
@@ -84,7 +86,9 @@ export default function Recap() {
                 {best.score}
               </span>
             </div>
-            <p className="t-critic text-[26px] leading-[1.1] mt-3">The coat did the talking. Everyone else just nodded.</p>
+            <p className="t-critic text-[26px] leading-[1.1] mt-3">
+              The {(() => { const f = getFit(best.fitId); return f.garments[f.standoutIdx ?? 0]?.label ?? "fit"; })()} did the talking. Everyone else just nodded.
+            </p>
           </div>
         </div>
       ),
@@ -112,15 +116,20 @@ export default function Recap() {
       fg: "#0a1230",
       node: (
         <Center>
-          <div className="t-label opacity-60">Charcoal overcoat × 4</div>
-          <p className="t-critic text-[30px] leading-[1.08] mt-5 max-w-[320px]">You wore the same jacket four times this week. Somehow, every appearance was better than the last.</p>
-          <div className="flex items-center gap-2 mt-10">
-            {[82, 86, 89, 93].map((v, k) => (
-              <motion.div key={v} className="flex items-center gap-2" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + k * 0.25 }}>
-                <span className="t-cond" style={{ fontSize: 30 + k * 10, color: k === 3 ? "#ff5a2c" : undefined }}>
-                  {v}
-                </span>
-                {k < 3 && <span className="t-label opacity-40">→</span>}
+          <div className="t-label opacity-60">Outerwear × {STREAK.length}</div>
+          <p className="t-critic text-[30px] leading-[1.08] mt-5 max-w-[320px]">Four jackets in one week. Every single one scored higher than the last.</p>
+          <div className="grid grid-cols-4 gap-2 mt-9">
+            {STREAK.map((h, k) => (
+              <motion.div key={h.date} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + k * 0.25 }}>
+                <div className="aspect-[3/4.2] overflow-hidden bg-[#0a1230]/10">
+                  <FitImg fit={h.fitId} thumb className="w-full h-full" />
+                </div>
+                <div className="t-cond mt-2 leading-none" style={{ fontSize: 26 + k * 6, color: k === STREAK.length - 1 ? "#ff5a2c" : undefined }}>
+                  {h.score}
+                </div>
+                <div className="t-label opacity-55 mt-1 truncate" style={{ fontSize: 8 }}>
+                  {outerwearOf(getFit(h.fitId))}
+                </div>
               </motion.div>
             ))}
           </div>

@@ -154,6 +154,7 @@ button {
 :focus-visible {
   outline: 2px solid var(--flare);
   outline-offset: 2px;
+  border-radius: 8px;
 }
 
 ::selection {
@@ -232,4 +233,11 @@ button {
   .sheen::before {
     animation: none !important;
   }
+}
+
+/* Text fields signal focus with their own underline instead of an outline box */
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--flare) !important;
 }

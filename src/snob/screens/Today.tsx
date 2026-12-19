@@ -186,10 +186,11 @@ function PrePost() {
         </p>
         <div className="mt-4 flex gap-[3px]">
           {rows.slice(0, 7).map((r) => (
-            <div key={r.pid} className="flex-1">
+            <div key={r.pid} className="flex-1 min-w-0">
               <div className={`h-[3px] ${r.pid === ME_ID ? "bg-flare" : "bg-ink-4"}`} />
-              <div className={`t-label mt-1.5 truncate ${r.pid === ME_ID ? "text-ink" : "text-ink-3"}`} style={{ fontSize: 9 }}>
-                {r.rank}. {r.pid === ME_ID ? "You" : person(r.pid).name.split(" ")[0]}
+              <div className={`t-cond text-[15px] mt-1.5 leading-none ${r.pid === ME_ID ? "text-flare" : "text-ink-2"}`}>{r.rank}</div>
+              <div className={`t-label mt-1 truncate ${r.pid === ME_ID ? "text-ink" : "text-ink-3"}`} style={{ fontSize: 8.5, letterSpacing: "0.04em" }}>
+                {r.pid === ME_ID ? "You" : person(r.pid).name.split(" ")[0]}
               </div>
             </div>
           ))}
@@ -306,12 +307,12 @@ function Posted({ active }: { active: boolean }) {
         <div className="absolute left-5 bottom-4 right-5 flex items-end justify-between text-[#eef3fb]">
           <div className="flex items-end gap-3">
             <span className="t-cond leading-[0.74]" style={{ fontSize: 132, color: sub.score >= 90 ? "var(--flare)" : "#eef3fb" }}>
-              {appeal?.status === "done" ? appeal.humanScore : sub.score}
+              {sub.score}
             </span>
             <div className="pb-2">
               <div className="t-label opacity-70">/100</div>
               <div className="t-wide text-[15px] uppercase mt-1">{c.tier.name}</div>
-              {appeal?.status === "done" && <div className="t-label text-flare mt-1">Amended on appeal</div>}
+              {appeal?.status === "done" && appeal.originalScore !== sub.score && <div className="t-label text-flare mt-1">Amended on appeal</div>}
             </div>
           </div>
           <span className="t-label opacity-70 pb-2 flex items-center gap-1">
@@ -490,15 +491,15 @@ function FriendsFeed({ locked }: { locked: boolean }) {
         <span className="t-label text-ink-3">{NOT_POSTED.map((p) => person(p).name.split(" ")[0]).join(", ")}: missing</span>
       </div>
       <div className="flex flex-col gap-12">
-        {[...TODAY_POSTS].reverse().map((p) => (
-          <FeedPost key={p.id} post={p} />
+        {[...TODAY_POSTS].reverse().map((p, i) => (
+          <FeedPost key={p.id} post={p} variant={i} />
         ))}
       </div>
     </section>
   );
 }
 
-function FeedPost({ post }: { post: Post }) {
+function FeedPost({ post, variant }: { post: Post; variant: number }) {
   const ui = useUI();
   const respects = useSnob((s) => s.respects);
   const toggleRespect = useSnob((s) => s.toggleRespect);
@@ -507,7 +508,7 @@ function FeedPost({ post }: { post: Post }) {
   const [burst, setBurst] = useState(0);
   const p = person(post.personId);
   const fit = getFit(post.fitId);
-  const c = critique(fit, post.score, "honest", post.id);
+  const c = critique(fit, post.score, "honest", post.id, variant);
   const on = !!respects[post.id];
   const isSaved = saved.includes(post.fitId);
   const respect = () => {
@@ -538,7 +539,7 @@ function FeedPost({ post }: { post: Post }) {
       >
         <FitImg fit={fit} className="absolute inset-0 w-full h-full" />
         <button
-          onClick={() => ui.showFit({ fitId: post.fitId, score: post.score, personId: post.personId, date: post.date, approval: post.approval })}
+          onClick={() => ui.showFit({ fitId: post.fitId, score: post.score, personId: post.personId, date: post.date, approval: post.approval, intensity: "honest", seed: post.id, variant })}
           className="absolute right-3 bottom-3 t-label px-2.5 py-1.5 bg-[rgb(7_12_31/0.72)] text-[#eef3fb] backdrop-blur"
         >
           Full review
@@ -559,7 +560,7 @@ function FeedPost({ post }: { post: Post }) {
       </div>
       <div className="px-5 mt-4">
         <p className="t-critic text-[20px] leading-[1.12]">“{c.headline}”</p>
-        <div className="flex items-center gap-5 mt-4">
+        <div className="flex items-center gap-4 mt-4 whitespace-nowrap">
           <button
             onClick={() => {
               toggleRespect(post.id);

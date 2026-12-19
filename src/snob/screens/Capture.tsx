@@ -415,10 +415,8 @@ function CriticStep({ value, onChange, onNext }: { value: Intensity; onChange: (
               style={{ opacity: on ? 1 : 0.42 }}
             >
               {on && <motion.span layoutId="critic-bar" className="absolute -left-5 top-4 bottom-4 w-[3px] bg-flare" />}
-              <div className="flex items-baseline justify-between">
-                <span className="t-display text-[28px]">{it.name}</span>
-                <span className="t-label text-ink-3">{it.blurb}</span>
-              </div>
+              <span className="t-display text-[28px] block">{it.name}</span>
+              <span className="t-label text-ink-3 block mt-1">{it.blurb}</span>
               <p className="t-critic text-[19px] mt-2 leading-snug text-ink-2">“{SAMPLES[it.id]}”</p>
             </button>
           );
@@ -843,18 +841,24 @@ function RevealInner({
           {landed && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: reduce ? 0 : 0.9 }} className="px-5">
               {icon && <div className="text-center t-label mb-4" style={{ color: fg }}>Fewer than 1 in 300 fits score 95+</div>}
-              <div className="flex items-center justify-center gap-3 mb-5">
-                {off <= 2 ? (
-                  <Stamp text="Called it" color={fg} size={0.55} rotate={-4} />
-                ) : (
-                  <span className="t-label" style={{ color: fg, opacity: 0.75 }}>
-                    You called {sub.prediction} · off by {off}
+              <div className="grid grid-cols-2 items-center mb-5" style={{ color: fg }}>
+                <div className="flex flex-col items-center justify-center min-h-[52px] pr-3" style={{ boxShadow: `1px 0 0 ${fg}33` }}>
+                  {off <= 2 ? (
+                    <Stamp text="Called it" color={fg} size={0.55} rotate={-4} />
+                  ) : (
+                    <>
+                      <span className="t-cond text-[26px] leading-none">{off}</span>
+                      <span className="t-label mt-1 opacity-75">off · you called {sub.prediction}</span>
+                    </>
+                  )}
+                </div>
+                <div className="flex flex-col items-center justify-center min-h-[52px] pl-3">
+                  <span className="t-cond text-[26px] leading-none">
+                    {diff >= 0 ? "+" : ""}
+                    {diff.toFixed(1)}
                   </span>
-                )}
-                <span className="t-label" style={{ color: fg, opacity: 0.75 }}>
-                  · {diff >= 0 ? "+" : ""}
-                  {diff.toFixed(1)} vs your 30-day
-                </span>
+                  <span className="t-label mt-1 opacity-75">vs your 30-day</span>
+                </div>
               </div>
               <button
                 onClick={() => {

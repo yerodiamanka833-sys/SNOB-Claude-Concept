@@ -14,7 +14,8 @@ export type Submission = {
   prediction: number;
   committedAt: number;
   userFit?: Fit;
-  appeal?: { status: "pending" | "done"; startedAt: number; humanScore: number };
+  /** On a verdict the jury's score becomes the official `score`; `originalScore` keeps the critic's. */
+  appeal?: { status: "pending" | "done"; startedAt: number; humanScore: number; originalScore?: number };
 };
 
 export type Tab = "today" | "ranks" | "judge" | "you";
@@ -110,7 +111,8 @@ export const useSnob = create<State & Actions>()(
       resolveAppeal: () => {
         const sub = get().submission;
         if (!sub?.appeal) return;
-        set({ submission: { ...sub, appeal: { ...sub.appeal, status: "done" } } });
+        if (sub.appeal.status === "done") return;
+        set({ submission: { ...sub, score: sub.appeal.humanScore, appeal: { ...sub.appeal, status: "done", originalScore: sub.score } } });
       },
       vote: (deckId, v) => {
         const { votes, voteOrder } = get();

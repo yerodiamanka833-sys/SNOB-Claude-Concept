@@ -420,7 +420,7 @@ function Archive({ history, onOpen }: { history: { date: string; fitId: string; 
 
 function Trophies({ st }: { st: ReturnType<typeof myStats> }) {
   const sub = useSnob((s) => s.submission);
-  const wonAppeal = !!(sub?.appeal && sub.appeal.status === "done" && sub.appeal.humanScore > sub.score);
+  const wonAppeal = !!(sub?.appeal && sub.appeal.status === "done" && sub.appeal.humanScore > (sub.appeal.originalScore ?? sub.score));
   const items = [
     { name: "The 95 Club", detail: `PB ${st.pb}`, mark: "95", rare: true, on: st.pb >= 95 },
     { name: "Ninety Club", detail: `${st.above90} fits at 90+`, mark: String(st.above90), on: true },

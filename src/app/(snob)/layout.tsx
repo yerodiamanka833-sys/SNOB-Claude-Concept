@@ -3,7 +3,7 @@ import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/bodoni-moda/opsz.css";
 import "@fontsource-variable/bodoni-moda/opsz-italic.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
-import "./globals.css";
+import "./snob.css";
 
 export const metadata: Metadata = {
   title: "SNOB — Everybody's a critic.",
