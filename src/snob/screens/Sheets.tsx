@@ -255,7 +255,10 @@ export function SettingsSheet() {
           </Button>
         </div>
         <p className="t-label text-ink-3 mt-8 leading-relaxed">
-          Concept prototype. All people, scores, votes and rankings are simulated. Photography: Fashionpedia dataset (Creative Commons, see PHOTO_CREDITS.md), cropped collar-down and background-removed.
+          Concept prototype. All people, scores, votes and rankings are simulated. Photography: Fashionpedia dataset (Creative Commons, Unsplash and Pexels licences), cropped collar-down and background-removed.{" "}
+          <a href="/credits" className="underline underline-offset-2">
+            Photo credits
+          </a>
         </p>
       </div>
     </Sheet>

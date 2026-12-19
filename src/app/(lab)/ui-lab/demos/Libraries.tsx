@@ -478,7 +478,11 @@ export function KobraDemo() {
         />
       </div>
       <p className="text-xs text-muted-foreground">
-        Hover to disturb, click to burst. Photo credit: PHOTO_CREDITS.md (f05).
+        Hover to disturb, click to burst. Photo:{" "}
+        <a href="/credits" className="underline underline-offset-2">
+          f05, CC BY 2.0, cropped
+        </a>
+        .
       </p>
     </div>
   );
