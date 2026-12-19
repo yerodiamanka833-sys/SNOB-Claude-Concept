@@ -4,7 +4,17 @@ import { ThinkingOrb, type OrbState } from "thinking-orbs";
 import { BorderBeam } from "border-beam";
 import { useLab } from "../LabShell";
 
-const STATES: OrbState[] = ["working", "searching", "solving", "listening", "connecting", "composing", "breathing", "weaving", "shaping"];
+const STATES: OrbState[] = [
+  "working",
+  "searching",
+  "solving",
+  "listening",
+  "connecting",
+  "composing",
+  "breathing",
+  "weaving",
+  "shaping",
+];
 
 /** ThinkingOrb that switches states: auto-cycles, or pick one. Paused under reduced motion. */
 export function OrbDemo() {
@@ -19,8 +29,20 @@ export function OrbDemo() {
   return (
     <div className="flex w-full flex-col items-center gap-5">
       <div className="flex items-end gap-6">
-        <ThinkingOrb state={STATES[i]} size={64} theme={dark ? "dark" : "light"} paused={reduced} aria-label={`Assistant is ${STATES[i]}`} />
-        <ThinkingOrb state={STATES[i]} size={20} theme={dark ? "dark" : "light"} paused={reduced} aria-hidden />
+        <ThinkingOrb
+          state={STATES[i]}
+          size={64}
+          theme={dark ? "dark" : "light"}
+          paused={reduced}
+          aria-label={`Assistant is ${STATES[i]}`}
+        />
+        <ThinkingOrb
+          state={STATES[i]}
+          size={20}
+          theme={dark ? "dark" : "light"}
+          paused={reduced}
+          aria-hidden
+        />
       </div>
       <div className="text-sm font-medium capitalize" aria-live="polite">
         {STATES[i]}…
@@ -39,11 +61,18 @@ export function OrbDemo() {
             {s}
           </button>
         ))}
-        <button onClick={() => setAuto((a) => !a)} className="rounded-full px-2.5 py-1 text-[11px] font-medium text-muted-foreground underline underline-offset-2">
+        <button
+          onClick={() => setAuto((a) => !a)}
+          className="rounded-full px-2.5 py-1 text-[11px] font-medium text-muted-foreground underline underline-offset-2"
+        >
           {auto ? "stop cycling" : "auto-cycle"}
         </button>
       </div>
-      {reduced && <p className="text-xs text-muted-foreground">Reduced motion: the orb holds a still frame.</p>}
+      {reduced && (
+        <p className="text-xs text-muted-foreground">
+          Reduced motion: the orb holds a still frame.
+        </p>
+      )}
     </div>
   );
 }
@@ -61,18 +90,26 @@ export function PromptDemo() {
     setAnswer(null);
     setTimeout(() => {
       setBusy(false);
-      setAnswer("Camel overcoat, cream knit, dark straight denim, white leather sneakers. Let the coat do the talking.");
+      setAnswer(
+        "Camel overcoat, cream knit, dark straight denim, white leather sneakers. Let the coat do the talking.",
+      );
     }, 1800);
   };
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
-      <BorderBeam size="md" colorVariant="sunset" theme={dark ? "dark" : "light"} active={!reduced && (focused || busy)} className="rounded-2xl">
+      <BorderBeam
+        size="md"
+        colorVariant="sunset"
+        theme={dark ? "dark" : "light"}
+        active={!reduced && (focused || busy)}
+        className="rounded-2xl"
+      >
         <form
           onSubmit={(e) => {
             e.preventDefault();
             submit();
           }}
-          className="flex items-center gap-2 rounded-2xl bg-background p-2 pl-4"
+          className="flex items-center gap-2 rounded-2xl border border-border bg-background p-2 pl-4"
         >
           <label htmlFor="lab-prompt" className="sr-only">
             Ask the stylist
@@ -87,9 +124,19 @@ export function PromptDemo() {
             className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
           {busy ? (
-            <ThinkingOrb state="composing" size={20} theme={dark ? "dark" : "light"} paused={reduced} aria-label="Thinking" />
+            <ThinkingOrb
+              state="composing"
+              size={20}
+              theme={dark ? "dark" : "light"}
+              paused={reduced}
+              aria-label="Thinking"
+            />
           ) : null}
-          <button type="submit" disabled={busy || !value.trim()} className="rounded-xl bg-foreground px-3 py-2 text-xs font-semibold text-background disabled:opacity-40">
+          <button
+            type="submit"
+            disabled={busy || !value.trim()}
+            className="rounded-xl bg-foreground px-3 py-2 text-xs font-semibold text-background disabled:opacity-40"
+          >
             Ask
           </button>
         </form>

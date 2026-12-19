@@ -264,7 +264,7 @@ export const MY_HISTORY: HistoryEntry[] = Object.entries(MY_SCORES).map(([date, 
     date,
     fitId: best.id,
     score,
-    approval: APPROVAL_OVERRIDES[date] ?? clamp(Math.round(57 + (score - 70) * 1.05 + (r() - 0.5) * 16), 30, 95),
+    approval: APPROVAL_OVERRIDES[date] ?? clamp(Math.round(58 + (score - 70) * 1.05 + (r() - 0.5) * 16), 30, 95),
     votes: 30 + Math.floor(r() * 140),
     prediction: clamp(Math.round(score + (r() - 0.45) * 12), 40, 99),
   };

@@ -127,7 +127,7 @@ export default function Recap() {
                 <div className="t-cond mt-2 leading-none" style={{ fontSize: 26 + k * 6, color: k === STREAK.length - 1 ? "#ff5a2c" : undefined }}>
                   {h.score}
                 </div>
-                <div className="t-label opacity-55 mt-1 truncate" style={{ fontSize: 8 }}>
+                <div className="t-label opacity-55 mt-1 line-clamp-2 leading-[1.25]" style={{ fontSize: 8 }}>
                   {outerwearOf(getFit(h.fitId))}
                 </div>
               </motion.div>
