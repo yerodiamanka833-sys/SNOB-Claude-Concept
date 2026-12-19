@@ -240,7 +240,7 @@ export function SettingsSheet() {
             <ISound off={!s.sound} /> Sound &amp; haptics
           </span>
           <span className={`w-12 h-7 rounded-full relative transition-colors ${s.sound ? "bg-flare" : "bg-ink-4"}`}>
-            <motion.span className="absolute top-1 w-5 h-5 rounded-full bg-bg" animate={{ left: s.sound ? 24 : 4 }} />
+            <motion.span className="absolute top-1 left-1 w-5 h-5 rounded-full bg-bg" animate={{ x: s.sound ? 20 : 0 }} transition={{ type: "spring", stiffness: 500, damping: 34 }} />
           </span>
         </button>
         <div className="mt-8 flex flex-col gap-2.5">
