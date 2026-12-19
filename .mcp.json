@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "beui": {
+      "type": "http",
+      "url": "https://mcp.beui.dev/mcp"
+    },
+    "evilcharts": {
+      "type": "http",
+      "url": "https://evilcharts.com/mcp"
+    },
+    "affectui": {
+      "type": "http",
+      "url": "https://www.affectui.com/api/mcp"
+    }
+  }
+}
