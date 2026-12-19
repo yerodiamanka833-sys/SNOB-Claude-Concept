@@ -1,0 +1,7 @@
+# Keep local build output, installs and secrets out of Vercel uploads; Vercel installs and builds itself.
+node_modules
+.next
+out
+.env*
+.vercel
+*.tsbuildinfo
