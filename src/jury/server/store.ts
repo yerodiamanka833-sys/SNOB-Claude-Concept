@@ -114,9 +114,16 @@ export async function saveBallot(b: StoredBallot) {
   await putJSON(BALLOTS + ballotName(b), b);
 }
 
+/** One ballot per judge: if a retry saved twice, the latest one counts. */
 export async function listBallots() {
   const names = await listNames(BALLOTS);
-  return names.map(parseBallotName).filter((x): x is NonNullable<typeof x> => !!x);
+  const latest = new Map<string, NonNullable<ReturnType<typeof parseBallotName>>>();
+  for (const b of names.map(parseBallotName)) {
+    if (!b) continue;
+    const prev = latest.get(b.id);
+    if (!prev || b.at >= prev.at) latest.set(b.id, b);
+  }
+  return [...latest.values()];
 }
 
 /** Full ballot records (includes referral + timing). Admin export only. */

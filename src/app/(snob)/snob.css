@@ -263,3 +263,29 @@ textarea:focus-visible {
 .input[aria-invalid="true"] {
   border-color: var(--flare);
 }
+
+/* Jury story: progress segments and the trailer's cut-out parade */
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes story-parade {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.parade {
+  animation: story-parade 26s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .parade {
+    animation: none !important;
+  }
+}
