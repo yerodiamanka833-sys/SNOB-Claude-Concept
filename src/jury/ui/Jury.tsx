@@ -185,6 +185,7 @@ export function Jury({
         key={id}
         initial={s.ratings[id] ?? null}
         first={s.idx === 0 && Object.keys(s.ratings).length === 0}
+        locked={stamp?.id === id}
         label={`Score for look ${s.idx + 1}`}
         onLock={lock}
       />
@@ -218,11 +219,13 @@ function ScoreStamp({ v }: { v: number }) {
 function Scorer({
   initial,
   first,
+  locked,
   label,
   onLock,
 }: {
   initial: number | null;
   first: boolean;
+  locked: boolean;
   label: string;
   onLock: (v: number) => void;
 }) {
@@ -361,7 +364,11 @@ function Scorer({
               className="mt-1.5 h-6 flex justify-end items-center"
               aria-live="polite"
             >
-              {arming ? (
+              {locked ? (
+                <span className="t-label" style={{ fontSize: 9.5 }}>
+                  Locked ✓
+                </span>
+              ) : arming ? (
                 <span className="t-label opacity-55" style={{ fontSize: 9.5 }}>
                   Locking in…
                 </span>
