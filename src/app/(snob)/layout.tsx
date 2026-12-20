@@ -17,21 +17,14 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#c9d8ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#070c1f" },
-  ],
+  themeColor: "#c9d8ec",
 };
 
-// Sets the theme attribute before first paint so there is no flash.
-const themeScript = `try{var t=JSON.parse(localStorage.getItem('snob-v1')||'{}');t=t&&t.state&&t.state.theme||'system';if(t==='system'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}`;
-
+// SNOB is Powder, always. The Midnight theme was retired (Dec 2026); a few
+// surfaces (the Judge tab, the shutter) still scope themselves dark locally.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en" data-theme="light">
       <body>{children}</body>
     </html>
   );

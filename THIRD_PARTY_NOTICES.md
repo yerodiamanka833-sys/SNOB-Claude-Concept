@@ -37,6 +37,11 @@ Some BoardUI files (`token-input`) note behaviour ported from vercel-labs/ui und
 | ai, @ai-sdk/* (BoardUI agent runtime; unused without a key) | Apache-2.0 | Copyright 2023 Vercel, Inc. |
 | @remixicon/react (BoardUI dependency) | Remix Icon License 1.0 — free in products, no standalone icon sales; **not MIT** | Copyright (c) 2017–2026 Remix Design |
 | @fontsource-variable/inter, archivo, bodoni-moda, jetbrains-mono | SIL Open Font License 1.1 | respective type designers |
+| @vercel/blob (jury storage) | Apache-2.0 | Copyright Vercel, Inc. |
+
+Static instances of Archivo, Bodoni Moda and JetBrains Mono (for the jury
+share card) live in `src/jury/fonts/`, with their OFL texts and a note on how
+they were cut.
 
 ## MIT licence text
 

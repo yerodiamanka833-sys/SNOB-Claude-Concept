@@ -7,7 +7,7 @@ import { getFit } from "../data/fits";
 import { critique } from "../data/critic";
 import { DEMO_DATE, fmtShort, hms, secondsToMidnight } from "../lib/time";
 import { FRIENDS, NOT_POSTED, SEED_GROUPS, TICKER, TODAY_POSTS, ME_ID, person, type Post } from "../data/world";
-import { liveVerdict, myStats, neededFor, standings, firstName } from "../data/derive";
+import { liveVerdict, myStats, stakes, standings, firstName } from "../data/derive";
 import { Avatar, Delta, FitImg, Frame, Label, ScoreNum, SectionHead, TierTag, Hair, toast } from "../components/Bits";
 import { Ring, Stamp, Wordmark } from "../components/Brand";
 import { IBookmark, IChevron, IGavel, IShare } from "../components/Icons";
@@ -97,7 +97,8 @@ function PrePost() {
   void now;
   const left = secondsToMidnight();
   const chat = SEED_GROUPS[0];
-  const need = neededFor(chat, null);
+  const ladder = stakes(chat, null);
+  const need = ladder[0];
   const rows = standings(chat, null);
   const myRow = rows.find((r) => r.pid === ME_ID)!;
   const leader = rows[0];
@@ -174,10 +175,36 @@ function PrePost() {
           <span className="inline-block w-2 h-2 rounded-full" style={{ background: chat.color }} /> {chat.name} · Week 51
         </Label>
         {need ? (
-          <p className="t-wide text-[26px] leading-[1.02] tracking-[-0.02em]">
-            A <span className="t-cond text-[40px] text-flare align-[-3px]">{need.need}</span> today takes{" "}
-            {need.rank === 1 ? "1st" : need.rank === 2 ? "2nd" : "3rd"}.
-          </p>
+          <>
+            <p className="t-wide text-[26px] leading-[1.02] tracking-[-0.02em]">
+              A <span className="t-cond text-[40px] text-flare align-[-3px]">{need.score}</span> today takes {ordinal(need.rank)}
+              {need.tieWith ? " on the tiebreak" : need.rank === 1 ? " outright" : ""}.
+            </p>
+            {ladder.length > 1 && (
+              <ul className="mt-3 border-t border-line">
+                {ladder.slice(1, 4).map((r) => {
+                  const rival = rows.filter((x) => x.pid !== ME_ID)[r.rank - 1];
+                  return (
+                    <li key={r.score} className="flex items-baseline gap-3 py-2 border-b border-line">
+                      <span className="t-cond text-[22px] w-8 shrink-0">{r.score}</span>
+                      <span className="text-[13.5px] leading-snug text-ink-2">
+                        {r.tieWith ? (
+                          <>
+                            Ties {r.tieWith} on {r.avg.toFixed(1)}. You&apos;d take {ordinal(r.rank)} on the tiebreak (best single fit).
+                          </>
+                        ) : (
+                          <>
+                            Passes {rival ? firstName(rival.pid, "you") : "the field"} for {ordinal(r.rank)}
+                            {r.rank === 1 ? " outright" : ""}.
+                          </>
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </>
         ) : (
           <p className="t-wide text-[24px] leading-[1.05]">Post anything and you stay in it.</p>
         )}

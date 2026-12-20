@@ -36,17 +36,10 @@ export default function App({ framed }: { framed: boolean }) {
     return un;
   }, []);
 
-  // theme
+  // Powder only — make sure no stale "dark" from an old session sticks.
   useEffect(() => {
-    const apply = () => {
-      const t = s.theme === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : s.theme;
-      document.documentElement.dataset.theme = t;
-    };
-    apply();
-    const mq = matchMedia("(prefers-color-scheme: dark)");
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, [s.theme]);
+    document.documentElement.dataset.theme = "light";
+  }, []);
 
   useEffect(() => setSoundEnabled(s.sound), [s.sound]);
   useEffect(() => {

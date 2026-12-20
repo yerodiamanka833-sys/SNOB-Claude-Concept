@@ -210,19 +210,6 @@ export function SettingsSheet() {
           <input value={s.name} onChange={(e) => s.set({ name: e.target.value.slice(0, 14) })} className="mt-2 w-full h-12 bg-transparent border-b-2 border-ink text-[20px] font-semibold outline-none" />
         </label>
         <div className="mt-7">
-          <span className="t-label text-ink-2">Appearance</span>
-          <Segmented
-            className="mt-3"
-            value={s.theme}
-            onChange={(v) => s.set({ theme: v })}
-            options={[
-              { id: "system", label: "System" },
-              { id: "light", label: "Powder" },
-              { id: "dark", label: "Midnight" },
-            ]}
-          />
-        </div>
-        <div className="mt-7">
           <span className="t-label text-ink-2">Default critic</span>
           <Segmented
             className="mt-3"

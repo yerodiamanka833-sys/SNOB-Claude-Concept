@@ -326,7 +326,7 @@ export default function You({ active }: { active: boolean }) {
 
       <div className="px-5 mt-12">
         <button onClick={() => ui.open("settings")} className="tap t-label text-ink-2 flex items-center gap-2">
-          <IGear size={15} /> Settings · theme · critic · sound
+          <IGear size={15} /> Settings · critic · sound
         </button>
       </div>
     </div>

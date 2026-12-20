@@ -68,23 +68,39 @@ export function standings(group: Group, sub: Submission | null): Row[] {
   return now.map((r, i) => ({ ...r, rank: i + 1, prevRank: prev.findIndex((p) => p.pid === r.pid) + 1 }));
 }
 
-/** What you need today to take a given rank (best-three math). */
-export function neededFor(group: Group, sub: Submission | null): { rank: number; need: number; leaderName: string } | null {
-  if (sub) return null;
-  const rows = standings(group, null);
+/**
+ * The exact scores that matter today (best-three math), most valuable first.
+ * Each rung is the lowest score that lifts you to `rank`. When that score only
+ * draws level on the rounded average, `tieWith` names the rival and the rung
+ * after it is the score that wins outright. Ties break on the higher single
+ * fit, then on who posted more (see compareRows).
+ */
+export type Rung = { score: number; rank: number; tieWith: string | null; avg: number };
+export function stakes(group: Group, sub: Submission | null): Rung[] {
+  if (sub) return [];
+  const others = standings(group, null).filter((r) => r.pid !== ME_ID);
   const mine = scoresFor(ME_ID, null, false).map((x) => x.score);
-  for (const target of [1, 2, 3]) {
-    const rival = rows.filter((r) => r.pid !== ME_ID)[target - 1];
-    if (!rival) continue;
-    for (let s = 40; s <= 100; s++) {
-      const b = bestThree([...mine, s]);
-      if (compareRows({ avg: b.avg, top: b.top, count: mine.length + 1 }, rival) < 0) {
-        if (s <= 98) return { rank: target, need: s, leaderName: person(rival.pid).name.split(" ")[0] };
-        break;
-      }
-    }
+  const myNow = bestThree(mine);
+  const place = (s: number | null) => {
+    const b = s == null ? myNow : bestThree([...mine, s]);
+    const me = { pid: ME_ID, avg: b.avg, top: b.top, count: mine.length + (s == null ? 0 : 1) };
+    const order = [...others, me].sort(compareRows);
+    const i = order.findIndex((r) => r.pid === ME_ID);
+    const below = order[i + 1];
+    const tieWith = below && r1(below.avg) === r1(me.avg) ? below.pid : null;
+    return { rank: i + 1, tieWith, avg: b.avg };
+  };
+  const rungs: Rung[] = [];
+  let prev = place(null);
+  for (let s = 40; s <= 100; s++) {
+    const p = place(s);
+    const better = p.rank < prev.rank;
+    const untied = p.rank === prev.rank && prev.tieWith && !p.tieWith;
+    if (better || untied) rungs.push({ score: s, rank: p.rank, tieWith: p.tieWith ? person(p.tieWith).name.split(" ")[0] : null, avg: p.avg });
+    prev = p;
   }
-  return null;
+  // Best outcome first; for each rank keep the tie rung and the outright rung.
+  return rungs.filter((r) => r.score <= 99).sort((a, b) => a.rank - b.rank || b.score - a.score);
 }
 
 /* ───────── Your human verdict (simulated live votes) ───────── */
