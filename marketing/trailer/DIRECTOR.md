@@ -1,135 +1,102 @@
-# SNOB — Launch trailer "PROVE IT" (32 s, 9:16)
+# SNOB: launch trailer v2, "THE SPORT" (32 s, 9:16)
 
-Directed with the [Cinematic Director skill](https://github.com/wuwangzhang1216/DirectorSKILL) (MIT): full pass, steps 1–13.
-Rendered in code from the app's own type, colour and photos, with free tools only (Playwright frames → ffmpeg; score synthesised in numpy).
-No paid video model was used, so steps 8–10 (keyframes, tool adapter, motion prompts) are replaced by a deterministic renderer
-(`index.html`, every frame is a function of time), which gives us total control over the frame. That's the whole point of a keyframe.
+Directed with the [DirectorSKILL](https://github.com/wuwangzhang1216/DirectorSKILL) method (MIT). It is rendered in code from the app's own type, colours and cut-outs. Every tool is free: Playwright captures the frames, ffmpeg encodes them, and the score is synthesised in numpy. Pipeline steps 8–10 (keyframes and AI motion prompts) are replaced by a deterministic renderer, `index.html`, which treats every frame as a function of `t`.
 
-## 1 · Intake (assumptions, not questions)
+## 0 · Why v1 failed (the owner said "it's just alright")
 
-- Format: trailer, delivered as **social vertical** (TikTok, Reels, Shorts). 1080×1920, 30 fps, 32.0 s, H.264 + AAC.
-- Goal: one action from a stranger — open the Blind Jury link. Everything that doesn't serve that gets cut.
-- Audience: 16–30, fashion-curious, competitive, watching sound-off first.
-- Constraints carried from the project: critique is about **clothes and styling only**; seeded numbers are **labelled simulated**;
-  photos limited to **Unsplash, Pexels and CC BY 2.0** (no BY-SA, so the trailer can't inherit share-alike terms); no paid tools.
-- Shot budget: 32 s ÷ ~2 s average = 16 shots.
+Diagnosed against `failure-modes.md`, `editing-and-assembly.md` and `genre-playbooks.md`:
 
-## 2 · Breakdown (non-narrative: claim + proof replace subtext)
+| Symptom | Rule broken | v2 repair |
+|---|---|---|
+| Feels like a template | Anti-slideshow rule 6 (metronome): 11 of 13 shots were exactly 2.0 s | Shot lengths run 3.2 · 1.6 · 1.2 · 2.0 · 3.2 · 2.0 · 1.6 · 2.4 · 2.0, then an accelerating run |
+| Same picture every shot | Rules 2 and 3: the same layout (headline on top, card in the middle) every time | Every shot changes size or axis: type-only, a full silhouette walking at camera, a penalty card, a zoom replay, split bars, solid silhouettes |
+| No point of view | Commercial engine: "a single claim made visible in one action". v1 toured six features | One claim, **SNOB is the only judge that won't lie to you**, proven as a sport |
+| Outfits too small to matter | Fashion playbook: "the silhouette is the product". Subjects were 470 px cards | Cut-outs walk toward camera until they fill 60–70 % of the frame height |
+| Polite, ringtone-y music | Sound has to drive the trailer | 150 BPM hard techno with an acid line (the sound of runway shows and hard-techno fit edits), plus broadcast SFX: whistle, crowd, marker squeak, rewind |
+| UI-demo vocabulary | Every startup trailer has rings and leaderboards | A sports-broadcast language for clothes: telestrator, PLAY OF THE DAY, FOUL, INSTANT REPLAY, a scorebug and a ticker |
 
-- **Claim:** getting dressed is now a competitive sport, and you can play today.
-- **Single visible proof:** a real outfit gets a real number in front of you, then the crowd disagrees with it.
-- **Denied ending (trailer contract):** the viewer's own critic type. The trailer shows six of them and stops on `THE ???`.
+## 1 · Intake
 
-## 3 · Beat map
+- **Format:** a trailer delivered as social vertical (TikTok, Reels, Shorts), 1080×1920, 30 fps, 32.0 s, H.264 + AAC.
+- **One action:** open the Blind Jury link and rate 10 fits.
+- **Audience:** 16–30, fashion-literate and online. They have all been hyped up by a group chat.
+- **Sound:** off first, so every beat reads with sound off. With sound on it should feel like a club.
 
-Format owns the blocks: vertical = hook ≤1 s · change by 3 s · change by 7 s · payoff before 15 s; trailer = premise 0–35 % · escalation
-35–80 % · silence · barrage + button 80–100 %. Format wins where they collide; the trailer fills them.
+## 2 · Logline, claim, contract
 
-| # | Block | Story function | State in → out (viewer) | Visual action | Shot family | Sec |
-|---:|---|---|---|---|---|---:|
-| 1 | Hook | Pose the question in frame 1 | Scrolling → "do I dress well?" | Headline is legible on frame 0; outfits parade under it and two get stamped 41 and 96 | establishing | 2 |
-| 2 | Change @2 s | Answer with the brand's line | Curious → invited | `LET'S FIND OUT.` rises letter by letter on flare; the beat drops | reveal | 2 |
-| 3 | Premise | Show the mechanic once | Invited → understands | `POST ONE FIT.` A card rises, a shutter fires, the ring fills to 90 ELITE, the critic speaks | insert/detail | 4 |
-| 4 | Change @8 s | Show the stakes run both ways | Understands → amused | Three cards: 96 ICON, 73 SOLID, 41 ROUGH — `SOME DAYS: ICON. SOME DAYS: EVICTED.` | relation | 2 |
-| 5 | Escalation | Add other people | Amused → engaged | `THEN THE CROWD VOTES.` Cards fling left and right; the tally climbs to 94 % | relation | 2 |
-| 6 | **Payoff @13 s** | Conflict: critic vs crowd | Engaged → takes a side | CRITIC 62 · CROWD 94 % → `ROBBED.` stamp, screen kicks | reveal | 2 |
-| 7 | Escalation | Scale: it's a league | Takes a side → wants to win | Leaderboard; YOU climbs from 6th to 1st | relation | 2 |
-| 8 | Escalation | Depth: it tracks you | Wants to win → invested | Dark stats: taste match 71 %, streak 12, ovations 4 | insert/detail | 2 |
-| 9 | Escalation | The hook for the CTA | Invested → needs to know | `WHAT KIND OF CRITIC ARE YOU?` A reel spins through the types and stops on `THE ???` | reveal | 2 |
-| 10 | Escalation | The exact thing they'll do | Needs to know → knows how | `RATE 10 FITS. BLIND.` A slider drags to 88 and locks; next card drags to 34 and locks | insert/detail | 3 |
-| 11 | Silence | Give the barrage scale | Hyped → leaning in | Midnight, one mono line: `NO NAMES · NO FACES · JUST CLOTHES` | aftermath | 1 |
-| 12 | Barrage | Compress the offer | Leaning in → convinced | `TEN FITS.` `BLIND.` `ONE VERDICT.` `YOURS.` — one per second | reveal | 4 |
-| 13 | Button | Name the action | Convinced → taps | Wordmark lands, `EVERYBODY'S A CRITIC.` `PROVE IT.`, link pill, fine print | reveal | 4 |
+- **Logline:** your friends lie about your outfits; SNOB turns getting dressed into a sport with honest, blind judges, and dares you to play.
+- **Claim:** *SNOB won't lie to you.*
+- **Proof:** real outfits get called like sports plays (90, 41, ROBBED).
+- **Denied ending:** your critic type is `THE ???`. The only way to find out is to rate.
 
-## 4 · Style lens
+## 3 · Concept: hybrid, split by domain (genre-playbooks, "Hybrid and subverted genre")
 
-**None.** A packaged lens outranks the genre on palette and lighting, and SNOB's palette is fixed (Powder / Flare / Ink).
-Nearest candidate was Fincher (locked frames, precise, judgmental), rejected because its sodium-green grade fights the brand.
-The trailer and social-vertical playbooks set the craft dials instead.
+| Dial | Owner | Rule |
+|---|---|---|
+| Engine / contract | Trailer + social vertical | Hook in second 1, change by 3 s, escalate, one silence, barrage, button |
+| Camera / blocking | **Fashion** | Full silhouette, walk toward camera, hold still, then one gesture; the garment is the only chroma event on Powder |
+| Palette | Brand | Powder and Ice grounds, Ink type, Flare only for slams, stamps and telestrator |
+| Graphics | **Sports broadcast** | Scorebug, ticker, telestrator, PLAY OF THE DAY / FOUL / REPLAY |
+| Pacing / sound | **Sports broadcast × club** | Play → foul → replay → result, cut to a 150 BPM grid (beat 0.4 s = 12 frames, bar 1.6 s = 48 frames) |
+| Type | Both, on purpose | Bodoni italic is the *voice* (magazine, the critic) and Archivo Extended Black is the *scoreboard*. Vogue meets ESPN. That pairing is the brand in one glance |
 
-## 5 · Director's book
+## 4 · Beat sheet (premise 0–35 %, escalation 35–75 %, silence, barrage + button)
 
-**Frame.** 1080×1920. Safe area: top 230 px and bottom 384 px carry platform chrome; the right 150 px below y=900 carries the like and
-share stack. All type sits inside x 72–1008, y 230–1536; nothing that matters goes in the right column below the fold line.
+| Act | Beat | Time | Job |
+|---|---|---|---|
+| 1 | The lie | 0.0–3.2 | A human truth on frame 0 |
+| 1 | The turn | 3.2–6.0 | THEY LIED. → SNOB won't. Brand inside 5 s |
+| 1 | The world | 6.0–8.0 | Getting dressed is now a sport (the broadcast opens) |
+| 2 | Play of the day | 8.0–11.2 | Proof 1: a big score, earned (90) |
+| 2 | Foul | 11.2–13.2 | Proof 2: the honest low score (41) |
+| 2 | Replay | 13.2–14.8 | Proof 3: the joke lives in the detail |
+| 2 | Critic vs crowd | 14.8–17.2 | Stakes: the crowd disagrees, ROBBED. |
+| 2 | Your turn | 17.2–19.2 | The mechanic: rate fits, blind |
+| 2 | Accelerating run | 19.2–22.4 | No names, no faces, just clothes |
+| 2 | Tease | 22.4–24.0 | What kind of critic are you? THE ??? |
+| — | **Silence** | 24.0–25.6 | One bar of true silence: "Everybody thinks they dress well." |
+| 3 | Barrage | 25.6–28.8 | PROVE IT. Then TEN / FITS. / BLIND. / ONE / VERDICT. / YOURS. |
+| 3 | Button | 28.8–32.0 | The wordmark and the link |
 
-**Framing policy.** Trailer blocking rule: the subject (a card or a word) is never smaller than a quarter of frame height (480 px).
-No phone mockups: the trailer is already playing on a phone, and a phone inside a phone shrinks every subject below that rule.
+## 5 · Shot list
 
-**Camera grammar.** The camera is locked. One large move per act, and only these:
-Act 1 — the card rise in shot 3 · Act 2 — the leaderboard climb in shot 7 · Act 3 — the wordmark settle in shot 13.
-Type moves; the frame doesn't. Downbeat hits may punch scale by ≤ 4 %. One screen kick in the whole piece: the ROBBED stamp.
+The scorebug ("● LIVE · SNOB LEAGUE · WK 12") and the ticker ("SIMULATED BROADCAST · BLIND JURY NO. 001 OPENS NOW · NO NAMES · NO FACES · JUST CLOTHES") hold from 6.0 to 22.4 s. They glue act 2 together and carry the *simulated* label.
 
-**Light.** Flat graphic light. The only "light" is the flare gradient drifting under grain. No lens flares, no glows.
+| Shot | In–Out | Ground | Picture | Type | Sound |
+|---|---|---|---|---|---|
+| S01 | 0.0–3.2 | Powder | Act-1 move: a slow push from 1.00 to 1.07. Chat bubbles pop in at 0.8, 1.2, 1.6 and 2.0; flare LIE stamps slam at 2.4, 2.6, 2.8 and 3.0 | *Your friends said it looked good.* (Bodoni, legible on frame 0) · obsessed 😍 · SLAYYY · 10/10 no notes · so brave omg | Sub drone, filtered acid tick, a ding per bubble, stamps on 8ths, reverse swell |
+| S02 | 3.2–4.8 | Flare | Slam with a 1-frame flash and a shake | THEY / LIED. · *(so did your mirror.)* at 4.0 | DROP: impact + crash, the kick starts |
+| S03 | 4.8–6.0 | Powder | The wordmark slams and the ring spins in | SN◯B · *won't.* at 5.2 | Hit, hats enter |
+| S04 | 6.0–8.0 | Ice | Diagonal stripe wipe, then lines whip in with motion blur on 8ths; the scorebug and ticker come on | GETTING / DRESSED / IS NOW A / SPORT. | Whoosh + crash; the acid line opens |
+| S05 | 8.0–11.2 | Powder | Act-2 move: **f39 walks at camera**, 5 steps on the beat (8.0–9.6), stops, holds. The telestrator rings the jacket from 9.6 | PLAY OF THE DAY · VISIBLE FROM SPACE. (10.0) · **90** ELITE (10.4) | Steps on the kick, marker squeak, crowd swell on 90 |
+| S06 | 11.2–13.2 | Flare | f16 drops in like a penalty card; the telestrator rings the sandals from 11.6 | FOUL. · NOBODY TOLD THE SANDALS. (12.0) · **41** EVICTED (12.4) | Referee whistle; the kick drops for a beat; impact on 41 |
+| S07 | 13.2–14.8 | Ice | Stripe wipe, then f33 in stuttered slow-motion zooms toward the sock, with scanlines; an arrow draws at 13.8 | INSTANT REPLAY · ONE. LOUD. SOCK. (14.0) | Rewind scratch, half-time drums |
+| S08 | 14.8–17.2 | Powder | f28 tracks in laterally; the critic and crowd bars race | THE CRITIC 62 · THE CROWD 94% · ROBBED. (16.4) | Groove back, tally ticks, stamp + impact |
+| S09 | 17.2–19.2 | Flare | f57 card with a slider: drag 50→88, LOCKED | YOUR TURN. · Rate 10 fits. Blind. | Zip, lock click |
+| S10 | 19.2–22.4 | Alternating | Accelerating run: cuts of 0.8 / 0.8 / 0.4 / 0.4 / 0.4 / 0.4 s, each outfit stomping at camera | NO NAMES. / NO FACES. / JUST / CLOTHES. / 96 / 41 | A stab on every cut |
+| S11 | 22.4–24.0 | Ink | A persona reel spins and stops on THE ??? at 23.6 (the denied ending) | WHAT KIND OF CRITIC ARE YOU? | Riser, snare roll, reel clicks; the kick drops at 23.2 |
+| S12 | 24.0–25.6 | Powder | Empty | *Everybody thinks they dress well.* | **Silence** until a reverse swell from 25.2 |
+| S13 | 25.6–28.8 | Flare, then alternating | PROVE IT. slam for 0.8 s, then six 0.4 s cuts of solid silhouettes stomping behind the words | PROVE IT. · TEN · FITS. · BLIND. · ONE · VERDICT. · YOURS. | Biggest drop, a hit on every cut |
+| S14 | 28.8–32.0 | Powder | Act-3 move: the wordmark settles from 0.9 to 1.0 | Everybody's a critic. · Blind Jury No. 001 is open. · RATE 10 FITS → LINK IN BIO · URL · fine print | Final hit + chord, ring-out |
 
-**Palette and colour script.** Powder `#c9d8ec` is home; Ice `#dbe7f7` for explanation; Flare `#ff5a2c` is reserved for heat
-(the line, scores ≥ 90, the crowd, the question, the barrage, the CTA); Ink `#0a1230` for type; Midnight `#070c1f` for stats and the silence.
-Script: Powder → **Flare** → Powder → Ice → Powder → Ice → Powder → Midnight → **Flare** → Ice → Midnight → Flare/Midnight/Powder/Flare → Powder.
+## 6 · Invariants (continuity bible)
 
-**Production design.** The app's own language: 36 px card radius, JetBrains Mono labels at 0.13 em tracking, Bodoni italic for the critic's
-voice, Archivo Expanded ExtraBold uppercase for display, Archivo Condensed for numbers. Grain on every frame.
+- **Type:** Archivo Variable at stretch 125 % and weight 900 for the scoreboard voice; Bodoni Moda italic for the critic voice; JetBrains Mono for broadcast labels.
+- **Colour:** Powder #c9d8ec · Ice #dbe7f7 · Ink #0a1230 · Flare #ff5a2c. No other hues except the garments themselves.
+- **Telestrator:** flare, a 14 px round-capped hand-drawn wobble, drawn on in 0.35 s. Labels are ink text on flare tape at −3°.
+- **Photos:** Unsplash, Pexels and CC BY 2.0 only, never BY-SA. Cut-outs never exceed about 1.8× their source pixels in the walking shots; S13 uses solid silhouettes, which have no resolution limit.
+- **Criticism** is only ever about clothes: the jacket, the sandals, the sock. Never bodies.
 
-**Performance.** The critic is deadpan. Lines are quoted from the ballot verbatim and are about clothes only.
-
-**Editing.** Hard cuts on the music grid only (120 BPM: beat = 15 frames, bar = 60). ASL 2.0 s overall —
-Act 1 2.5 s (log: trailer default 3–6 s → chose 2.5 s because the vertical contract demands changes at 3 s and 7 s),
-Act 2 2.2 s, barrage 1.0 s (vertical floor 0.7 s respected), button 4 s.
-
-**Sound.** Music drives picture. UI sounds are the foley (shutter, ticks, swipes, stamps). One full stop of silence at 23–24 s.
-One hit on the logo. Must also work sound-off: every idea is on screen as type.
-
-**Invariants (repeat verbatim everywhere).**
-`palette: powder #c9d8ec · ice #dbe7f7 · flare #ff5a2c · ink #0a1230 · midnight #070c1f`
-`type: display Archivo wdth125 wght800 upper −0.02em lh0.88 · numbers Archivo wdth62 wght800 · critic Bodoni Moda italic 450 · labels JetBrains Mono 500 upper 0.13em`
-`rules: clothes-only critique · simulated data labelled · photos Unsplash/Pexels/CC BY only · safe area x72–1008 y230–1536`
-
-## 6–7 · Blocking and shot plan
-
-Bodies are photographs, so blocking here is card placement: where the card enters, where it rests, and what it shares the frame with.
-
-| Shot | In–Out | Bg | Subject and placement (start → motion → end) | Move | On-screen type | Assets |
-|---|---|---|---|---|---|---|
-| SH01 | 0:00–0:02 | Powder | Headline top block, static from frame 0; cutouts walk right→left at 260 px/s, feet at y 1500; stamps land on f16 @0.95 and f01 @1.45 | locked | EVERYBODY THINKS THEY DRESS WELL. · `41 ROUGH` · `96 ICON` | cutouts f39 f16 f01 f33 f25 f22 f57 f46 (f21 has no cutout; f16 · Pexels) |
-| SH02 | 0:02–0:04 | Flare | Three words rise per letter from a clipped baseline, left-aligned, centred vertically | slow push 1.00→1.04 | LET'S FIND OUT. · kicker SNOB · BLIND JURY NO. 001 | — |
-| SH03 | 0:04–0:08 | Powder | Card enters from +420 px and settles @4.7 (spring); flash @5.0; ring fills 0→90 from 5.3 to 6.4; quote types from 6.5 | **Act 1 move** | EVERY DAY · POST ONE FIT. · 90 ELITE · "Orange against snow and black. Planes could land on this. Planes should." | f39 |
-| SH04 | 0:08–0:10 | Ice | Three cards fan in from below, staggered 0.12 s; tags stamp @8.5 (96) and @9.0 (41) | locked | SOME DAYS: ICON. / SOME DAYS: EVICTED. | f01 f22 f21 |
-| SH05 | 0:10–0:12 | Powder | Stack of three; top card flings right @10.5, left @11.0, right @11.5; tally 61→94 % | locked | THEN THE CROWD VOTES. · CROWD 94% | f33 f25 f57 |
-| SH06 | 0:12–0:14 | Ice | Card left; CRITIC 62 and CROWD 94 % tiles slide in right @12.2/12.45; stamp @13.0 with a 6 px kick | locked | THE CRITIC VS THE CROWD · ROBBED. | f28 |
-| SH07 | 0:14–0:16 | Powder | Six rows; YOU (flare) rises from 6th to 1st 14.4→15.4, the others step down | **Act 2 move** | SIMULATED LEAGUE · WEEK 12 · CLIMB THE LEAGUE. · A 93 TODAY TAKES 1ST. | — |
-| SH08 | 0:16–0:18 | Midnight | Ring + two tiles count up 16.2→17.4 | locked | TRAIN YOUR TASTE. · TASTE MATCH 71% · STREAK 12 · OVATIONS 4 | — |
-| SH09 | 0:18–0:20 | Flare | Reel window spins through the seven types, decelerates, stops @19.5 on THE ??? | locked | WHAT KIND OF CRITIC ARE YOU? | — |
-| SH10 | 0:20–0:23 | Ice | Card + slider; knob drags 50→88 (20.4–21.0), LOCKED @21.2, card exits left 21.5; next card, 50→44 (21.9–22.4), LOCKED @22.6 | locked | PRE-LAUNCH · BLIND JURY NO. 001 · RATE 10 FITS. BLIND. | f57 f25 |
-| SH11 | 0:23–0:24 | Midnight | One line fades in @23.1 | locked | NO NAMES · NO FACES · JUST CLOTHES | — |
-| SH12a–d | 0:24–0:28 | Flare / Midnight / Powder / Flare | Word slams from 1.25→1.0 in 4 frames on each downbeat; a card punches on the off-beat | locked | TEN FITS. · BLIND. · ONE VERDICT. · YOURS. | f01 f39 f33 f46 |
-| SH13 | 0:28–0:32 | Powder | Wordmark settles 0.92→1.0 (spring) on the hit; lines stack in 0.4 s apart; hold | **Act 3 move** | SNOB · EVERYBODY'S A CRITIC. · PROVE IT. · RATE 10 FITS → LINK IN BIO · URL · fine print | — |
-
-## 11 · Sound plan
-
-| Section | Music | Foley / UI | Spot FX | Silence |
-|---|---|---|---|---|
-| 0–2 hook | Kick and sub through a closed low-pass, ticking hats | — | Two stamps (1.0, 1.5); reverse swell into 2.0 | — |
-| 2–10 premise | **Drop @2.0**: four-on-the-floor, claps on 2 and 4, eighth hats, A-minor bass, pluck arpeggio Am–F–C–G | Shutter @5.0, ring-fill ticks 5.3–6.4, typing ticks 6.5–7.6 | Score hit @6.4; stamps @8.5, @9.0 | — |
-| 10–23 escalation | Adds open hats and chord stabs; riser and snare roll 21–23 | Swipes @10.5/11.0/11.5, rank ticks 14.4–15.4, count ticks 16.2–17.4, reel clicks 18.0–19.5, slider zips, lock clicks | ROBBED stamp + sub @13.0 (loudest FX so far) | — |
-| 23–24 | Everything cut | — | — | **Full stop**, 1.0 s |
-| 24–28 barrage | One impact per downbeat, rising A–C–D–E, clap on each off-beat | — | — | — |
-| 28–32 button | Final hit + bell on the wordmark, reverb tail to the end | — | — | Tail decays into the loop point |
-
-Mix: −14 LUFS integrated, true peak ≤ −1 dBTP, checked on a phone speaker profile (nothing important below 120 Hz alone).
-
-## 12 · Edit
-
-Rendered as one composition, so the edit is the timeline in `index.html` (`SHOTS`). All transitions are hard cuts on the grid, except
-SH01→SH02, which cuts on the drop. Exported as `public/trailer/snob-trailer.mp4` plus a poster frame.
-
-## 13 · QC gates
+## 7 · QC gates
 
 | Check | Pass condition |
 |---|---|
 | Hook | Frame 0 reads as a complete sentence with sound off |
-| Changes | A new number on screen by 1.0 s, a new scene at 2.0 s, a new idea at 8.0 s, payoff (ROBBED) at 13.0 s |
-| Safe area | No type outside x 72–1008, y 230–1536; nothing important in the right 150 px below y 900 |
-| Legibility | Every line readable when the frame is shown at 360 px wide |
-| Subject size | Every card and headline ≥ 480 px tall, or a word ≥ 96 px cap height |
+| Changes | Bubbles by 0.8 s, a new scene at 3.2 s, the world at 6.0 s, the first proof by 10.4 s |
+| Rhythm | No three consecutive shots within 0.3 s of each other in length, except the declared accelerating run |
+| Safe area | Settled type stays inside x 72–1008 and y 230–1536. Below y 900, type stays inside x 72–930 |
+| Legibility | Labels 24 px or larger, fine print 22 px or larger |
 | Sync | Every hit lands within ±1 frame of its cut |
-| Silence | 23.0–24.0 s below −60 dBFS |
-| Rules | Clothes-only lines; SIMULATED label on the league and in the fine print; no BY-SA photo in any frame |
+| Silence | 24.0–25.2 s below −60 dBFS |
+| Rules | Clothes-only lines; SIMULATED on the ticker and in the fine print; no BY-SA photo |
 | Loudness | −14 ± 1 LUFS, true peak ≤ −1 dBTP |
