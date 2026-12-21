@@ -72,7 +72,7 @@ if (stillsArg) {
   const ff = spawn("ffmpeg", [
     "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
     "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", "9M", "-bufsize", "18M", "-pix_fmt", "yuv420p",
-    "-profile:v", "high", "-level", "4.2", "-x264-params", "keyint=60:min-keyint=30", "-movflags", "+faststart", silent,
+    "-profile:v", "high", "-level", "4.2", "-x264-params", "keyint=48:min-keyint=24", "-movflags", "+faststart", silent,
   ], { stdio: ["pipe", "inherit", "inherit"] });
   const done = new Promise((res, rej) => ff.on("close", (c) => (c === 0 ? res() : rej(new Error(`ffmpeg ${c}`)))));
   const first = Math.round(fromArg * FPS), last = Math.round((toArg ?? DUR) * FPS);
@@ -114,7 +114,7 @@ if (stillsArg) {
     if (stats.TP <= -1.1 && Math.abs(stats.I + 14) <= 0.5) break;
     ceiling -= 0.4;
   }
-  await run("ffmpeg", ["-y", "-loglevel", "error", "-ss", "3.1", "-i", out, "-frames:v", "1", "-q:v", "2", join(outDir, "snob-trailer-poster.jpg")]);
+  await run("ffmpeg", ["-y", "-loglevel", "error", "-ss", "1.5", "-i", out, "-frames:v", "1", "-q:v", "2", join(outDir, "snob-trailer-poster.jpg")]);
   console.log(`trailer → ${out}`);
 }
 if (errors.length) { console.error("page errors:\n" + errors.join("\n")); process.exitCode = 1; }

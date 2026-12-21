@@ -1,21 +1,27 @@
 <!doctype html>
 <!--
-  SNOB launch trailer v2, "THE SPORT": deterministic renderer.
-  Every frame is a pure function of time: window.renderFrame(t). render.mjs steps t at 30 fps,
+  SNOB launch trailer v3, "THE THRILLER": deterministic renderer.
+  Every frame is a pure function of time: window.renderFrame(t). render.mjs steps t at 24 fps,
   screenshots the 1080×1920 stage and pipes the frames to ffmpeg. Shot timings follow DIRECTOR.md
-  and land on the 150 BPM grid of score.py (beat = 0.4 s = 12 frames).
-  Serve the repo root (python3 -m http.server) and open /marketing/trailer/index.html?t=9.8 to scrub.
+  and match the cue sheet in score.py (one frame = 1/24 s).
+  Serve the repo root (python3 -m http.server) and open /marketing/trailer/index.html?t=10.6 to scrub.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>SNOB: THE SPORT (trailer v2)</title>
+<title>SNOB: THE THRILLER (trailer v3)</title>
 <style>
   @font-face {
     font-family: "Archivo V";
     src: url(/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2-variations");
     font-weight: 100 900;
     font-stretch: 62% 125%;
+  }
+  @font-face {
+    font-family: "Bodoni V";
+    font-style: normal;
+    src: url(/node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2) format("woff2-variations");
+    font-weight: 400 900;
   }
   @font-face {
     font-family: "Bodoni V";
@@ -29,69 +35,56 @@
     font-weight: 100 800;
   }
   html, body { margin: 0; background: #111; }
-  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #c9d8ec; color: #0a1230;
-    font-family: "Archivo V", "Noto Color Emoji"; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; color: #e8eef8;
+    font-family: "Archivo V"; -webkit-font-smoothing: antialiased; }
   #world { position: absolute; inset: 0; }
   .scene { position: absolute; inset: 0; display: none; overflow: hidden; }
   .abs { position: absolute; }
-  .board { font-family: "Archivo V"; font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: -0.025em; line-height: 0.86; white-space: nowrap; }
-  .num { font-family: "Archivo V"; font-stretch: 62%; font-weight: 900; letter-spacing: -0.02em; line-height: 0.78; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
-  .voice { font-family: "Bodoni V"; font-style: italic; font-weight: 500; letter-spacing: -0.02em; line-height: 0.98; }
-  .mono { font-family: "Mono V"; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
-  .tape { position: absolute; font-family: "Archivo V"; font-stretch: 112%; font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em;
-    padding: 14px 22px 10px; line-height: 1; white-space: nowrap; box-shadow: 0 18px 34px -16px rgba(10, 18, 48, 0.55); transform-origin: 0 50%; }
-  .outline { paint-order: stroke fill; }
-  .bubble { position: absolute; left: 72px; background: #fff; color: #0a1230; border-radius: 46px 46px 46px 14px; padding: 24px 38px 26px;
-    font-family: "Archivo V", "Noto Color Emoji"; font-stretch: 105%; font-weight: 600; font-size: 64px; white-space: nowrap; transform-origin: 0 100%;
-    box-shadow: 0 24px 40px -26px rgba(10, 18, 48, 0.5); }
-  .stamp { position: absolute; font-family: "Archivo V"; font-stretch: 125%; font-weight: 900; color: #ff5a2c; border: 9px solid #ff5a2c;
-    border-radius: 18px; padding: 10px 22px 2px; font-size: 92px; line-height: 0.95; background: rgba(255, 255, 255, 0.86); }
-  .fig { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; will-change: transform; }
-  .sil { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
-  #grain { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; mix-blend-mode: overlay; opacity: 0.13; z-index: 100; image-rendering: pixelated; }
-  #flash { position: absolute; inset: 0; z-index: 90; opacity: 0; pointer-events: none; }
-  .scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(10,18,48,0.10) 0 2px, transparent 2px 5px); pointer-events: none; }
+  .didone { font-family: "Bodoni V"; font-weight: 500; font-variation-settings: "opsz" 18; letter-spacing: 0.005em; line-height: 1.12; }
+  .italic { font-style: italic; }
+  .caps { font-family: "Archivo V"; font-stretch: 112%; font-weight: 600; text-transform: uppercase; letter-spacing: 0.26em; white-space: nowrap; }
+  .ui { font-family: "Archivo V"; font-stretch: 100%; }
+  .num { font-family: "Archivo V"; font-stretch: 62%; font-weight: 900; letter-spacing: -0.02em; line-height: 0.8; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .mono { font-family: "Mono V"; font-weight: 500; letter-spacing: 0.04em; white-space: nowrap; }
+  .fig { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }
+  .sil { position: absolute; left: 0; top: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  #vignette { position: absolute; inset: 0; z-index: 80; pointer-events: none; background: radial-gradient(ellipse 75% 60% at 50% 46%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.62) 100%); }
+  #flash { position: absolute; inset: 0; z-index: 90; opacity: 0; pointer-events: none; background: #f4f7fc; }
+  #grain { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; mix-blend-mode: overlay; z-index: 100; image-rendering: pixelated; }
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="world"></div>
-  <svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+  <div id="vignette"></div>
   <div id="flash"></div>
   <canvas id="grain" width="540" height="960"></canvas>
 </div>
 <script>
 "use strict";
-const W = 1080, H = 1920, FPS = 30, DUR = 32, BEAT = 0.4;
-const X0 = 72, X1 = 1008, SAFE_R = 930;
-const C = { powder: "#c9d8ec", ice: "#dbe7f7", flare: "#ff5a2c", ink: "#0a1230", white: "#ffffff" };
-const stage = document.getElementById("stage"), world = document.getElementById("world"), defs = document.getElementById("defs");
+const W = 1080, H = 1920, FPS = 24, DUR = 35.5, FR = 1 / FPS;
+const C = { powder: "#c9d8ec", ice: "#dbe7f7", flare: "#ff5a2c", ink: "#0a1230", text: "#e8eef8", ground: "#04060d" };
+const stage = document.getElementById("stage"), world = document.getElementById("world");
 
 /* ── cue sheet (mirrors score.py) ───────────────────────────────────── */
 const T = {
-  DROP1: 3.2, BRAND: 4.8, WIPE: 6.0, WORLD: 6.4, PLAY: 8.0, PLAY_STOP: 9.6, LABEL1: 10.0, SCORE1: 10.4,
-  FOUL: 11.2, SQUEAK2: 11.6, LABEL2: 12.0, SCORE2: 12.4, REPLAY: 13.2, ARROW3: 13.8, LABEL3: 14.0,
-  CROWD: 14.8, ROBBED: 16.4, TURN: 17.2, ZIP: 17.6, LOCK: 18.0, RUN: 19.2, TEASE: 22.4, REEL_STOP: 23.6,
-  SILENCE: 24.0, SWELL: 25.2, DROP2: 25.6, BUTTON: 28.8,
+  CARD1: 3.0, MIRROR: 5.5, CARD2: 8.0, MIRROR2: 9.75, FLASH0: 10.5, BLACK: 11.0, CARD3: 11.5,
+  CRITIC: 13.5, CARD4: 15.25, F1: 16.5, CARD5: 17.125, F2: 18.25, CARD6: 18.875, F3: 19.75, JURY: 20.5,
+  SILENCE: 25.5, TITLE: 27.25, BUTTON: 30.0, END: 32.0,
 };
-const RUN_CUTS = [19.2, 20.0, 20.8, 21.2, 21.6, 22.0, 22.4];
-const BARRAGE = [26.4, 26.8, 27.2, 27.6, 28.0, 28.4, 28.8];
+const BARRAGE = [0, 12, 24, 34, 44, 52, 60, 66, 72].map((f) => 22.5 + f * FR);
 
 /* ── math ───────────────────────────────────────────────────────────── */
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const prog = (t, a, b) => clamp((t - a) / (b - a));
 const lerp = (a, b, x) => a + (b - a) * x;
 const eOut = (x) => 1 - Math.pow(1 - x, 3);
-const eExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
 const eInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const sInOut = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));
 const decay = (t, at, tau) => (t >= at ? Math.exp(-(t - at) / tau) : 0);
-function spring(t, k = 170, c = 20) {
-  if (t <= 0) return 0;
-  const w0 = Math.sqrt(k), z = c / (2 * w0);
-  if (z < 1) { const wd = w0 * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + ((z * w0) / wd) * Math.sin(wd * t)); }
-  return 1 - Math.exp(-w0 * t) * (1 + w0 * t);
-}
 function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let r = Math.imul(seed ^ (seed >>> 15), 1 | seed); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+/** Deterministic per-frame noise in [-1, 1]. */
+const fnoise = (frame, salt) => rng(frame * 7919 + salt * 104729)() * 2 - 1;
 
 /* ── DOM helpers ────────────────────────────────────────────────────── */
 function el(parent, tag, cls = "", style = {}, text) {
@@ -105,603 +98,436 @@ function el(parent, tag, cls = "", style = {}, text) {
 const px = (n) => `${n}px`;
 const set = (e, s) => Object.assign(e.style, s);
 function fitSize(lines, cls, maxW, max, extra = {}) {
-  const probe = el(stage, "div", cls, { position: "absolute", left: "-9999px", top: "0", fontSize: px(100), ...extra });
+  const probe = el(stage, "div", cls, { position: "absolute", left: "-9999px", top: "0", fontSize: px(100), whiteSpace: "nowrap", ...extra });
   let w = 0;
   for (const l of lines) { probe.textContent = l; w = Math.max(w, probe.getBoundingClientRect().width); }
   probe.remove();
   return Math.min(max, Math.floor((100 * maxW) / w));
 }
-const SRC = { f01: [422, 680], f04: [544, 877], f06: [433, 700], f16: [394, 636], f25: [523, 843], f28: [446, 720], f33: [395, 638], f39: [576, 868], f46: [418, 588], f57: [503, 671] };
+const SRC = { f01: [422, 680], f12: [470, 822], f13: [454, 733], f16: [394, 636], f22: [291, 464], f26: [447, 720], f28: [446, 720],
+  f33: [395, 638], f35: [431, 634], f39: [576, 868], f43: [321, 519], f46: [418, 588] };
 const CUT = (id) => `/public/fits/cutouts/${id}.webp`;
-const PHOTO = (id) => `/public/fits/${id}.webp`;
 const PRELOAD = [];
-
-/** A cut-out figure anchored at its feet. h = rendered height at scale 1 (kept ≤ 1.8× the source). */
-function figure(parent, id, h, extra = {}) {
+/** Cut-out sized by height; capped at `cap`× its source so it never goes mushy. */
+function fig(parent, id, h, cap = 1.9, style = {}) {
   const [sw, sh] = SRC[id];
-  h = Math.min(h, Math.round(sh * 1.8));
+  h = Math.min(h, Math.round(sh * cap));
   const w = Math.round((h * sw) / sh);
-  const img = el(parent, "img", "fig", { width: px(w), height: px(h), ...extra });
+  const img = el(parent, "img", "fig", { width: px(w), height: px(h), ...style });
   img.src = CUT(id);
-  return { img, w, h, ax: 540, ay: 1560, s: 1, r: 0, bob: 0 };
+  return { img, w, h };
 }
-function placeFig(f, { ax = f.ax, ay = f.ay, s = f.s, r = f.r, bob = f.bob, split = 0 } = {}) {
-  Object.assign(f, { ax, ay, s, r, bob });
-  f.img.style.transform = `translate(${ax - f.w / 2}px, ${ay - f.h + bob}px) rotate(${r}deg) scale(${s})`;
-  f.img.style.filter = split > 0.01
-    ? `drop-shadow(${-14 * split}px 0 0 rgba(0,190,255,${0.75 * split})) drop-shadow(${14 * split}px 0 0 rgba(255,30,90,${0.6 * split}))`
-    : "none";
-}
-/** Screen position of a point given as fractions of the figure's image. */
-function figPoint(f, fx, fy) {
-  const dx = (fx - 0.5) * f.w * f.s, dy = (fy - 1) * f.h * f.s, a = (f.r * Math.PI) / 180;
-  return [f.ax + dx * Math.cos(a) - dy * Math.sin(a), f.ay + f.bob + dx * Math.sin(a) + dy * Math.cos(a)];
-}
-/** Runway walk at camera: one stomp per step time, a lift between steps, a hip sway. */
-function walk(t, steps, s0, s1) {
-  let s = s0, bob = 0, r = 0;
-  steps.forEach((st, i) => {
-    s += ((s1 - s0) / steps.length) * eOut(prog(t, st, st + 0.16));
-    const next = steps[i + 1];
-    if (next !== undefined && t >= st && t < next) {
-      const f = (t - st) / (next - st);
-      bob = -Math.sin(Math.PI * f) * 18;
-      r = (i % 2 ? 1 : -1) * 1.3 * Math.sin(Math.PI * f);
-    }
-  });
-  return { s, bob, r };
-}
-/** Silhouette: a solid-colour mask of a cut-out (resolution-free, very graphic). */
-function silhouette(parent, id, h, color) {
-  const [sw, sh] = SRC[id];
-  const w = Math.round((h * sw) / sh);
-  const d = el(parent, "div", "sil", { width: px(w), height: px(h), background: color });
-  const pre = new Image(); pre.src = CUT(id); PRELOAD.push(pre); // masks don't block on decode, so preload
+/** A solid-colour silhouette of a cut-out (for hard flash shadows). */
+function sil(parent, id, w, h, color, style = {}) {
+  const d = el(parent, "div", "sil", { width: px(w), height: px(h), background: color, ...style });
+  const pre = new Image(); pre.src = CUT(id); PRELOAD.push(pre);
   d.style.webkitMaskImage = d.style.maskImage = `url(${CUT(id)})`;
-  return { img: d, w, h, ax: 540, ay: 1560, s: 1, r: 0, bob: 0 };
-}
-function slam(e, t, at, from = 1.35, dur = 0.13) {
-  const k = eExpo(prog(t, at, at + dur));
-  e.style.opacity = t >= at ? 1 : 0;
-  e.style.transform = `scale(${lerp(from, 1, k)})`;
-}
-function rgbText(t, at, amp = 10, tau = 0.12) {
-  const k = decay(t, at, tau);
-  return k < 0.02 ? "none" : `${-amp * k}px 0 rgba(0,190,255,${0.8 * k}), ${amp * k}px 0 rgba(255,30,90,${0.7 * k})`;
-}
-function tape(parent, text, bg, fg, size, x, y, rot = -3) {
-  const e = el(parent, "div", "tape", { left: px(x), top: px(y), background: bg, color: fg, fontSize: px(size), opacity: 0 }, text);
-  e._rot = rot;
-  return e;
-}
-function popTape(e, t, at) {
-  const k = spring(t - at, 420, 22);
-  e.style.opacity = t >= at ? 1 : 0;
-  e.style.transform = `rotate(${lerp(e._rot - 10, e._rot, k)}deg) scale(${lerp(1.7, 1, k)})`;
-}
-/* Telestrator: hand-drawn strokes on a full-frame SVG. */
-const SVGNS = "http://www.w3.org/2000/svg";
-function svgLayer(parent) {
-  const s = document.createElementNS(SVGNS, "svg");
-  s.setAttribute("width", W); s.setAttribute("height", H);
-  s.style.cssText = "position:absolute;left:0;top:0;overflow:visible;pointer-events:none";
-  parent.appendChild(s);
-  return s;
-}
-function stroke(svg, color, width = 14) {
-  const p = document.createElementNS(SVGNS, "path");
-  p.setAttribute("fill", "none"); p.setAttribute("stroke", color); p.setAttribute("stroke-width", width);
-  p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
-  svg.appendChild(p);
-  return p;
-}
-function wobblyEllipse(cx, cy, rx, ry, seed) {
-  const r = rng(seed), ph = r() * 6, a0 = -2.3 + r() * 0.4, turns = 1.13;
-  let d = "";
-  for (let i = 0; i <= 90; i++) {
-    const a = a0 + (i / 90) * Math.PI * 2 * turns;
-    const k = 1 + 0.045 * Math.sin(3 * a + ph) + 0.03 * (i / 90);
-    d += `${i ? "L" : "M"}${(cx + Math.cos(a) * rx * k).toFixed(1)},${(cy + Math.sin(a) * ry * k).toFixed(1)}`;
-  }
   return d;
 }
-function draw(p, t, at, dur) {
-  if (!p._len) { p._len = p.getTotalLength(); p.setAttribute("stroke-dasharray", p._len); }
-  const k = eOut(prog(t, at, at + dur));
-  p.setAttribute("stroke-dashoffset", String(p._len * (1 - k)));
-  p.style.opacity = t >= at ? 1 : 0;
-}
-function motionBlurFilter(id) {
-  const f = document.createElementNS(SVGNS, "filter");
-  f.setAttribute("id", id); f.setAttribute("x", "-50%"); f.setAttribute("width", "200%");
-  const g = document.createElementNS(SVGNS, "feGaussianBlur");
-  g.setAttribute("stdDeviation", "0 0");
-  f.appendChild(g); defs.appendChild(f);
-  return g;
-}
-function flareBg(e, t) {
-  const a = 30 + 18 * Math.sin(t * 0.9), b = 25 + 12 * Math.cos(t * 0.7), c = 70 + 15 * Math.cos(t * 0.8), d = 78 + 10 * Math.sin(t * 0.6);
-  e.style.background = `radial-gradient(70% 45% at ${a}% ${b}%, #ff8a5c 0%, rgba(255,138,92,0) 70%), radial-gradient(80% 55% at ${c}% ${d}%, #f2400f 0%, rgba(242,64,15,0) 72%), ${C.flare}`;
-}
-function wordmark(parent, size, color = C.ink, ring = C.flare) {
+function wordmark(parent, size, color = C.text, ring = C.flare) {
   const fs = size * 1.4;
-  const w = el(parent, "div", "board abs", { fontSize: px(fs), lineHeight: "1", display: "flex", alignItems: "center", color, letterSpacing: "-0.02em", fontWeight: 800 });
+  const w = el(parent, "div", "abs", { fontFamily: "Archivo V", fontStretch: "125%", fontWeight: 900, fontSize: px(fs), lineHeight: "1", display: "flex", alignItems: "center", color, letterSpacing: "-0.02em", whiteSpace: "nowrap" });
   el(w, "span", "", {}, "SN");
   const d = size * 1.08, sw = Math.max(2, size * 0.2), r = (d - sw) / 2, circ = 2 * Math.PI * r;
   const o = el(w, "span", "", { display: "inline-block", width: px(d), height: px(d), margin: `0 ${size * 0.06}px 0 ${size * 0.08}px` });
-  o.innerHTML = `<svg width="${d}" height="${d}" style="transform:rotate(-90deg);display:block"><circle cx="${d / 2}" cy="${d / 2}" r="${r}" fill="none" stroke="${ring}" stroke-width="${sw}" stroke-dasharray="${circ}" stroke-dashoffset="0"/></svg>`;
+  o.innerHTML = `<svg width="${d}" height="${d}" style="transform:rotate(-90deg);display:block;overflow:visible"><circle cx="${d / 2}" cy="${d / 2}" r="${r}" fill="none" stroke="${ring}" stroke-width="${sw}" stroke-dasharray="${circ}" stroke-dashoffset="0"/></svg>`;
   el(w, "span", "", {}, "B");
   const c = o.querySelector("circle");
   return { w, ring: (k) => c.setAttribute("stroke-dashoffset", String(circ * (1 - k))) };
 }
-
-/* ── scenes ─────────────────────────────────────────────────────────── */
-const SHOTS = [];
-function shot(id, t0, t1, bg, build, update) {
-  const e = el(world, "div", "scene", { background: bg });
-  e.id = id;
-  const ctx = build(e) || {};
-  SHOTS.push({ id, t0, t1, e, ctx, update });
-}
-
-function buildAll() {
-  /* S01 · 0–3.2 · THE LIE — the sentence is on frame 0; the group chat lies; LIE ×4 */
-  shot("S01", 0, 3.2, C.powder, (e) => {
-    const wrap = el(e, "div", "abs", { inset: "0", transformOrigin: "72px 45%" });
-    const lines = ["Your friends", "said it", "looked good."];
-    const fs = fitSize(lines, "voice", 880, 200);
-    const head = el(wrap, "div", "voice abs", { left: px(X0), top: px(322), fontSize: px(fs) });
-    lines.forEach((l) => el(head, "div", "", {}, l));
-    const msgs = ["obsessed 😍", "SLAYYY", "10/10 no notes", "so brave omg"];
-    const y0 = 322 + fs * 0.98 * 3 + 50;
-    const bubbles = msgs.map((m, i) => el(wrap, "div", "bubble", { top: px(y0 + i * 148), opacity: 0 }, m));
-    const r = rng(7);
-    const stamps = bubbles.map(() => { const s = el(wrap, "div", "stamp", { opacity: 0 }, "LIE."); s._rot = -10 + r() * 20; return s; });
-    return { wrap, bubbles, stamps };
-  }, (t, g, o) => {
-    o.wrap.style.transform = `scale(${1 + 0.05 * eInOut(prog(t, 0, 3.2))})`;
-    o.bubbles.forEach((b, i) => {
-      const at = 0.8 + i * 0.4, k = spring(t - at, 300, 18);
-      set(b, { opacity: t >= at ? 1 : 0, transform: `scale(${lerp(0.4, 1, k)})` });
-    });
-    o.stamps.forEach((s, i) => {
-      const b = o.bubbles[i], at = 2.4 + i * 0.2, k = spring(t - at, 600, 26);
-      const bw = b.offsetWidth, sw = s.offsetWidth;
-      const x = Math.min(X0 + bw - sw * 0.35, SAFE_R - sw);
-      set(s, { left: px(x), top: px(b.offsetTop - 22), opacity: t >= at ? 1 : 0, transform: `rotate(${s._rot}deg) scale(${lerp(2.4, 1, k)})` });
-    });
-  });
-
-  /* S02 · 3.2–4.8 · THEY LIED. */
-  shot("S02", 3.2, 4.8, C.flare, (e) => {
-    const lines = ["THEY", "LIED."];
-    const fs = fitSize(lines, "board", SAFE_R - X0, 330);
-    const by = 860 - fs * 0.86;
-    const block = el(e, "div", "board abs", { left: px(X0), top: px(by), fontSize: px(fs), transformOrigin: "30% 50%" });
-    lines.forEach((l) => el(block, "div", "", {}, l));
-    const sub = el(e, "div", "voice abs", { left: px(X0 + 6), top: px(by + fs * 0.86 * 2 + 40), fontSize: px(84), opacity: 0 }, "(so did your mirror.)");
-    return { block, sub };
-  }, (t, g, o, e) => {
-    flareBg(e, g);
-    slam(o.block, t, 0, 1.45, 0.14);
-    o.block.style.textShadow = rgbText(t, 0, 16, 0.14);
-    const k = eOut(prog(t, 0.8, 1.1));
-    set(o.sub, { opacity: k, transform: `translateY(${(1 - k) * 30}px)` });
-  });
-
-  /* S03 · 4.8–6.0 · SN◯B won't. */
-  shot("S03", 4.8, 6.0, C.powder, (e) => {
-    const wm = wordmark(e, 172);
-    const wont = el(e, "div", "voice abs", { left: "0", right: "0", textAlign: "center", top: px(1010), fontSize: px(210), opacity: 0 }, "won't.");
-    return { wm, wont };
-  }, (t, g, o) => {
-    const w = o.wm.w;
-    set(w, { left: px((W - w.offsetWidth) / 2), top: px(610), transformOrigin: "50% 50%" });
-    slam(w, t, 0, 1.3, 0.12);
-    w.style.textShadow = rgbText(t, 0, 12, 0.12);
-    o.wm.ring(eOut(prog(t, 0, 0.3)));
-    const k = spring(t - 0.4, 200, 20);
-    set(o.wont, { opacity: t >= 0.4 ? 1 : 0, transform: `translateY(${(1 - k) * 60}px)` });
-  });
-
-  /* S04 · 6.0–8.0 · GETTING DRESSED IS NOW A SPORT. (broadcast opens) */
-  shot("S04", 6.0, 8.0, C.ice, (e) => {
-    const lines = ["GETTING", "DRESSED", "IS NOW A", "SPORT."];
-    const fs = fitSize(lines, "board", SAFE_R - X0, 230);
-    const y0 = Math.round(900 - 2 * fs * 0.9);
-    const rows = lines.map((l, i) => {
-      const r = el(e, "div", "board abs", { left: px(X0), top: px(y0 + i * fs * 0.9), fontSize: px(fs), padding: i === 3 ? "0 18px" : "0", marginLeft: i === 3 ? "-18px" : "0" }, l);
-      const id = `mb${i}`;
-      r._blur = motionBlurFilter(id);
-      r.style.filter = `url(#${id})`;
-      return r;
-    });
-    const hi = el(e, "div", "abs", { left: px(X0 - 18), top: px(y0 + 3 * fs * 0.9 - fs * 0.06), height: px(fs * 0.92), background: C.flare, transformOrigin: "0 50%" });
-    e.insertBefore(hi, rows[3]);
-    return { rows, hi, fs };
-  }, (t, g, o) => {
-    const at = [0.4, 0.6, 0.8, 1.2];
-    o.rows.forEach((r, i) => {
-      const k = eExpo(prog(t, at[i], at[i] + 0.2));
-      const vel = (1 - k) * 60;
-      r.style.opacity = t >= at[i] ? 1 : 0;
-      r.style.transform = `translateX(${(1 - k) * 1100}px)`;
-      r._blur.setAttribute("stdDeviation", `${vel.toFixed(1)} 0`);
-    });
-    const hk = eExpo(prog(t, 1.2, 1.4));
-    set(o.hi, { width: px((o.rows[3].offsetWidth + 36) * hk), opacity: t >= 1.2 ? 1 : 0 });
-  });
-
-  /* S05 · 8.0–11.2 · PLAY OF THE DAY (act-2 move: f39 walks at camera) */
-  shot("S05", 8.0, 11.2, C.powder, (e) => {
-    const bar = el(e, "div", "abs", { left: px(X0), top: px(330), display: "flex", height: "64px", zIndex: 6, boxShadow: "0 18px 34px -18px rgba(10,18,48,.6)" });
-    el(bar, "div", "", { width: "22px", background: C.flare });
-    el(bar, "div", "mono", { background: C.ink, color: C.ice, fontSize: "30px", padding: "17px 24px 0" }, "Play of the day");
-    const f = figure(e, "f39", 1060);
-    const svg = svgLayer(e);
-    const ring = stroke(svg, C.flare, 15);
-    const lab = tape(e, "Visible from space.", C.flare, C.ink, 54, 70, 800, -4);
-    const score = el(e, "div", "num abs outline", { left: px(X0), top: px(960), fontSize: px(380), color: C.ink, WebkitTextStroke: `18px ${C.powder}`, opacity: 0 }, "90");
-    const tier = tape(e, "Elite", C.ink, C.ice, 46, X0 + 6, 1272, -2);
-    return { bar, f, ring, lab, score, tier, ringSet: false };
-  }, (t, g, o) => {
-    set(o.bar, { opacity: clamp(t / 0.1), transform: `translateX(${(1 - eExpo(prog(t, 0, 0.25))) * -600}px)` });
-    const steps = [0, 0.4, 0.8, 1.2, 1.6];
-    const wk = walk(t, steps, 0.52, 1.0);
-    const pose = t >= 2.4 ? 1 + 0.018 * Math.sin(Math.min(1, (t - 2.4) / 0.5) * Math.PI) : 1;
-    placeFig(o.f, { ax: 600, ay: lerp(1180, 1450, (wk.s - 0.52) / 0.48), s: wk.s * pose, r: wk.r, bob: wk.bob });
-    if (!o.ringSet && t >= 1.6) {
-      placeFig(o.f, { ax: 600, ay: 1450, s: 1, r: 0, bob: 0 });
-      const [cx, cy] = figPoint(o.f, 0.47, 0.12);
-      o.ring.setAttribute("d", wobblyEllipse(cx, cy, 270, 170, 11));
-      o.ringSet = true;
-      placeFig(o.f, { ax: 600, ay: lerp(1180, 1450, (wk.s - 0.52) / 0.48), s: wk.s * pose, r: wk.r, bob: wk.bob });
-    }
-    if (o.ringSet) draw(o.ring, t, 1.6, 0.35); else o.ring.style.opacity = 0;
-    popTape(o.lab, t, 2.0);
-    slam(o.score, t, 2.4, 1.5, 0.14);
-    popTape(o.tier, t, 2.55);
-  });
-
-  /* S06 · 11.2–13.2 · FOUL. (whistle) */
-  shot("S06", 11.2, 13.2, C.flare, (e) => {
-    const f = figure(e, "f16", 1000);
-    const foul = el(e, "div", "board abs outline", { left: px(X0), top: px(330), fontSize: px(fitSize(["FOUL."], "board", X1 - X0, 300)), transformOrigin: "0 50%", WebkitTextStroke: `16px ${C.flare}`, zIndex: 3 }, "FOUL.");
-    const svg = svgLayer(e);
-    const ring = stroke(svg, C.ink, 15);
-    const lab = tape(e, "Nobody told the sandals.", C.ink, C.ice, 48, X0, 1150, -3);
-    const score = el(e, "div", "num abs outline", { right: px(W - X1), top: px(560), fontSize: px(330), color: C.ink, WebkitTextStroke: `16px ${C.flare}`, opacity: 0, transformOrigin: "100% 50%" }, "41");
-    const tier = tape(e, "Evicted", C.ink, C.flare, 44, 640, 836, 3);
-    return { foul, f, ring, lab, score, tier, ringSet: false };
-  }, (t, g, o, e) => {
-    flareBg(e, g);
-    slam(o.foul, t, 0, 1.5, 0.12);
-    o.foul.style.textShadow = rgbText(t, 0, 14, 0.12);
-    const k = eOut(prog(t, 0, 0.14));
-    placeFig(o.f, { ax: 470, ay: 1440 - (1 - k) * 90, s: lerp(1.12, 1, k), r: 0, bob: 0, split: decay(t, 0, 0.1) });
-    if (!o.ringSet) {
-      placeFig(o.f, { ax: 470, ay: 1440, s: 1, r: 0, bob: 0 });
-      const [cx, cy] = figPoint(o.f, 0.45, 0.905);
-      o.ring.setAttribute("d", wobblyEllipse(cx, cy, 190, 72, 23));
-      o.ringSet = true;
-      placeFig(o.f, { ax: 470, ay: 1440 - (1 - k) * 90, s: lerp(1.12, 1, k), r: 0, bob: 0, split: decay(t, 0, 0.1) });
-    }
-    draw(o.ring, t, 0.4, 0.3);
-    popTape(o.lab, t, 0.8);
-    slam(o.score, t, 1.2, 1.6, 0.13);
-    popTape(o.tier, t, 1.35);
-  });
-
-  /* S07 · 13.2–14.8 · INSTANT REPLAY (stuttered slow-motion zoom to the sock) */
-  shot("S07", 13.2, 14.8, C.ice, (e) => {
-    const f = figure(e, "f33", 1040);
-    el(e, "div", "scan");
-    const bug = el(e, "div", "abs", { left: px(X0), top: px(330), display: "flex", height: "64px" });
-    el(bug, "div", "mono", { background: C.flare, color: C.ink, fontSize: "30px", padding: "17px 22px 0" }, "◀◀ Instant replay");
-    el(bug, "div", "mono", { background: C.ink, color: C.ice, fontSize: "30px", padding: "17px 22px 0" }, "0.25×");
-    const tc = el(e, "div", "mono abs", { left: px(X0), top: px(410), fontSize: "26px", color: C.ink, opacity: 0.7 }, "");
-    const svg = svgLayer(e);
-    const arrow = stroke(svg, C.flare, 15), head = stroke(svg, C.flare, 15);
-    const lab = tape(e, "One. Loud. Sock.", C.flare, C.ink, 60, X0, 640, -4);
-    return { f, tc, arrow, head, lab };
-  }, (t, g, o) => {
-    const tq = Math.floor(t * 10) / 10; // stutter: 10 fps inside 30 fps reads as slow-mo
-    const z = lerp(1, 1.55, eInOut(prog(tq, 0, 1.6)));
-    const P0 = [540 + (0.47 - 0.5) * o.f.w, 1450 - (1 - 0.81) * o.f.h], P1 = [560, 1120];
-    const k = eInOut(prog(tq, 0, 1.6));
-    const px_ = lerp(P0[0], P1[0], k), py_ = lerp(P0[1], P1[1], k);
-    placeFig(o.f, { ax: px_ - (0.47 - 0.5) * o.f.w * z, ay: py_ + (1 - 0.81) * o.f.h * z, s: z, r: 0, bob: 0 });
-    o.f.img.style.filter = "saturate(0.8) contrast(1.06)";
-    const frames = 13 * 3600 * 30 + 42 * 30 + Math.floor(tq * 7.5);
-    o.tc.textContent = `CAM 2 · 00:${String(Math.floor(frames / 30 / 60) % 60).padStart(2, "0")}:${String(Math.floor(frames / 30) % 60).padStart(2, "0")}:${String(frames % 30).padStart(2, "0")}`;
-    const [sx, sy] = figPoint(o.f, 0.47, 0.79);
-    const a0 = [330, 760], c = [200, (a0[1] + sy) / 2 + 40], end = [sx - 60, sy - 70];
-    o.arrow.setAttribute("d", `M${a0[0]},${a0[1]} Q${c[0]},${c[1]} ${end[0]},${end[1]}`);
-    o.arrow._len = 0;
-    const ang = Math.atan2(end[1] - c[1], end[0] - c[0]);
-    const hl = 46, h1 = [end[0] - hl * Math.cos(ang - 0.5), end[1] - hl * Math.sin(ang - 0.5)], h2 = [end[0] - hl * Math.cos(ang + 0.5), end[1] - hl * Math.sin(ang + 0.5)];
-    o.head.setAttribute("d", `M${h1[0]},${h1[1]} L${end[0]},${end[1]} L${h2[0]},${h2[1]}`);
-    o.head._len = 0;
-    draw(o.arrow, t, 0.6, 0.25);
-    draw(o.head, t, 0.85, 0.08);
-    popTape(o.lab, t, 0.8);
-  });
-
-  /* S08 · 14.8–17.2 · THE CRITIC VS THE CROWD → ROBBED. */
-  shot("S08", 14.8, 17.2, C.powder, (e) => {
-    const row = (y, label, val, fill, fg) => {
-      el(e, "div", "mono abs", { left: px(X0), top: px(y), fontSize: "30px" }, label);
-      const n = el(e, "div", "num abs", { right: px(W - X1), top: px(y - 36), fontSize: px(150), color: fg }, "0");
-      const track = el(e, "div", "abs", { left: px(X0), top: px(y + 56), width: px(720), height: "30px", background: "rgba(10,18,48,.12)", borderRadius: "4px" });
-      const bar = el(track, "div", "abs", { left: "0", top: "0", bottom: "0", width: "0", background: fill, borderRadius: "4px" });
-      return { n, bar };
-    };
-    const critic = row(370, "The critic", "62", C.ink, C.ink);
-    const crowd = row(540, "The crowd", "94%", C.flare, C.flare);
-    const f = figure(e, "f28", 750);
-    const stamp = el(e, "div", "board abs", { left: px(100), top: px(1070), fontSize: px(116), color: C.flare, border: `12px solid ${C.flare}`, borderRadius: "26px", padding: "20px 30px 6px", background: "rgba(219,231,247,.88)", opacity: 0, zIndex: 5 }, "ROBBED.");
-    const foot = el(e, "div", "mono abs", { left: px(X0), top: px(660), fontSize: "24px", opacity: 0.6 }, "Simulated votes");
-    return { critic, crowd, f, stamp };
-  }, (t, g, o) => {
-    const fk = eExpo(prog(t, 0, 0.45));
-    placeFig(o.f, { ax: lerp(-300, 540, fk), ay: 1455, s: 1, r: (1 - fk) * -6, bob: 0 });
-    const ck = eOut(prog(t, 0.4, 1.0)), wk = eOut(prog(t, 0.8, 1.5));
-    o.critic.n.textContent = String(Math.round(62 * ck));
-    o.crowd.n.textContent = `${Math.round(94 * wk)}%`;
-    o.critic.bar.style.width = px(720 * 0.62 * ck);
-    o.crowd.bar.style.width = px(720 * 0.94 * wk);
-    const k = spring(t - 1.6, 520, 26);
-    set(o.stamp, { opacity: t >= 1.6 ? 1 : 0, transform: `scale(${lerp(2.6, 1, k)}) rotate(${lerp(-22, -8, k)}deg)` });
-  });
-
-  /* S09 · 17.2–19.2 · YOUR TURN. (the mechanic) */
-  shot("S09", 17.2, 19.2, C.flare, (e) => {
-    const fs = fitSize(["YOUR", "TURN."], "board", SAFE_R - X0, 220);
-    const head = el(e, "div", "board abs", { left: px(X0), top: px(300), fontSize: px(fs), transformOrigin: "0 50%" });
-    el(head, "div", "", {}, "YOUR"); el(head, "div", "", {}, "TURN.");
-    const sub = el(e, "div", "voice abs", { left: px(X0 + 4), top: px(300 + fs * 0.86 * 2 + 24), fontSize: px(62), opacity: 0 }, "Rate 10 fits. Blind.");
-    const cy = 300 + fs * 0.86 * 2 + 112;
-    const cw = 360, ch = Math.round(cw * 671 / 503);
-    const card = el(e, "div", "abs", { left: px((W - cw) / 2 - 40), top: px(cy), width: px(cw), height: px(ch), borderRadius: "30px", overflow: "hidden", boxShadow: "0 40px 70px -30px rgba(10,18,48,.6)" });
-    const img = el(card, "img", "", { width: "100%", height: "100%", objectFit: "cover", display: "block" }); img.src = PHOTO("f57");
-    const lock = el(e, "div", "board abs", { left: px(250), top: px(cy + ch * 0.38), fontSize: px(66), background: C.ink, color: C.ice, padding: "22px 34px 14px", borderRadius: "999px", opacity: 0, zIndex: 4 }, "LOCKED ✓");
-    const num = el(e, "div", "num abs", { left: px(X0), top: px(cy + ch + 18), fontSize: px(110) }, "50");
-    const tier = el(e, "div", "board abs", { right: px(W - SAFE_R), top: px(cy + ch + 36), fontSize: px(50), color: C.ink }, "");
-    const ty = cy + ch + 130;
-    const track = el(e, "div", "abs", { left: px(X0), width: px(SAFE_R - X0), top: px(ty), height: px(14), borderRadius: "7px", background: "rgba(10,18,48,.25)" });
-    const fill = el(track, "div", "abs", { left: "0", top: "0", bottom: "0", borderRadius: "7px", background: C.ink });
-    const knob = el(track, "div", "abs", { top: px(-30), width: px(74), height: px(74), borderRadius: "50%", background: C.ice, border: `8px solid ${C.ink}`, boxSizing: "border-box" });
-    return { head, sub, card, lock, num, tier, fill, knob, tw: SAFE_R - X0 };
-  }, (t, g, o, e) => {
-    flareBg(e, g);
-    slam(o.head, t, 0, 1.4, 0.12);
-    o.head.style.textShadow = rgbText(t, 0, 12, 0.12);
-    const ck = spring(t - 0.05, 180, 19);
-    o.card.style.transform = `translateY(${(1 - ck) * 500}px) rotate(${(1 - ck) * 8 - 2}deg)`;
-    const v = lerp(50, 88, eInOut(prog(t, 0.4, 0.8)));
-    o.num.textContent = String(Math.round(v));
-    o.tier.textContent = t >= 0.4 ? (v >= 85 ? "SHARP" : v >= 80 ? "STRONG" : v >= 70 ? "SOLID" : v >= 60 ? "SHAKY" : "QUESTIONABLE") : "";
-    const x = (v / 100) * o.tw;
-    o.fill.style.width = px(x);
-    set(o.knob, { left: px(x - 37), transform: `scale(${t >= 0.4 && t < 0.8 ? 1.15 : 1})` });
-    const lk = spring(t - 0.8, 460, 24);
-    set(o.lock, { opacity: t >= 0.8 ? 1 : 0, transform: `scale(${lerp(1.9, 1, lk)}) rotate(${lerp(-16, -6, lk)}deg)` });
-    const sk = eOut(prog(t, 1.2, 1.45));
-    set(o.sub, { opacity: sk, transform: `translateY(${(1 - sk) * 24}px)` });
-  });
-
-  /* S10 · 19.2–22.4 · accelerating run: NO NAMES. NO FACES. JUST CLOTHES. 96 · 41 */
-  const RUN = [
-    { id: "f25", bg: C.powder, fg: C.ink, word: "NO NAMES." },
-    { id: "f04", bg: C.ice, fg: C.ink, word: "NO FACES." },
-    { id: "f46", bg: C.flare, fg: C.ink, word: "JUST" },
-    { id: "f06", bg: C.ink, fg: C.flare, word: "CLOTHES." },
-    { id: "f01", bg: C.powder, fg: C.flare, word: "96", tier: "Icon" },
-    { id: "f16", bg: C.flare, fg: C.ink, word: "41", tier: "Evicted" },
-  ];
-  RUN.forEach((r, i) => {
-    const t0 = RUN_CUTS[i], t1 = RUN_CUTS[i + 1];
-    shot(`S10${"abcdef"[i]}`, t0, t1, r.bg, (e) => {
-      const f = figure(e, r.id, 1300);
-      const isNum = !!r.tier;
-      const fs = isNum ? 560 : fitSize([r.word], "board", SAFE_R - X0, 260);
-      const word = el(e, "div", `${isNum ? "num" : "board"} abs outline`, {
-        left: px(X0), top: px(isNum ? 640 : 820), fontSize: px(fs), color: r.fg, WebkitTextStroke: `${isNum ? 20 : 14}px ${r.bg}`, transformOrigin: "0 50%",
-      }, r.word);
-      const tier = isNum ? tape(e, r.tier, C.ink, r.bg === C.flare ? C.flare : C.ice, 56, X0 + 10, 1110, -3) : null;
-      return { f, word, tier, dur: t1 - t0 };
-    }, (t, g, o) => {
-      const k = eOut(prog(t, 0, 0.18));
-      const pk = decay(t, 0, 0.12);
-      placeFig(o.f, { ax: 560, ay: 1640, s: lerp(0.9, 1.0, k) * (1 + 0.03 * pk), r: (i % 2 ? 1 : -1) * 1.5 * (1 - k), bob: -14 * Math.sin(Math.PI * prog(t, 0.18, o.dur)), split: pk });
-      slam(o.word, t, 0, 1.35, 0.1);
-      o.word.style.textShadow = rgbText(t, 0, 12, 0.1);
-      if (o.tier) popTape(o.tier, t, 0.12);
-    });
-  });
-
-  /* S11 · 22.4–24.0 · WHAT KIND OF CRITIC ARE YOU? → THE ??? (denied ending) */
-  shot("S11", 22.4, 24.0, C.ink, (e) => {
-    const lines = ["WHAT KIND", "OF CRITIC", "ARE YOU?"];
-    const fs = fitSize(lines, "board", X1 - X0, 150);
-    const head = el(e, "div", "board abs", { left: px(X0), top: px(300), fontSize: px(fs), color: C.ice });
-    lines.forEach((l) => el(head, "div", "", {}, l));
-    const wy = 300 + fs * 0.86 * 3 + 70, wh = 300;
-    const win = el(e, "div", "abs", { left: px(X0), width: px(SAFE_R - X0), top: px(wy), height: px(wh), overflow: "hidden", borderTop: `4px solid ${C.ice}`, borderBottom: `4px solid ${C.ice}` });
-    const names = ["EXECUTIONER", "HYPE FRIEND", "WILDCARD", "CURATOR", "CONTRARIAN", "EDITOR", "DIPLOMAT"];
-    const seq = [...names, ...names, "???"];
-    const nfs = fitSize(names, "board", SAFE_R - X0, 140);
-    const reel = el(win, "div", "abs", { left: "0", top: "0", width: "100%" });
-    seq.forEach((n) => {
-      const it = el(reel, "div", "", { height: px(wh), display: "flex", flexDirection: "column", justifyContent: "center", color: n === "???" ? C.flare : C.ice });
-      el(it, "div", "mono", { fontSize: px(30), marginBottom: px(12) }, "The");
-      el(it, "div", "board", { fontSize: px(n === "???" ? 200 : nfs) }, n);
-    });
-    return { reel, seq, wh };
-  }, (t, g, o) => {
-    const end = (o.seq.length - 1) * o.wh;
-    const k = 1 - Math.pow(1 - prog(t, 0.05, 1.2), 4);
-    const vel = (end * 4 * Math.pow(1 - prog(t, 0.05, 1.2), 3)) / 1.15;
-    set(o.reel, { transform: `translateY(${-end * k}px)`, filter: `blur(${clamp(vel / 2400, 0, 8)}px)` });
-  });
-
-  /* S12 · 24.0–25.6 · the full stop */
-  shot("S12", 24.0, 25.6, C.powder, (e) => {
-    const lines = ["Everybody thinks", "they dress well."];
-    const fs = fitSize(lines, "voice", 740, 120);
-    const q = el(e, "div", "voice abs", { left: "0", right: "0", textAlign: "center", top: px(860), fontSize: px(fs) });
-    lines.forEach((l) => el(q, "div", "", {}, l));
-    return { q };
-  }, (t, g, o) => {
-    o.q.style.transform = `scale(${1 + 0.05 * eOut(prog(t, 1.2, 1.6))})`;
-  });
-
-  /* S13 · 25.6–28.8 · PROVE IT. then the barrage over stomping silhouettes */
-  shot("S13", 25.6, 26.4, C.flare, (e) => {
-    const lines = ["PROVE", "IT."];
-    const fs = fitSize(lines, "board", SAFE_R - X0, 380);
-    const block = el(e, "div", "board abs", { left: px(X0), top: px(Math.round(880 - fs * 0.86)), fontSize: px(fs), transformOrigin: "30% 50%" });
-    lines.forEach((l) => el(block, "div", "", {}, l));
-    return { block };
-  }, (t, g, o, e) => {
-    flareBg(e, g);
-    slam(o.block, t, 0, 1.6, 0.15);
-    o.block.style.textShadow = rgbText(t, 0, 20, 0.16);
-    o.block.style.transform += ` scale(${1 + 0.04 * prog(t, 0.15, 0.8)})`;
-  });
-  const BAR = [
-    { id: "f39", bg: C.ink, sil: C.flare, fg: C.ice, word: "TEN" },
-    { id: "f01", bg: C.powder, sil: C.ink, fg: C.flare, word: "FITS." },
-    { id: "f33", bg: C.flare, sil: C.ink, fg: C.ice, word: "BLIND." },
-    { id: "f57", bg: C.ice, sil: C.flare, fg: C.ink, word: "ONE" },
-    { id: "f25", bg: C.ink, sil: C.powder, fg: C.flare, word: "VERDICT." },
-    { id: "f28", bg: C.flare, sil: C.ink, fg: C.ice, word: "YOURS." },
-  ];
-  BAR.forEach((b, i) => {
-    shot(`S13${"abcdef"[i]}`, BARRAGE[i], BARRAGE[i + 1], b.bg, (e) => {
-      const f = silhouette(e, b.id, 1500, b.sil);
-      const fs = fitSize([b.word], "board", SAFE_R - X0, 300);
-      const word = el(e, "div", "board abs outline", { left: px(X0), top: px(820), fontSize: px(fs), color: b.fg, WebkitTextStroke: `16px ${b.bg === C.flare ? C.ink : b.bg}`, transformOrigin: "0 50%" }, b.word);
-      return { f, word };
-    }, (t, g, o) => {
-      const k = eOut(prog(t, 0, 0.14));
-      placeFig(o.f, { ax: i % 2 ? 620 : 470, ay: 1700, s: lerp(0.9, 1, k), r: (i % 2 ? 1.5 : -1.5) * (1 - k), bob: -12 * Math.sin(Math.PI * prog(t, 0.14, 0.4)) });
-      slam(o.word, t, 0, 1.4, 0.09);
-      o.word.style.textShadow = rgbText(t, 0, 14, 0.09);
-    });
-  });
-
-  /* S14 · 28.8–32.0 · button (act-3 move: the wordmark settles) */
-  shot("S14", 28.8, 32.0, C.powder, (e) => {
-    const wm = wordmark(e, 176);
-    const crit = el(e, "div", "voice abs", { left: "0", right: "0", textAlign: "center", top: px(800), fontSize: px(fitSize(["Everybody's a critic."], "voice", 2 * (SAFE_R - W / 2), 104)) }, "Everybody's a critic.");
-    const open = el(e, "div", "mono abs", { left: "0", right: "0", textAlign: "center", top: px(960), fontSize: px(30) }, "Blind Jury No. 001 is open");
-    const pill = el(e, "div", "abs", { left: px(150), right: px(150), top: px(1050), height: px(124), borderRadius: "999px", background: C.flare, color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Archivo V", fontStretch: "118%", fontWeight: 900, fontSize: px(38), textTransform: "uppercase", letterSpacing: "0", boxShadow: "0 30px 50px -26px rgba(10,18,48,.6)" }, "Rate 10 fits  →  link in bio");
-    const url = el(e, "div", "mono abs", { left: "0", right: "0", textAlign: "center", top: px(1216), fontSize: px(26), letterSpacing: "0.03em", textTransform: "none" }, "snob-claude-concept.vercel.app/jury");
-    const fine = el(e, "div", "mono abs", { left: px(X0), right: px(X0), textAlign: "center", top: px(1300), fontSize: px(22), lineHeight: "1.5", letterSpacing: "0.06em", whiteSpace: "normal", fontWeight: 500, opacity: 0 });
-    fine.innerHTML = "Free · Invite-only launch<br>Scores, players and votes shown are simulated<br>Photos: CC BY 2.0, Unsplash &amp; Pexels<br>contributors via Fashionpedia · credits at /credits";
-    return { wm, crit, open, pill, url, fine };
-  }, (t, g, o) => {
-    const k = spring(t, 160, 15);
-    const w = o.wm.w;
-    set(w, { left: px((W - w.offsetWidth) / 2), top: px(520), transform: `scale(${lerp(0.9, 1, k)})`, transformOrigin: "50% 50%" });
-    w.style.textShadow = rgbText(t, 0, 10, 0.12);
-    o.wm.ring(1);
-    const ck = eOut(prog(t, 0.3, 0.6));
-    set(o.crit, { opacity: ck, transform: `translateY(${(1 - ck) * 30}px)` });
-    o.open.style.opacity = clamp((t - 0.6) / 0.2);
-    const pk = spring(t - 0.8, 260, 20);
-    set(o.pill, { opacity: t >= 0.8 ? 1 : 0, transform: `translateY(${(1 - pk) * 60}px)` });
-    o.url.style.opacity = 0.85 * clamp((t - 1.0) / 0.2);
-    o.fine.style.opacity = 0.62 * clamp((t - 1.2) / 0.3);
-  });
-}
-
-/* ── broadcast layer (6.4–22.4): scorebug + ticker; wipes; flashes; shake ─ */
-let bug, ticker, tickerText, wipe;
-function buildBroadcast() {
-  bug = el(stage, "div", "abs", { left: px(X0), top: px(244), height: "56px", display: "flex", zIndex: 40, boxShadow: "0 14px 26px -14px rgba(10,18,48,.6)" });
-  const live = el(bug, "div", "mono", { background: C.ink, color: C.ice, fontSize: "24px", padding: "16px 18px 0", display: "flex", gap: "10px" });
-  const dot = el(live, "span", "", { display: "inline-block", width: "16px", height: "16px", borderRadius: "50%", background: C.flare, marginTop: "4px" });
-  el(live, "span", "", {}, "LIVE");
-  el(bug, "div", "mono", { background: C.ice, color: C.ink, fontSize: "24px", padding: "16px 18px 0" }, "SNOB LEAGUE");
-  el(bug, "div", "mono", { background: C.flare, color: C.ink, fontSize: "24px", padding: "16px 18px 0" }, "WK 12");
-  bug._dot = dot;
-  ticker = el(stage, "div", "abs", { left: "0", right: "0", top: px(1476), height: "58px", background: C.ink, overflow: "hidden", zIndex: 40 });
-  tickerText = el(ticker, "div", "mono ticker", { position: "absolute", left: "0", top: "17px", fontSize: "25px", color: C.ice, whiteSpace: "nowrap" });
-  const item = "BLIND JURY NO. 001 OPENS NOW  ✦  NO NAMES  ✦  NO FACES  ✦  JUST CLOTHES  ✦  RATE 10 FITS  ✦  FIND YOUR CRITIC TYPE  ✦  ";
-  tickerText.textContent = item.repeat(4);
-  el(ticker, "div", "mono", { position: "absolute", left: "0", top: "0", bottom: "0", background: C.flare, color: C.ink, fontSize: "24px", padding: "18px 22px 0 72px" }, "SIMULATED BROADCAST");
-  wipe = el(stage, "div", "abs", { left: "-600px", top: "-400px", width: "2280px", height: "2720px", transform: "rotate(-18deg)", zIndex: 45, pointerEvents: "none" });
-  [C.flare, C.ink, C.ice, C.flare, C.ink].forEach((c, i) => { const b = el(wipe, "div", "abs", { top: "0", bottom: "0", width: px([520, 260, 180, 380, 900][i]), background: c }); b._i = i; });
-}
-const WIPES = [6.0, 13.2];
-function updateBroadcast(t) {
-  const on = t >= T.WORLD && t < T.TEASE;
-  const k = eExpo(prog(t, T.WORLD, T.WORLD + 0.3));
-  set(bug, { display: on ? "flex" : "none", transform: `translateY(${(1 - k) * -140}px)` });
-  bug._dot.style.opacity = Math.floor(t * 2.5) % 2 ? 0.25 : 1;
-  set(ticker, { display: on ? "block" : "none", transform: `translateY(${(1 - k) * 140}px)` });
-  tickerText.style.transform = `translateX(${-((t - T.WORLD) * 190) % 1500}px)`;
-  let any = false;
-  for (const at of WIPES) {
-    const p = prog(t, at - 0.2, at + 0.22);
-    if (p > 0 && p < 1) {
-      any = true;
-      [...wipe.children].forEach((b, i) => {
-        const lag = i * 0.06, q = clamp((p - lag) / (1 - 0.3));
-        b.style.left = px(lerp(-1000, 2400, eInOut(q)) - [0, 300, 520, 700, 1000][i]);
-      });
+/** Festival laurel branch, drawn procedurally. side = -1 (left) or 1 (right). */
+function laurel(parent, x, y, hgt, side, color) {
+  const NS = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(NS, "svg");
+  const wd = hgt * 0.42;
+  s.setAttribute("width", wd); s.setAttribute("height", hgt);
+  s.style.cssText = `position:absolute;left:${x - wd / 2}px;top:${y - hgt / 2}px;overflow:visible;transform:scaleX(${side})`;
+  const pt = (u) => { const a = Math.PI * (0.62 + 0.78 * u); return [wd * 0.98 + Math.cos(a) * wd * 0.9, hgt * 0.5 - Math.sin(a) * hgt * 0.48]; };
+  let d = "";
+  for (let i = 0; i <= 40; i++) { const [px_, py] = pt(i / 40); d += `${i ? "L" : "M"}${px_.toFixed(1)},${py.toFixed(1)}`; }
+  s.innerHTML = `<path d="${d}" fill="none" stroke="${color}" stroke-width="${hgt * 0.012}" stroke-linecap="round"/>`;
+  for (let i = 0; i < 11; i++) {
+    const u = 0.04 + (i / 10) * 0.9, [lx, ly] = pt(u), [nx, ny] = pt(Math.min(1, u + 0.01));
+    const ang = (Math.atan2(ny - ly, nx - lx) * 180) / Math.PI;
+    const L = hgt * (0.085 - 0.03 * u), Wd = L * 0.42;
+    for (const k of [-1, 1]) {
+      const e = document.createElementNS(NS, "ellipse");
+      e.setAttribute("cx", 0); e.setAttribute("cy", 0); e.setAttribute("rx", L); e.setAttribute("ry", Wd); e.setAttribute("fill", color);
+      e.setAttribute("transform", `translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${(ang + k * 38).toFixed(1)}) translate(${L * 0.9},0)`);
+      s.appendChild(e);
     }
   }
-  wipe.style.display = any ? "block" : "none";
-}
-const FLASHES = [[3.2, "#fff", 0.95], [4.8, "#fff", 0.5], [10.4, "#fff", 0.45], [11.2, "#fff", 0.6], [12.4, "#fff", 0.45], [16.4, "#fff", 0.7],
-  ...RUN_CUTS.slice(0, 6).map((c) => [c, "#fff", 0.35]), [25.6, "#fff", 1.0], ...BARRAGE.slice(0, 6).map((c) => [c, "#fff", 0.3]), [28.8, "#fff", 0.55]];
-const SHAKES = [[3.2, 26], [4.8, 10], [10.4, 10], [11.2, 18], [12.4, 12], [16.4, 22], ...RUN_CUTS.slice(0, 6).map((c) => [c, 9]), [25.6, 34], ...BARRAGE.slice(0, 6).map((c) => [c, 10]), [28.8, 8]];
-function updateFX(t) {
-  let fo = 0, fc = "#fff";
-  for (const [at, c, a] of FLASHES) { const v = a * decay(t, at, 0.035); if (v > fo) { fo = v; fc = c; } }
-  set(document.getElementById("flash"), { opacity: fo, background: fc });
-  let sx = 0, sy = 0;
-  for (const [at, amp] of SHAKES) { const k = decay(t, at, 0.09) * amp; sx += Math.sin((t - at) * 95 + at) * k; sy += Math.cos((t - at) * 77 + at * 3) * k; }
-  world.style.transform = `translate(${sx}px, ${sy}px)`;
+  parent.appendChild(s);
+  return s;
 }
 
-/* ── grain (15 fps) ─────────────────────────────────────────────────── */
+/* ── shots ──────────────────────────────────────────────────────────── */
+const SHOTS = [];
+let FLASH = 0; // white-out amount requested by the current shot this frame
+function shot(id, t0, t1, look, build, update) {
+  const e = el(world, "div", "scene", { background: look.bg || C.ground });
+  e.id = id;
+  const ctx = build(e) || {};
+  SHOTS.push({ id, t0, t1, e, ctx, update, look });
+}
+const DARK = { grain: 0.08, weave: false, vignette: 0 };
+const IMAGE = { grain: 0.13, weave: true, vignette: 1 };
+
+/** A title card on black: Bodoni, centred, a soft rack-focus in. */
+function card(id, t0, t1, lines, { size = 66, italic = false, at = 0.25, fade = 0.3, y = 900, maxW = 860, push = 0.02 } = {}) {
+  shot(id, t0, t1, DARK, (e) => {
+    const fs = Math.min(size, fitSize(lines, `didone${italic ? " italic" : ""}`, maxW, size));
+    const b = el(e, "div", `didone abs${italic ? " italic" : ""}`, { left: "0", right: "0", textAlign: "center", fontSize: px(fs), color: C.text, transformOrigin: "50% 50%" });
+    lines.forEach((l) => el(b, "div", "", { whiteSpace: "nowrap" }, l));
+    b.style.top = px(y - (lines.length * fs * 1.12) / 2);
+    return { b };
+  }, (lt, t, o) => {
+    const k = prog(lt, at, at + fade);
+    set(o.b, { opacity: k, filter: k < 1 ? `blur(${(1 - eOut(k)) * 9}px)` : "none", transform: `scale(${1 + push * prog(lt, 0, t1 - t0)})` });
+  });
+}
+
+/* Phone, seen from above, lying on a dark nightstand. */
+function phoneScene(e, { time, cards }) {
+  const room = el(e, "div", "abs", { inset: "0", transformOrigin: "540px 860px" });
+  el(room, "div", "abs", { inset: "-200px", background: "radial-gradient(ellipse 90% 70% at 50% 45%, #0d0f15 0%, #07080b 60%, #030305 100%)" });
+  el(room, "div", "abs", { inset: "-200px", opacity: "0.9", background: "repeating-linear-gradient(93deg, rgba(255,255,255,0.016) 0 2px, rgba(0,0,0,0) 2px 9px, rgba(255,255,255,0.008) 9px 13px, rgba(0,0,0,0) 13px 31px)" });
+  const spill = el(room, "div", "abs", { left: "-260px", top: "-160px", width: "1600px", height: "2200px", background: "radial-gradient(ellipse 34% 36% at 50% 48%, rgba(150,178,230,0.30) 0%, rgba(110,140,200,0.10) 45%, rgba(0,0,0,0) 72%)" });
+  const P = el(room, "div", "abs", { left: "240px", top: "300px", width: "600px", height: "1250px", borderRadius: "94px", transform: "rotate(-3deg)",
+    background: "linear-gradient(145deg, #2a2d35 0%, #101115 30%, #08090b 100%)", boxShadow: "0 70px 110px rgba(0,0,0,0.9), 0 0 0 3px #1c1e24 inset" });
+  const scr = el(P, "div", "abs", { left: "16px", top: "16px", right: "16px", bottom: "16px", borderRadius: "80px", overflow: "hidden",
+    background: "radial-gradient(130% 75% at 25% 15%, #22314f 0%, #0d1527 52%, #05070d 100%)" });
+  el(scr, "div", "abs", { left: "50%", top: "24px", width: "170px", height: "50px", marginLeft: "-85px", borderRadius: "25px", background: "#000" });
+  el(scr, "div", "ui abs", { left: "0", right: "0", top: "128px", textAlign: "center", fontSize: "34px", fontWeight: 600, color: "rgba(232,238,248,0.82)" }, "Monday, December 21");
+  el(scr, "div", "ui abs", { left: "0", right: "0", top: "168px", textAlign: "center", fontSize: "212px", fontWeight: 700, lineHeight: "1", letterSpacing: "-0.02em", color: "rgba(232,238,248,0.94)" }, time);
+  const cardEls = cards.map((c, i) => {
+    const k = el(scr, "div", "abs", { left: "22px", right: "22px", top: px(470 + i * 210), borderRadius: "46px", padding: "26px 28px 28px", display: "flex", gap: "22px",
+      background: c.dim ? "rgba(46,54,72,0.55)" : "rgba(64,74,96,0.72)", boxShadow: "0 20px 40px rgba(0,0,0,0.35)" });
+    const icon = el(k, "div", "", { width: "88px", height: "88px", flex: "none", borderRadius: "22px", background: C.ink, display: "flex", alignItems: "center", justifyContent: "center" });
+    icon.innerHTML = `<svg width="56" height="56"><circle cx="28" cy="28" r="20" fill="none" stroke="${C.flare}" stroke-width="10"/></svg>`;
+    const tx = el(k, "div", "", { flex: "1", minWidth: "0" });
+    const row = el(tx, "div", "", { display: "flex", justifyContent: "space-between", alignItems: "baseline" });
+    el(row, "div", "ui", { fontSize: "32px", fontWeight: 700, color: "#fff", letterSpacing: "0.02em" }, "SNOB");
+    el(row, "div", "ui", { fontSize: "28px", fontWeight: 500, color: "rgba(255,255,255,0.6)" }, c.when);
+    el(tx, "div", "ui", { fontSize: "38px", fontWeight: 500, color: c.dim ? "rgba(255,255,255,0.72)" : "#fff", lineHeight: "1.18", marginTop: "6px" }, c.body);
+    if (c.sub) el(tx, "div", "ui", { fontSize: "32px", fontWeight: 500, color: "rgba(255,255,255,0.6)", marginTop: "8px" }, c.sub);
+    return k;
+  });
+  for (const side of ["left", "right"]) {
+    const b = el(scr, "div", "abs", { [side]: "64px", bottom: "92px", width: "104px", height: "104px", borderRadius: "52px", background: "rgba(255,255,255,0.13)" });
+    el(b, "div", "abs", { left: "38px", top: "30px", width: "28px", height: "44px", borderRadius: side === "left" ? "6px 6px 10px 10px" : "8px", border: "4px solid rgba(255,255,255,0.75)", boxSizing: "border-box" });
+  }
+  el(scr, "div", "abs", { left: "50%", bottom: "26px", width: "220px", height: "10px", marginLeft: "-110px", borderRadius: "5px", background: "rgba(255,255,255,0.72)" });
+  const off = el(scr, "div", "abs", { inset: "0", background: "#000" });
+  el(P, "div", "abs", { inset: "0", borderRadius: "94px", background: "linear-gradient(118deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 32%)", pointerEvents: "none" });
+  return { room, spill, P, off, cardEls };
+}
+/** Screen brightness, notification drops, buzz shake. */
+function phoneUpdate(o, lt, { wake, drops, buzzes, push }) {
+  const on = lt >= wake ? clamp((lt - wake + FR) / (2 * FR)) : 0;
+  o.off.style.opacity = 1 - on;
+  o.spill.style.opacity = on;
+  o.cardEls.forEach((k, i) => {
+    const q = eOut(prog(lt, drops[i], drops[i] + 0.32));
+    set(k, { opacity: lt >= drops[i] ? q : 0, transform: `translateY(${(1 - q) * -70}px) scale(${lerp(0.94, 1, q)})` });
+  });
+  let sx = 0, sy = 0, r = -3;
+  for (const b of buzzes) if (lt >= b && lt < b + 0.34) {
+    const f = Math.round(lt * FPS * 3);
+    sx = fnoise(f, 1) * 4.5; sy = fnoise(f, 2) * 4.5; r += fnoise(f, 3) * 0.35;
+  }
+  o.P.style.transform = `translate(${sx}px, ${sy}px) rotate(${r}deg)`;
+  o.room.style.transform = `scale(${lerp(push[0], push[1], sInOut(lt / push[2]))})`;
+}
+
+/* The bedroom mirror: moonlight, a faceless reflection in a white trench (f46), a dark doorway. */
+function mirrorScene(e) {
+  const cam = el(e, "div", "abs", { inset: "0", transformOrigin: "530px 900px" });
+  el(cam, "div", "abs", { inset: "-300px", background: "linear-gradient(180deg, #0a0e16 0%, #0b0f18 55%, #090c13 78%)" });
+  el(cam, "div", "abs", { left: "-300px", right: "-300px", top: "1520px", bottom: "-300px", background: "linear-gradient(180deg, #07090d 0%, #040507 100%)" });
+  el(cam, "div", "abs", { left: "-300px", right: "-300px", top: "1516px", height: "6px", background: "rgba(140,160,200,0.06)" });
+  // the doorway: load-bearing dead space, kept empty
+  el(cam, "div", "abs", { left: "905px", top: "360px", width: "300px", height: "1160px", background: "#020306", boxShadow: "inset 7px 0 0 rgba(150,170,215,0.11)" });
+  // moonlight shaft from a window off-left
+  const shaft = el(cam, "div", "abs", { left: "-160px", top: "-500px", width: "640px", height: "3000px", transform: "rotate(-24deg)", transformOrigin: "50% 0",
+    background: "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(160,186,232,0.15) 22%, rgba(170,195,240,0.21) 50%, rgba(160,186,232,0.15) 78%, rgba(0,0,0,0) 100%)", mixBlendMode: "screen" });
+  el(shaft, "div", "abs", { left: "300px", top: "0", width: "26px", height: "3000px", background: "rgba(4,6,10,0.5)" });
+  el(shaft, "div", "abs", { left: "0", right: "0", top: "1500px", height: "24px", background: "rgba(4,6,10,0.5)" });
+  // the mirror
+  const frame = el(cam, "div", "abs", { left: "232px", top: "300px", width: "600px", height: "1252px", background: "linear-gradient(90deg, #2a241c 0%, #15120e 12%, #0f0d0a 85%, #1d1913 100%)", boxShadow: "0 30px 60px rgba(0,0,0,0.7)" });
+  const glass = el(frame, "div", "abs", { left: "18px", top: "18px", right: "18px", bottom: "18px", overflow: "hidden", background: "linear-gradient(180deg, #0c1119 0%, #0e131d 70%, #080a0f 86%)" });
+  const reflWin = el(glass, "div", "abs", { left: "34px", top: "120px", width: "200px", height: "330px", background: "rgba(160,186,232,0.24)", boxShadow: "0 0 70px rgba(150,176,222,0.16)" });
+  el(reflWin, "div", "abs", { left: "92px", top: "0", width: "14px", height: "330px", background: "#0c1119" });
+  el(reflWin, "div", "abs", { left: "0", top: "150px", width: "200px", height: "14px", background: "#0c1119" });
+  el(glass, "div", "abs", { left: "0", right: "0", top: "1060px", bottom: "0", background: "linear-gradient(180deg, #07090d, #040506)" });
+  const f = fig(glass, "f46", 1110, 2.0);
+  const fx = 290, fy = 1092; // feet in glass coords; the neck crop sits behind the frame's top edge
+  const shadow = sil(glass, "f46", f.w, f.h, "rgba(0,0,0,0.8)", { transform: `translate(${fx - f.w / 2 + 34}px, ${fy - f.h + 16}px)`, filter: "blur(4px)", opacity: 0 });
+  glass.appendChild(f.img);
+  f.img.style.transform = `translate(${fx - f.w / 2}px, ${fy - f.h}px)`;
+  const lit = el(glass, "div", "abs", { left: "-200px", top: "-300px", width: "520px", height: "2400px", transform: "rotate(-24deg)", transformOrigin: "50% 0", mixBlendMode: "screen",
+    background: "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(150,176,222,0.10) 40%, rgba(0,0,0,0) 100%)" });
+  const flashGlow = el(glass, "div", "abs", { inset: "0", opacity: 0, mixBlendMode: "screen", background: "radial-gradient(ellipse 70% 45% at 50% 30%, rgba(225,232,245,0.55) 0%, rgba(160,175,205,0.18) 45%, rgba(0,0,0,0) 80%)" });
+  const star = el(glass, "div", "abs", { left: px(fx - 360), top: px(330 - 360), width: "720px", height: "720px", opacity: 0, mixBlendMode: "screen" });
+  el(star, "div", "abs", { inset: "0", borderRadius: "50%", background: "radial-gradient(circle, #ffffff 0%, #f4f8ff 4%, rgba(220,232,255,0.65) 9%, rgba(170,195,240,0.18) 30%, rgba(0,0,0,0) 62%)" });
+  [0, 60, 120, 30, 90, 150].forEach((a, i) => el(star, "div", "abs", { left: "0", top: "357px", width: "720px", height: i < 3 ? "6px" : "3px", transform: `rotate(${a}deg)`,
+    background: "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(240,246,255,0.85) 50%, rgba(255,255,255,0) 100%)", opacity: i < 3 ? 1 : 0.5 }));
+  el(glass, "div", "abs", { inset: "0", background: "linear-gradient(115deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0.025) 60%, rgba(255,255,255,0) 75%)" });
+  const roomFlash = el(cam, "div", "abs", { inset: "-300px", opacity: 0, mixBlendMode: "screen", background: "radial-gradient(ellipse 48% 38% at 50% 40%, rgba(200,212,235,0.42) 0%, rgba(120,135,165,0.12) 50%, rgba(0,0,0,0) 80%)" });
+  // dust in the moonlight
+  const r = rng(46), motes = [];
+  for (let i = 0; i < 14; i++) motes.push({ e: el(cam, "div", "abs", { width: px(2 + r() * 3), height: px(2 + r() * 3), borderRadius: "50%", background: "rgba(200,215,240,0.5)" }), x: 80 + r() * 560, y: 300 + r() * 1100, v: 6 + r() * 10, ph: r() * 6 });
+  return { cam, f, shadow, lit, flashGlow, star, roomFlash, reflWin, motes, shaft };
+}
+function mirrorUpdate(o, t, { scale, flashAt = null }) {
+  o.cam.style.transform = `scale(${scale})`;
+  const sway = Math.sin(t * 1.3) * 0.35;
+  o.f.img.style.transform = `translate(${290 - o.f.w / 2}px, ${1092 - o.f.h + Math.sin(t * 2.1) * 1.5}px) rotate(${sway}deg)`;
+  o.f.img.style.transformOrigin = "50% 100%";
+  o.motes.forEach((m) => set(m.e, { left: px(m.x + Math.sin(t * 0.5 + m.ph) * 20), top: px(m.y - t * m.v), opacity: 0.25 + 0.25 * Math.sin(t * 1.7 + m.ph) }));
+  let k = 0; // flash light amount
+  if (flashAt !== null && t >= flashAt) {
+    const d = t - flashAt;
+    k = d < 4 * FR ? 1 : Math.exp(-(d - 4 * FR) / 0.12);
+    FLASH = Math.max(FLASH, d < FR ? 1 : 0.55 * Math.exp(-(d - FR) / 0.05));
+  }
+  o.f.img.style.filter = k > 0.01
+    ? `grayscale(${lerp(0.5, 0.05, k)}) brightness(${lerp(0.4, 1.18, k)}) contrast(${lerp(1.2, 1.12, k)})`
+    : "grayscale(0.5) brightness(0.4) contrast(1.2)";
+  o.shadow.style.opacity = 0.85 * k;
+  o.flashGlow.style.opacity = k;
+  o.star.style.opacity = k > 0.01 ? Math.min(1, k * 1.3) : 0;
+  o.star.style.transform = `scale(${lerp(0.7, 1.08, k)})`;
+  o.roomFlash.style.opacity = k;
+  o.lit.style.opacity = 1 - k;
+}
+
+/* A fit shot with direct flash against a wall: hard shadow, hot centre, an evidence marker. */
+function flashScene(e, id, { h = 1200, x = 540, floor = 1450, score, word = null, wall = 0 }) {
+  const cam = el(e, "div", "abs", { inset: "0", transformOrigin: `${x}px ${floor - 500}px` });
+  const tint = ["#5a6273", "#596070", "#5d6472", "#566072"][wall % 4];
+  el(cam, "div", "abs", { inset: "-200px", background: `radial-gradient(ellipse 52% 40% at ${((x + 200) / 1480) * 100}% 40%, ${tint} 0%, #2c313c 40%, #0d0f14 78%, #050608 100%)` });
+  el(cam, "div", "abs", { left: "-200px", right: "-200px", top: px(floor - 36), bottom: "-200px", background: `radial-gradient(ellipse 50% 70% at ${((x + 200) / 1480) * 100}% 0%, #3a3f4a 0%, #17191f 55%, #060709 100%)` });
+  const f = fig(cam, id, h, 1.9);
+  const fade = "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 5%, #000 27%)";
+  set(f.img, { webkitMaskImage: fade, maskImage: fade });
+  const tx = x - f.w / 2, ty = floor - f.h;
+  const shWrap = el(cam, "div", "abs", { left: "0", top: "0", width: px(f.w), height: px(f.h), transform: `translate(${tx + 38}px, ${ty + 14}px)`, webkitMaskImage: fade, maskImage: fade });
+  sil(shWrap, id, f.w, f.h, "rgba(0,0,0,0.72)", { filter: "blur(5px)" });
+  el(cam, "div", "abs", { left: px(x - f.w * 0.42), top: px(floor - 26), width: px(f.w * 0.9), height: "52px", borderRadius: "50%", background: "radial-gradient(ellipse, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 70%)" });
+  cam.appendChild(f.img);
+  set(f.img, { transform: `translate(${tx}px, ${ty}px)` });
+  const bloom = el(cam, "img", "fig", { width: px(f.w), height: px(f.h), transform: `translate(${tx}px, ${ty}px)`, filter: "blur(18px) brightness(1.5)", mixBlendMode: "screen", opacity: "0.22", webkitMaskImage: fade, maskImage: fade });
+  bloom.src = CUT(id);
+  // evidence marker (a tent card): the jury's score
+  let tent = null;
+  if (score !== undefined) {
+    const lx = Math.max(84, Math.min(tx - 40, x - f.w / 2 - 180)), ly = floor - 158;
+    tent = el(cam, "div", "abs", { left: px(lx), top: px(ly), width: "180px", height: "158px" });
+    el(tent, "div", "abs", { left: "26px", top: "144px", width: "180px", height: "30px", borderRadius: "50%", background: "radial-gradient(ellipse, rgba(0,0,0,0.6), rgba(0,0,0,0) 70%)", transform: "translateX(18px)" });
+    el(tent, "div", "abs", { inset: "0", background: C.flare, clipPath: "polygon(13% 0, 87% 0, 100% 100%, 0 100%)" });
+    el(tent, "div", "abs", { left: "13%", right: "13%", top: "0", height: "14px", background: "#c8431f" });
+    el(tent, "div", "caps abs", { left: "0", right: "0", top: "24px", textAlign: "center", fontSize: "24px", color: C.ink, letterSpacing: "0.2em", fontWeight: 800 }, "JURY");
+    el(tent, "div", "num abs", { left: "0", right: "0", top: "56px", textAlign: "center", fontSize: "104px", color: C.ink }, String(score));
+  }
+  let wd = null;
+  if (word) {
+    const fs = fitSize([word], "didone", 880, 168, { textTransform: "uppercase", fontWeight: 600, letterSpacing: "0.02em" });
+    wd = el(e, "div", "didone abs", { left: "0", right: "0", top: px(276), textAlign: "center", fontSize: px(fs), fontWeight: 600, letterSpacing: "0.02em", whiteSpace: "nowrap", textTransform: "uppercase",
+      color: "#f6f8fc", textShadow: "0 8px 40px rgba(0,0,0,0.75), 0 2px 6px rgba(0,0,0,0.5)" }, word);
+  }
+  return { cam, f, bloom, tent, wd };
+}
+function flashUpdate(o, lt, dur) {
+  const k = decay(lt, 0, 0.05);
+  FLASH = Math.max(FLASH, lt < FR ? 0.92 : 0.6 * k);
+  o.f.img.style.filter = `contrast(1.16) saturate(0.94) brightness(${1.06 + 1.4 * k})`;
+  o.cam.style.transform = `scale(${1 + 0.03 * (lt / dur)})`;
+}
+
+/* ── build ──────────────────────────────────────────────────────────── */
+function buildAll() {
+  /* S01 · cold open: the phone buzzes in the dark */
+  shot("S01", 0, 3.0, { ...IMAGE, vignette: 0.8 }, (e) => phoneScene(e, { time: "7:42", cards: [{ when: "now", body: "The jury has seen your outfit." }] }),
+    (lt, t, o) => phoneUpdate(o, lt, { wake: 0, drops: [0.1], buzzes: [0, 0.54], push: [1.0, 1.22, 3.0] }));
+
+  card("S02", 3.0, 5.5, ["Every morning,", "you get dressed."], { size: 70 });
+
+  /* S03 · the mirror, wide */
+  shot("S03", 5.5, 8.0, IMAGE, mirrorScene, (lt, t, o) => mirrorUpdate(o, t, { scale: lerp(1.0, 1.1, sInOut(lt / 2.5)) }));
+
+  card("S04", 8.0, 9.75, ["Every morning,", "you think it works."], { size: 70 });
+
+  /* S05 · the mirror, one size tighter; the selfie flash */
+  shot("S05", 9.75, 11.0, IMAGE, mirrorScene, (lt, t, o) => mirrorUpdate(o, t, { scale: lerp(1.34, 1.4, lt / 1.25), flashAt: T.FLASH0 }));
+
+  shot("S06", 11.0, 11.5, DARK, () => ({}), () => {});
+  card("S07", 11.5, 13.5, ["Somewhere,", "a stranger disagrees."], { size: 72, at: 0.0, fade: 0.2 });
+
+  /* S08 · the critics */
+  shot("S08", 13.5, 15.25, DARK, (e) => {
+    const g = el(e, "div", "abs", { inset: "0", transformOrigin: "540px 880px" });
+    laurel(g, 150, 880, 600, -1, "rgba(232,238,248,0.88)");
+    laurel(g, 930, 880, 600, 1, "rgba(232,238,248,0.88)");
+    el(g, "div", "abs", { left: "0", right: "0", top: "690px", textAlign: "center", fontSize: "50px", letterSpacing: "12px", color: C.text }, "★★★★★");
+    const fs = fitSize(["“Terrifying.”"], "didone italic", 420, 116);
+    el(g, "div", "didone italic abs", { left: "0", right: "0", top: px(880 - fs * 0.62), textAlign: "center", fontSize: px(fs), color: C.text, whiteSpace: "nowrap" }, "“Terrifying.”");
+    el(g, "div", "caps abs", { left: "0", right: "0", top: "1010px", textAlign: "center", fontSize: "26px", color: "rgba(232,238,248,0.85)" }, "Your group chat");
+    return { g };
+  }, (lt, t, o) => set(o.g, { opacity: clamp(lt / (3 * FR)), transform: `scale(${1 + 0.025 * (lt / 1.75)})` }));
+
+  card("S09", T.CARD4, T.F1, ["They don’t know", "your name."], { size: 70, at: 0.06, fade: 0.2 });
+  shot("S10", T.F1, T.CARD5, IMAGE, (e) => flashScene(e, "f39", { h: 1250, x: 560, score: 73, wall: 0 }), (lt, t, o) => flashUpdate(o, lt, T.CARD5 - T.F1));
+  card("S11", T.CARD5, T.F2, ["They never see", "your face."], { size: 70, at: 0.06, fade: 0.2 });
+  shot("S12", T.F2, T.CARD6, IMAGE, (e) => flashScene(e, "f01", { h: 1230, x: 600, score: 88, wall: 1 }), (lt, t, o) => flashUpdate(o, lt, T.CARD6 - T.F2));
+  card("S13", T.CARD6, T.F3, ["Only the clothes."], { size: 76, at: 0.04, fade: 0.16 });
+  shot("S14", T.F3, T.JURY, IMAGE, (e) => flashScene(e, "f33", { h: 1200, x: 590, score: 41, wall: 2 }), (lt, t, o) => flashUpdate(o, lt, T.JURY - T.F3));
+
+  /* S15 · the jury: an audience of phones in the dark, all looking at your photo */
+  shot("S15", T.JURY, BARRAGE[0], { ...IMAGE, vignette: 0.7, bg: "#020306" }, (e) => {
+    const st = el(e, "div", "abs", { inset: "0", perspective: "900px", perspectiveOrigin: "50% 46%" });
+    const w3 = el(st, "div", "abs", { left: "540px", top: "900px", width: "0", height: "0", transformStyle: "preserve-3d" });
+    const r = rng(2026), phones = [];
+    const spots = [{ x: 0, y: 40, z: -520, hero: true }];
+    for (let i = 0; i < 84; i++) {
+      const z = -3400 + r() * 3700;
+      let x = (r() * 2 - 1) * (900 + (-z) * 0.55);
+      const y = (r() * 2 - 1) * (1300 + (-z) * 0.7);
+      if (Math.abs(x) < 300 && Math.abs(y) < 480 && z > -1500) x += (x < 0 ? -1 : 1) * 480;
+      spots.push({ x, y, z });
+    }
+    spots.forEach((s) => {
+      const ph = el(w3, "div", "abs", { left: "-80px", top: "-166px", width: "160px", height: "332px", borderRadius: "26px", background: "#0b0c10", boxShadow: "0 0 0 2px #1d2027 inset",
+        transform: `translate3d(${s.x}px, ${s.y}px, ${s.z}px) rotateY(${(r() * 2 - 1) * 14}deg) rotateZ(${(r() * 2 - 1) * 6}deg)` });
+      const sc = el(ph, "div", "abs", { left: "7px", top: "7px", right: "7px", bottom: "7px", borderRadius: "20px", background: C.powder, overflow: "hidden" });
+      el(sc, "div", "abs", { left: "12px", top: "16px", width: "54px", height: "8px", borderRadius: "4px", background: C.ink });
+      el(sc, "div", "abs", { right: "12px", top: "16px", width: "30px", height: "8px", borderRadius: "4px", background: "rgba(10,18,48,0.35)" });
+      const im = el(sc, "img", "abs", { left: "26px", top: "40px", width: "94px", height: "132px" });
+      im.src = CUT("f46");
+      el(sc, "div", "abs", { left: "16px", right: "16px", top: "262px", height: "6px", borderRadius: "3px", background: "rgba(10,18,48,0.22)" });
+      const knob = el(sc, "div", "abs", { left: "16px", top: "254px", width: "22px", height: "22px", borderRadius: "11px", background: C.ink });
+      phones.push({ ph, sc, knob, s, on: 0.04 + Math.min(1.2, Math.max(0, (-s.z - 200) / 2700)) + r() * 0.2, f: 0.6 + r() * 0.9, p: r() * 6 });
+    });
+    el(e, "div", "abs", { left: "0", right: "0", top: "0", height: "620px", background: "linear-gradient(180deg, rgba(2,3,6,0.96) 0%, rgba(2,3,6,0.9) 45%, rgba(2,3,6,0) 100%)" });
+    const label = el(e, "div", "didone abs", { left: "0", right: "0", top: "290px", textAlign: "center", fontSize: "60px", color: C.text, textShadow: "0 6px 30px rgba(0,0,0,0.9)" });
+    el(label, "div", "", {}, "Blind Jury No. 001");
+    el(label, "div", "italic", {}, "is in session.");
+    return { w3, phones, label };
+  }, (lt, t, o) => {
+    const camZ = 900 * eInOut(lt / 2.0);
+    o.w3.style.transform = `translateZ(${camZ}px)`;
+    for (const p of o.phones) {
+      const zz = p.s.z + camZ;
+      const fog = clamp((zz + 3400) / 2600) * (1 - prog(zz, 560, 800));
+      const on = p.s.hero ? clamp(lt / (3 * FR) + 0.4) : clamp((lt - p.on) / (3 * FR));
+      p.ph.style.opacity = fog;
+      p.sc.style.filter = `brightness(${lerp(0.04, 1, on)})`;
+      p.ph.style.boxShadow = `0 0 0 2px #1d2027 inset, 0 0 60px rgba(170,195,235,${0.38 * on})`;
+      p.knob.style.left = px(16 + 88 * (0.5 + 0.42 * Math.sin(t * p.f * 2.4 + p.p)));
+    }
+    o.label.style.opacity = prog(lt, 0.45, 0.75);
+  });
+
+  /* B1–B8 · barrage: accelerating flash verdicts */
+  const B = [
+    ["f12", "The belt.", 58, 520], ["f26", "The jorts.", 47, 580], ["f13", "The trousers.", 86, 510], ["f16", "The sandals.", 41, 590],
+    ["f43", "The rips.", 63, 530], ["f35", "The gown.", 91, 560], ["f22", "The hoodie.", 52, 540], ["f28", "The mary janes.", 77, 570],
+  ];
+  B.forEach(([id, word, score, x], i) => {
+    const t0 = BARRAGE[i], t1 = BARRAGE[i + 1];
+    shot(`B${i + 1}`, t0, t1, IMAGE, (e) => flashScene(e, id, { h: 1160 + (i % 3) * 40, x, score, word, wall: i }), (lt, t, o) => flashUpdate(o, lt, t1 - t0));
+  });
+
+  /* S16 · the silence */
+  card("S16", T.SILENCE, T.TITLE, ["Everybody thinks", "they dress well."], { size: 74, at: 0.25, fade: 0.22, push: 0.035 });
+
+  /* S17 · title */
+  shot("S17", T.TITLE, T.BUTTON, DARK, (e) => {
+    const g = el(e, "div", "abs", { inset: "0", transformOrigin: "540px 740px" });
+    const glow = el(g, "div", "abs", { left: "140px", top: "560px", width: "800px", height: "360px", borderRadius: "50%", background: "radial-gradient(ellipse, rgba(170,195,235,0.16) 0%, rgba(0,0,0,0) 70%)" });
+    const wm = wordmark(g, 172);
+    return { g, wm, glow };
+  }, (lt, t, o) => {
+    const w = o.wm.w;
+    if (!o.placed) { set(w, { left: px((W - w.offsetWidth) / 2), top: px(740 - w.offsetHeight / 2) }); o.placed = true; }
+    FLASH = Math.max(FLASH, lt < FR ? 1 : 0.7 * decay(lt, FR, 0.06));
+    const fr = Math.round(lt * FPS);
+    const flick = [1, 1, 0.15, 1, 0.9, 0.05, 0.85, 1, 0.3, 1, 1, 0.75][fr] ?? 1;
+    w.style.opacity = flick;
+    w.style.textShadow = `0 0 40px rgba(190,210,245,${0.35 * flick})`;
+    o.wm.ring(eOut(prog(lt, 2 * FR, 0.75)));
+    o.glow.style.opacity = flick;
+    o.g.style.transform = `scale(${1 + 0.035 * (lt / 2.75)})`;
+  });
+
+  /* S18 · button: the phone again, one minute later */
+  shot("S18", T.BUTTON, T.END, { ...IMAGE, vignette: 0.8 }, (e) => phoneScene(e, { time: "7:43", cards: [
+    { when: "now", body: "Your verdict is ready.", sub: "Tap to view." },
+    { when: "1m ago", body: "The jury has seen your outfit.", dim: true },
+  ] }), (lt, t, o) => {
+    phoneUpdate(o, lt, { wake: 0.25, drops: [0.29, 0.25], buzzes: [0.25, 0.79], push: [1.06, 1.2, 2.0] });
+  });
+
+  /* S19 · end card */
+  shot("S19", T.END, DUR, DARK, (e) => {
+    const find = el(e, "div", "didone italic abs", { left: "0", right: "0", top: "470px", textAlign: "center", fontSize: "168px", color: C.text, lineHeight: "1" }, "Find out.");
+    const rest = el(e, "div", "abs", { left: "150px", right: "150px", top: "0", bottom: "0" });
+    el(rest, "div", "didone abs", { left: "0", right: "0", top: "720px", textAlign: "center", fontSize: "50px", color: C.text }, "Blind Jury No. 001 is open.");
+    el(rest, "div", "caps abs", { left: "0", right: "0", top: "806px", textAlign: "center", fontSize: "24px", letterSpacing: "0.2em", color: "rgba(232,238,248,0.8)" }, "Rate 10 fits. Blind.");
+    const pill = el(rest, "div", "mono abs", { left: "50%", top: "900px", transform: "translateX(-50%)", background: C.flare, color: C.ink, fontSize: "28px", fontWeight: 700, padding: "20px 30px 18px", borderRadius: "40px" }, "snob-claude-concept.vercel.app/jury");
+    const wm = wordmark(rest, 46);
+    const fine = el(rest, "div", "mono abs", { left: "0", right: "0", top: "1250px", textAlign: "center", fontSize: "22px", lineHeight: "1.55", whiteSpace: "normal", color: "rgba(232,238,248,0.6)" });
+    fine.innerHTML = "Free · Invite-only launch<br>Dramatization. Scores shown are simulated.<br>Photos: CC BY 2.0, Unsplash &amp; Pexels contributors<br>via Fashionpedia · credits at /credits";
+    return { find, rest, pill, wm, fine };
+  }, (lt, t, o) => {
+    const w = o.wm.w;
+    if (!o.placed) { set(w, { left: px((780 - w.offsetWidth) / 2), top: px(1080) }); o.placed = true; }
+    o.find.style.opacity = 1;
+    o.rest.style.opacity = eOut(prog(lt, 0.55, 1.0));
+    o.fine.style.opacity = prog(lt, 0.9, 1.3);
+  });
+}
+
+/* ── film: grain, weave, flicker, vignette ──────────────────────────── */
 const gctx = document.getElementById("grain").getContext("2d");
 const gimg = gctx.createImageData(540, 960);
-let lastGrain = -1;
 function drawGrain(frame) {
-  const key = Math.floor(frame / 2);
-  if (key === lastGrain) return;
-  lastGrain = key;
-  const r = rng(7919 * (key + 1)), d = gimg.data;
-  for (let i = 0; i < d.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 110; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  const r = rng(7919 * (frame + 1)), d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 120; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
   gctx.putImageData(gimg, 0, 0);
 }
 
 /* ── entry points ───────────────────────────────────────────────────── */
 window.renderFrame = (t) => {
+  FLASH = 0;
+  let look = DARK;
   for (const s of SHOTS) {
     const on = t >= s.t0 && t < s.t1;
     s.e.style.display = on ? "block" : "none";
-    if (on) s.update(t - s.t0, t, s.ctx, s.e);
+    if (on) { look = s.look; s.update(t - s.t0, t, s.ctx, s.e); }
   }
-  updateBroadcast(t);
-  updateFX(t);
-  drawGrain(Math.round(t * FPS));
+  const frame = Math.round(t * FPS);
+  if (look.weave) {
+    world.style.transform = `translate(${fnoise(frame, 11) * 1.2}px, ${fnoise(frame, 12) * 1.2}px)`;
+    world.style.filter = `brightness(${1 + fnoise(frame, 13) * 0.025})`;
+  } else {
+    world.style.transform = "none";
+    world.style.filter = "none";
+  }
+  document.getElementById("vignette").style.opacity = look.vignette;
+  document.getElementById("flash").style.opacity = FLASH;
+  document.getElementById("grain").style.opacity = look.grain;
+  drawGrain(frame);
 };
 window.TRAILER = { W, H, FPS, DUR };
 window.ready = (async () => {
   await Promise.all([
     document.fonts.load('900 100px "Archivo V"'),
+    document.fonts.load('500 100px "Bodoni V"'),
     document.fonts.load('italic 500 100px "Bodoni V"'),
-    document.fonts.load('600 20px "Mono V"'),
-    document.fonts.load('40px "Noto Color Emoji"', "😍"),
+    document.fonts.load('500 20px "Mono V"'),
   ]);
   buildAll();
-  buildBroadcast();
   await Promise.all([...document.images, ...PRELOAD].map((i) => i.decode().catch(() => console.error("image failed", i.src))));
   const q = new URLSearchParams(location.search);
   window.renderFrame(parseFloat(q.get("t") || "0"));

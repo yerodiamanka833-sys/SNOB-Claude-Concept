@@ -1,10 +1,10 @@
-# SNOB launch trailer v2: "THE SPORT"
+# SNOB launch trailer v3: "THE THRILLER"
 
-A 32-second vertical trailer (1080×1920, 30 fps) for the Blind Jury pre-launch. It opens on a truth everyone knows, "Your friends said it looked good." (LIE ×4, THEY LIED.), then calls outfits like a live sports broadcast: PLAY OF THE DAY, FOUL with a referee whistle, INSTANT REPLAY and ROBBED. After one bar of silence it ends on the dare: **PROVE IT.**
+A 35.5-second vertical trailer (1080×1920, 24 fps) for the Blind Jury pre-launch, cut as a prestige horror-trailer spoof. A phone buzzes in the dark: *SNOB: The jury has seen your outfit.* Title cards on black ("Every morning, you get dressed."), a faceless reflection in a moonlit mirror, and then the monster: the **mirror-selfie flash**. Strangers see the photo, never your name or face, only the clothes. Scores land on forensic evidence markers, verdicts arrive in Didone caps (THE BELT. THE JORTS.), the sound drops to room tone for "Everybody thinks they dress well.", and the title hits. The button withholds the ending: *Your verdict is ready.* Cut to black. **Find out.**
 
-It was directed with the DirectorSKILL method. The full director's book is [DIRECTOR.md](DIRECTOR.md), including why v1 was retired. Nothing in it needs a paid tool: the picture is HTML rendered frame by frame, and the score is 150 BPM hard techno with an acid line, synthesised in numpy.
+It was directed with the DirectorSKILL method. The full director's book is [DIRECTOR.md](DIRECTOR.md), including why v1 and v2 were retired. Nothing in it needs a paid tool: the picture is HTML rendered frame by frame, and the score (drone, detuned music box, heartbeat, shutters, braams) is synthesised in numpy.
 
-**Output:** `public/trailer/snob-trailer.mp4` and `snob-trailer-poster.jpg`, the hook frame used as the cover. Production serves the video at `/trailer/snob-trailer.mp4`.
+**Output:** `public/trailer/snob-trailer.mp4` and `snob-trailer-poster.jpg`, the phone notification used as the cover. Production serves the video at `/trailer/snob-trailer.mp4`.
 
 ## Rebuild
 
@@ -22,10 +22,10 @@ python3 marketing/trailer/score.py
 node marketing/trailer/render.mjs
 ```
 
-To scrub one moment in a browser, open `/marketing/trailer/index.html?t=10.9`. To render a few stills, run:
+To scrub one moment in a browser, open `/marketing/trailer/index.html?t=10.6`. To render a few stills, run:
 
 ```bash
-node marketing/trailer/render.mjs --stills 0,10.9,26.5
+node marketing/trailer/render.mjs --stills 1.5,10.6,23.2
 ```
 
 Every frame is a pure function of `t` (`window.renderFrame`), so a render always reproduces exactly.
@@ -34,13 +34,13 @@ Every frame is a pure function of `t` (`window.renderFrame`), so a render always
 
 | Gate | Result |
 |---|---|
-| Hook | "Your friends said it looked good." is fully legible on frame 0, below the top unsafe band |
-| Rhythm | Shot lengths run 3.2 / 1.6 / 1.2 / 2.0 / 3.2 / 2.0 / 1.6 / 2.4 / 2.0, then an accelerating run and a 0.4 s barrage. No metronome |
-| Safe area | Settled type stays inside x 72–1008 and y 230–1536. Below y 900, type stays inside x 72–930. Only first-frame slam, whip and pop overshoots cross these lines |
-| Legibility | Labels are 24 px or larger and the fine print is 22 px |
-| Sync | Picture cuts fall on their planned frames; the hits at 2.4, 3.2 and 25.6 s land 0 ms from their cuts |
-| Silence | 24.0–25.2 s measures −132 dBFS |
-| Loudness | −14.1 LUFS integrated, −3.2 dBTP, mixed for phone speakers (sub −4 dB, mids −12 dB relative) |
-| Photos | Unsplash, Pexels and CC BY 2.0 only, with no BY-SA. Cut-outs are shown at no more than 1.8× their source size; the barrage uses solid silhouettes |
-| Labels | "Simulated broadcast" on the ticker, "Simulated votes" on screen and "simulated" in the fine print |
-| Size | 37.7 MB, H.264 High at CRF 20 capped at 9 Mb/s, AAC at 256 kb/s |
+| Hook | The phone is lit on frame 0 and buzzes at 0.00 s; the notification is in by 0.4 s |
+| Rhythm | Act 1 holds 2.5–3 s, act 2 alternates cards and 0.6 s flashes, the barrage runs 12·12·10·10·8·8·6·6 frames |
+| Sync | Every planned picture cut is detected on its frame; the master lines up with the score at 0 ms offset and every hit lands on its cut |
+| Silence | 25.6–27.0 s holds room tone at −51 dBFS RMS: silent to the ear, never digital zero |
+| Loudness | −14.1 LUFS integrated, −2.2 dBTP, LRA 9.3 LU. The dread is doubled an octave up so it carries on phone speakers |
+| Safe area | Type stays inside x 72–1008 and y 230–1536; below y 900 it stays left of x 930 (DOM audit every 4 frames) |
+| Legibility | Nothing below 22 px (the fine print) |
+| Photos | 12 cut-outs, all CC BY 2.0, Pexels or Unsplash, with no BY-SA; credited at /credits. Every cut-out is already cropped at the neck, so no faces appear |
+| Honesty | The fine print says "Dramatization. Scores shown are simulated." |
+| Size | H.264 High at CRF 20 capped at 9 Mb/s, AAC at 256 kb/s |
