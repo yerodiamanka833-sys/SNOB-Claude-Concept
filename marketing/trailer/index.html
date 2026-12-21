@@ -1,15 +1,17 @@
 <!doctype html>
 <!--
-  SNOB launch trailer v3, "THE THRILLER": deterministic renderer.
+  SNOB launch trailer v4, "THE THRILLER", photographed: deterministic renderer.
   Every frame is a pure function of time: window.renderFrame(t). render.mjs steps t at 24 fps,
   screenshots the 1080×1920 stage and pipes the frames to ffmpeg. Shot timings follow DIRECTOR.md
   and match the cue sheet in score.py (one frame = 1/24 s).
+  Picture: gl.js (three.js, MIT) renders the phone, the real photos and the jury through a camera
+  pipeline (PBR, depth of field, halation, grain); this page layers type and camera UI on top.
   Serve the repo root (python3 -m http.server) and open /marketing/trailer/index.html?t=10.6 to scrub.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>SNOB: THE THRILLER (trailer v3)</title>
+<title>SNOB: THE THRILLER (trailer v4)</title>
 <style>
   @font-face {
     font-family: "Archivo V";
@@ -51,28 +53,41 @@
   #vignette { position: absolute; inset: 0; z-index: 80; pointer-events: none; background: radial-gradient(ellipse 75% 60% at 50% 46%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.62) 100%); }
   #flash { position: absolute; inset: 0; z-index: 90; opacity: 0; pointer-events: none; background: #f4f7fc; }
   #grain { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; mix-blend-mode: overlay; z-index: 100; image-rendering: pixelated; }
+  #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 0; }
+  #world { z-index: 1; }
+  .cam-ui { font-family: "Archivo V"; font-stretch: 100%; color: #fff; }
+  .evid { position: absolute; left: 84px; top: 1296px; width: 204px; background: #ff5a2c; color: #0a1230; box-shadow: 0 18px 50px rgba(0,0,0,0.55); }
 </style>
 </head>
 <body>
 <div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
   <div id="world"></div>
   <div id="vignette"></div>
   <div id="flash"></div>
   <canvas id="grain" width="540" height="960"></canvas>
 </div>
-<script>
-"use strict";
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import { initGL, renderPhone, renderPhoto, renderJury, clear } from "./gl.js";
+
 const W = 1080, H = 1920, FPS = 24, DUR = 35.5, FR = 1 / FPS;
-const C = { powder: "#c9d8ec", ice: "#dbe7f7", flare: "#ff5a2c", ink: "#0a1230", text: "#e8eef8", ground: "#04060d" };
+const C = { powder: "#c9d8ec", ice: "#dbe7f7", flare: "#ff5a2c", ink: "#0a1230", text: "#e8eef8", ground: "#04060d", af: "#ffd23f" };
 const stage = document.getElementById("stage"), world = document.getElementById("world");
+const RENDER = { phone: renderPhone, photo: renderPhoto, jury: renderJury };
 
 /* ── cue sheet (mirrors score.py) ───────────────────────────────────── */
 const T = {
-  CARD1: 3.0, MIRROR: 5.5, CARD2: 8.0, MIRROR2: 9.75, FLASH0: 10.5, BLACK: 11.0, CARD3: 11.5,
+  CARD1: 3.0, MIRROR: 5.5, CARD2: 8.0, MIRROR2: 9.75, WHINE: 10.1, FLASH0: 10.5, BLACK: 11.0, CARD3: 11.5,
   CRITIC: 13.5, CARD4: 15.25, F1: 16.5, CARD5: 17.125, F2: 18.25, CARD6: 18.875, F3: 19.75, JURY: 20.5,
   SILENCE: 25.5, TITLE: 27.25, BUTTON: 30.0, END: 32.0,
 };
 const BARRAGE = [0, 12, 24, 34, 44, 52, 60, 66, 72].map((f) => 22.5 + f * FR);
+
+/* ── real photos (CC BY 2.0 / Unsplash / Pexels via Fashionpedia; see /credits) ── */
+const PHOTOS = ["f46", "f39", "f01", "f33", "f12", "f26", "f13", "f16", "f43", "f35", "f22", "f28"];
+// 4× EDSR upscales from upscale.py when present, else the originals
+const photoSrc = (id) => [`build/sr/${id}.jpg`, `/public/fits/${id}.webp`];
 
 /* ── math ───────────────────────────────────────────────────────────── */
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -85,6 +100,8 @@ const decay = (t, at, tau) => (t >= at ? Math.exp(-(t - at) / tau) : 0);
 function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let r = Math.imul(seed ^ (seed >>> 15), 1 | seed); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 /** Deterministic per-frame noise in [-1, 1]. */
 const fnoise = (frame, salt) => rng(frame * 7919 + salt * 104729)() * 2 - 1;
+/** Smooth handheld drift: a few incommensurate sines. */
+const drift = (t, a, s = 0) => a * (Math.sin(t * 1.37 + s) * 0.6 + Math.sin(t * 2.91 + s * 2.1) * 0.3 + Math.sin(t * 6.1 + s * 3.7) * 0.1);
 
 /* ── DOM helpers ────────────────────────────────────────────────────── */
 function el(parent, tag, cls = "", style = {}, text) {
@@ -103,26 +120,6 @@ function fitSize(lines, cls, maxW, max, extra = {}) {
   for (const l of lines) { probe.textContent = l; w = Math.max(w, probe.getBoundingClientRect().width); }
   probe.remove();
   return Math.min(max, Math.floor((100 * maxW) / w));
-}
-const SRC = { f01: [422, 680], f12: [470, 822], f13: [454, 733], f16: [394, 636], f22: [291, 464], f26: [447, 720], f28: [446, 720],
-  f33: [395, 638], f35: [431, 634], f39: [576, 868], f43: [321, 519], f46: [418, 588] };
-const CUT = (id) => `/public/fits/cutouts/${id}.webp`;
-const PRELOAD = [];
-/** Cut-out sized by height; capped at `cap`× its source so it never goes mushy. */
-function fig(parent, id, h, cap = 1.9, style = {}) {
-  const [sw, sh] = SRC[id];
-  h = Math.min(h, Math.round(sh * cap));
-  const w = Math.round((h * sw) / sh);
-  const img = el(parent, "img", "fig", { width: px(w), height: px(h), ...style });
-  img.src = CUT(id);
-  return { img, w, h };
-}
-/** A solid-colour silhouette of a cut-out (for hard flash shadows). */
-function sil(parent, id, w, h, color, style = {}) {
-  const d = el(parent, "div", "sil", { width: px(w), height: px(h), background: color, ...style });
-  const pre = new Image(); pre.src = CUT(id); PRELOAD.push(pre);
-  d.style.webkitMaskImage = d.style.maskImage = `url(${CUT(id)})`;
-  return d;
 }
 function wordmark(parent, size, color = C.text, ring = C.flare) {
   const fs = size * 1.4;
@@ -164,14 +161,15 @@ function laurel(parent, x, y, hgt, side, color) {
 /* ── shots ──────────────────────────────────────────────────────────── */
 const SHOTS = [];
 let FLASH = 0; // white-out amount requested by the current shot this frame
-function shot(id, t0, t1, look, build, update) {
+/** gl(lt, t, ctx) returns the photographic layer's state for this frame (or nothing). */
+function shot(id, t0, t1, look, build, update, gl = null) {
   const e = el(world, "div", "scene", { background: look.bg || C.ground });
   e.id = id;
   const ctx = build(e) || {};
-  SHOTS.push({ id, t0, t1, e, ctx, update, look });
+  SHOTS.push({ id, t0, t1, e, ctx, update, look, gl });
 }
-const DARK = { grain: 0.08, weave: false, vignette: 0 };
-const IMAGE = { grain: 0.13, weave: true, vignette: 1 };
+const DARK = { grain: 0.08, vignette: 0 };
+const GL = { grain: 0, vignette: 0, bg: "transparent" }; // grain, halation and vignette come from the lens pipeline
 
 /** A title card on black: Bodoni, centred, a soft rack-focus in. */
 function card(id, t0, t1, lines, { size = 66, italic = false, at = 0.25, fade = 0.3, y = 900, maxW = 860, push = 0.02 } = {}) {
@@ -187,179 +185,157 @@ function card(id, t0, t1, lines, { size = 66, italic = false, at = 0.25, fade = 
   });
 }
 
-/* Phone, seen from above, lying on a dark nightstand. */
-function phoneScene(e, { time, cards }) {
-  const room = el(e, "div", "abs", { inset: "0", transformOrigin: "540px 860px" });
-  el(room, "div", "abs", { inset: "-200px", background: "radial-gradient(ellipse 90% 70% at 50% 45%, #0d0f15 0%, #07080b 60%, #030305 100%)" });
-  el(room, "div", "abs", { inset: "-200px", opacity: "0.9", background: "repeating-linear-gradient(93deg, rgba(255,255,255,0.016) 0 2px, rgba(0,0,0,0) 2px 9px, rgba(255,255,255,0.008) 9px 13px, rgba(0,0,0,0) 13px 31px)" });
-  const spill = el(room, "div", "abs", { left: "-260px", top: "-160px", width: "1600px", height: "2200px", background: "radial-gradient(ellipse 34% 36% at 50% 48%, rgba(150,178,230,0.30) 0%, rgba(110,140,200,0.10) 45%, rgba(0,0,0,0) 72%)" });
-  const P = el(room, "div", "abs", { left: "240px", top: "300px", width: "600px", height: "1250px", borderRadius: "94px", transform: "rotate(-3deg)",
-    background: "linear-gradient(145deg, #2a2d35 0%, #101115 30%, #08090b 100%)", boxShadow: "0 70px 110px rgba(0,0,0,0.9), 0 0 0 3px #1c1e24 inset" });
-  const scr = el(P, "div", "abs", { left: "16px", top: "16px", right: "16px", bottom: "16px", borderRadius: "80px", overflow: "hidden",
-    background: "radial-gradient(130% 75% at 25% 15%, #22314f 0%, #0d1527 52%, #05070d 100%)" });
-  el(scr, "div", "abs", { left: "50%", top: "24px", width: "170px", height: "50px", marginLeft: "-85px", borderRadius: "25px", background: "#000" });
-  el(scr, "div", "ui abs", { left: "0", right: "0", top: "128px", textAlign: "center", fontSize: "34px", fontWeight: 600, color: "rgba(232,238,248,0.82)" }, "Monday, December 21");
-  el(scr, "div", "ui abs", { left: "0", right: "0", top: "168px", textAlign: "center", fontSize: "212px", fontWeight: 700, lineHeight: "1", letterSpacing: "-0.02em", color: "rgba(232,238,248,0.94)" }, time);
-  const cardEls = cards.map((c, i) => {
-    const k = el(scr, "div", "abs", { left: "22px", right: "22px", top: px(470 + i * 210), borderRadius: "46px", padding: "26px 28px 28px", display: "flex", gap: "22px",
-      background: c.dim ? "rgba(46,54,72,0.55)" : "rgba(64,74,96,0.72)", boxShadow: "0 20px 40px rgba(0,0,0,0.35)" });
-    const icon = el(k, "div", "", { width: "88px", height: "88px", flex: "none", borderRadius: "22px", background: C.ink, display: "flex", alignItems: "center", justifyContent: "center" });
-    icon.innerHTML = `<svg width="56" height="56"><circle cx="28" cy="28" r="20" fill="none" stroke="${C.flare}" stroke-width="10"/></svg>`;
-    const tx = el(k, "div", "", { flex: "1", minWidth: "0" });
-    const row = el(tx, "div", "", { display: "flex", justifyContent: "space-between", alignItems: "baseline" });
-    el(row, "div", "ui", { fontSize: "32px", fontWeight: 700, color: "#fff", letterSpacing: "0.02em" }, "SNOB");
-    el(row, "div", "ui", { fontSize: "28px", fontWeight: 500, color: "rgba(255,255,255,0.6)" }, c.when);
-    el(tx, "div", "ui", { fontSize: "38px", fontWeight: 500, color: c.dim ? "rgba(255,255,255,0.72)" : "#fff", lineHeight: "1.18", marginTop: "6px" }, c.body);
-    if (c.sub) el(tx, "div", "ui", { fontSize: "32px", fontWeight: 500, color: "rgba(255,255,255,0.6)", marginTop: "8px" }, c.sub);
-    return k;
+/* The phone on the nightstand (3D, gl.js): notification drops and the buzz. */
+function lockCards(lt, list) {
+  return list.map((c) => {
+    const q = eOut(prog(lt, c.at, c.at + 0.32));
+    return { ...c, alpha: lt >= c.at ? q : 0, scale: lerp(0.94, 1, q), dy: (1 - q) * -28 };
   });
-  for (const side of ["left", "right"]) {
-    const b = el(scr, "div", "abs", { [side]: "64px", bottom: "92px", width: "104px", height: "104px", borderRadius: "52px", background: "rgba(255,255,255,0.13)" });
-    el(b, "div", "abs", { left: "38px", top: "30px", width: "28px", height: "44px", borderRadius: side === "left" ? "6px 6px 10px 10px" : "8px", border: "4px solid rgba(255,255,255,0.75)", boxSizing: "border-box" });
-  }
-  el(scr, "div", "abs", { left: "50%", bottom: "26px", width: "220px", height: "10px", marginLeft: "-110px", borderRadius: "5px", background: "rgba(255,255,255,0.72)" });
-  const off = el(scr, "div", "abs", { inset: "0", background: "#000" });
-  el(P, "div", "abs", { inset: "0", borderRadius: "94px", background: "linear-gradient(118deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 32%)", pointerEvents: "none" });
-  return { room, spill, P, off, cardEls };
 }
-/** Screen brightness, notification drops, buzz shake. */
-function phoneUpdate(o, lt, { wake, drops, buzzes, push }) {
-  const on = lt >= wake ? clamp((lt - wake + FR) / (2 * FR)) : 0;
-  o.off.style.opacity = 1 - on;
-  o.spill.style.opacity = on;
-  o.cardEls.forEach((k, i) => {
-    const q = eOut(prog(lt, drops[i], drops[i] + 0.32));
-    set(k, { opacity: lt >= drops[i] ? q : 0, transform: `translateY(${(1 - q) * -70}px) scale(${lerp(0.94, 1, q)})` });
-  });
-  let sx = 0, sy = 0, r = -3;
+function buzz(lt, buzzes) {
   for (const b of buzzes) if (lt >= b && lt < b + 0.34) {
     const f = Math.round(lt * FPS * 3);
-    sx = fnoise(f, 1) * 4.5; sy = fnoise(f, 2) * 4.5; r += fnoise(f, 3) * 0.35;
+    return [fnoise(f, 1) * 0.0012, fnoise(f, 2) * 0.0012, fnoise(f, 3) * 0.007];
   }
-  o.P.style.transform = `translate(${sx}px, ${sy}px) rotate(${r}deg)`;
-  o.room.style.transform = `scale(${lerp(push[0], push[1], sInOut(lt / push[2]))})`;
+  return [0, 0, 0];
 }
 
-/* The bedroom mirror: moonlight, a faceless reflection in a white trench (f46), a dark doorway. */
-function mirrorScene(e) {
-  const cam = el(e, "div", "abs", { inset: "0", transformOrigin: "530px 900px" });
-  el(cam, "div", "abs", { inset: "-300px", background: "linear-gradient(180deg, #0a0e16 0%, #0b0f18 55%, #090c13 78%)" });
-  el(cam, "div", "abs", { left: "-300px", right: "-300px", top: "1520px", bottom: "-300px", background: "linear-gradient(180deg, #07090d 0%, #040507 100%)" });
-  el(cam, "div", "abs", { left: "-300px", right: "-300px", top: "1516px", height: "6px", background: "rgba(140,160,200,0.06)" });
-  // the doorway: load-bearing dead space, kept empty
-  el(cam, "div", "abs", { left: "905px", top: "360px", width: "300px", height: "1160px", background: "#020306", boxShadow: "inset 7px 0 0 rgba(150,170,215,0.11)" });
-  // moonlight shaft from a window off-left
-  const shaft = el(cam, "div", "abs", { left: "-160px", top: "-500px", width: "640px", height: "3000px", transform: "rotate(-24deg)", transformOrigin: "50% 0",
-    background: "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(160,186,232,0.15) 22%, rgba(170,195,240,0.21) 50%, rgba(160,186,232,0.15) 78%, rgba(0,0,0,0) 100%)", mixBlendMode: "screen" });
-  el(shaft, "div", "abs", { left: "300px", top: "0", width: "26px", height: "3000px", background: "rgba(4,6,10,0.5)" });
-  el(shaft, "div", "abs", { left: "0", right: "0", top: "1500px", height: "24px", background: "rgba(4,6,10,0.5)" });
-  // the mirror
-  const frame = el(cam, "div", "abs", { left: "232px", top: "300px", width: "600px", height: "1252px", background: "linear-gradient(90deg, #2a241c 0%, #15120e 12%, #0f0d0a 85%, #1d1913 100%)", boxShadow: "0 30px 60px rgba(0,0,0,0.7)" });
-  const glass = el(frame, "div", "abs", { left: "18px", top: "18px", right: "18px", bottom: "18px", overflow: "hidden", background: "linear-gradient(180deg, #0c1119 0%, #0e131d 70%, #080a0f 86%)" });
-  const reflWin = el(glass, "div", "abs", { left: "34px", top: "120px", width: "200px", height: "330px", background: "rgba(160,186,232,0.24)", boxShadow: "0 0 70px rgba(150,176,222,0.16)" });
-  el(reflWin, "div", "abs", { left: "92px", top: "0", width: "14px", height: "330px", background: "#0c1119" });
-  el(reflWin, "div", "abs", { left: "0", top: "150px", width: "200px", height: "14px", background: "#0c1119" });
-  el(glass, "div", "abs", { left: "0", right: "0", top: "1060px", bottom: "0", background: "linear-gradient(180deg, #07090d, #040506)" });
-  const f = fig(glass, "f46", 1110, 2.0);
-  const fx = 290, fy = 1092; // feet in glass coords; the neck crop sits behind the frame's top edge
-  const shadow = sil(glass, "f46", f.w, f.h, "rgba(0,0,0,0.8)", { transform: `translate(${fx - f.w / 2 + 34}px, ${fy - f.h + 16}px)`, filter: "blur(4px)", opacity: 0 });
-  glass.appendChild(f.img);
-  f.img.style.transform = `translate(${fx - f.w / 2}px, ${fy - f.h}px)`;
-  const lit = el(glass, "div", "abs", { left: "-200px", top: "-300px", width: "520px", height: "2400px", transform: "rotate(-24deg)", transformOrigin: "50% 0", mixBlendMode: "screen",
-    background: "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(150,176,222,0.10) 40%, rgba(0,0,0,0) 100%)" });
-  const flashGlow = el(glass, "div", "abs", { inset: "0", opacity: 0, mixBlendMode: "screen", background: "radial-gradient(ellipse 70% 45% at 50% 30%, rgba(225,232,245,0.55) 0%, rgba(160,175,205,0.18) 45%, rgba(0,0,0,0) 80%)" });
-  const star = el(glass, "div", "abs", { left: px(fx - 360), top: px(330 - 360), width: "720px", height: "720px", opacity: 0, mixBlendMode: "screen" });
-  el(star, "div", "abs", { inset: "0", borderRadius: "50%", background: "radial-gradient(circle, #ffffff 0%, #f4f8ff 4%, rgba(220,232,255,0.65) 9%, rgba(170,195,240,0.18) 30%, rgba(0,0,0,0) 62%)" });
-  [0, 60, 120, 30, 90, 150].forEach((a, i) => el(star, "div", "abs", { left: "0", top: "357px", width: "720px", height: i < 3 ? "6px" : "3px", transform: `rotate(${a}deg)`,
-    background: "linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(240,246,255,0.85) 50%, rgba(255,255,255,0) 100%)", opacity: i < 3 ? 1 : 0.5 }));
-  el(glass, "div", "abs", { inset: "0", background: "linear-gradient(115deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0.025) 60%, rgba(255,255,255,0) 75%)" });
-  const roomFlash = el(cam, "div", "abs", { inset: "-300px", opacity: 0, mixBlendMode: "screen", background: "radial-gradient(ellipse 48% 38% at 50% 40%, rgba(200,212,235,0.42) 0%, rgba(120,135,165,0.12) 50%, rgba(0,0,0,0) 80%)" });
-  // dust in the moonlight
-  const r = rng(46), motes = [];
-  for (let i = 0; i < 14; i++) motes.push({ e: el(cam, "div", "abs", { width: px(2 + r() * 3), height: px(2 + r() * 3), borderRadius: "50%", background: "rgba(200,215,240,0.5)" }), x: 80 + r() * 560, y: 300 + r() * 1100, v: 6 + r() * 10, ph: r() * 6 });
-  return { cam, f, shadow, lit, flashGlow, star, roomFlash, reflWin, motes, shaft };
+/* The phone camera, live: a screen recording of someone framing their fit. Real photo in a 3:4
+   viewfinder (gl.js), generic camera chrome on top. */
+const VF = { x: 0, y: 200, w: 1080, h: 1440 };
+const ICON = {
+  bolt: (on) => `<svg width="38" height="38" viewBox="0 0 24 24"><path d="M13.2 2.5 5 13.6h6.1l-1 7.9 8.3-11.2h-6.2z" fill="${on ? C.af : "none"}" stroke="${on ? C.af : "#fff"}" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+  live: `<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.5" stroke-dasharray="1.2 1.6"/></svg>`,
+  flip: `<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 0 1 13.2-4.9"/><path d="M19.5 12a7.5 7.5 0 0 1-13.2 4.9"/><path d="M18.2 3.6v3.9h-3.9"/><path d="M5.8 20.4v-3.9h3.9"/></svg>`,
+  bars: `<svg width="34" height="22" viewBox="0 0 34 22" fill="#fff"><rect x="0" y="15" width="6" height="7" rx="1.5"/><rect x="9" y="10" width="6" height="12" rx="1.5"/><rect x="18" y="5" width="6" height="17" rx="1.5"/><rect x="27" y="0" width="6" height="22" rx="1.5"/></svg>`,
+  batt: `<svg width="52" height="24" viewBox="0 0 52 24"><rect x="1" y="1" width="44" height="22" rx="6" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/><rect x="4.5" y="4.5" width="29" height="15" rx="3" fill="#fff"/><rect x="47.5" y="8" width="3" height="8" rx="1.5" fill="rgba(255,255,255,0.45)"/></svg>`,
+};
+function viewfinderScene(e) {
+  const ui = el(e, "div", "cam-ui abs", { inset: "0" });
+  el(ui, "div", "abs", { left: "84px", top: "34px", fontSize: "36px", fontWeight: 600, letterSpacing: "0.01em" }, "7:42");
+  const sb = el(ui, "div", "abs", { right: "70px", top: "40px", display: "flex", gap: "14px", alignItems: "center" });
+  sb.innerHTML = ICON.bars + ICON.batt;
+  const flash = el(ui, "div", "abs", { left: "58px", top: "104px", width: "76px", height: "76px", borderRadius: "38px", background: "rgba(255,255,255,0.12)", display: "flex", alignItems: "center", justifyContent: "center" });
+  flash.innerHTML = ICON.bolt(false);
+  const live = el(ui, "div", "abs", { right: "58px", top: "104px", width: "76px", height: "76px", borderRadius: "38px", background: "rgba(255,255,255,0.12)", display: "flex", alignItems: "center", justifyContent: "center" });
+  live.innerHTML = ICON.live;
+  // autofocus square, placed per frame
+  const af = el(ui, "div", "abs", { left: "0", top: "0", width: "220px", height: "220px", border: `3px solid ${C.af}`, boxSizing: "border-box", opacity: 0 });
+  for (const [l, t, w, h] of [["50%", "-3px", "3px", "16px"], ["50%", "calc(100% - 13px)", "3px", "16px"], ["-3px", "50%", "16px", "3px"], ["calc(100% - 13px)", "50%", "16px", "3px"]])
+    el(af, "div", "abs", { left: l, top: t, width: w, height: h, background: C.af, transform: "translate(-1px,-1px)" });
+  // zoom pills
+  const pills = el(ui, "div", "abs", { left: "50%", top: px(VF.y + VF.h - 118), transform: "translateX(-50%)", display: "flex", gap: "16px", padding: "10px 14px", borderRadius: "50px", background: "rgba(0,0,0,0.3)", alignItems: "center" });
+  const zp = [".5", "1", "2"].map((z) => el(pills, "div", "", { width: "66px", height: "66px", borderRadius: "33px", background: "rgba(0,0,0,0.45)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "25px", fontWeight: 700, color: "#fff" }, z));
+  const modes = el(ui, "div", "abs", { left: "0", right: "0", top: px(VF.y + VF.h + 26), display: "flex", justifyContent: "center", gap: "58px", fontSize: "28px", fontWeight: 600, letterSpacing: "0.09em", color: "rgba(255,255,255,0.9)" });
+  ["VIDEO", "PHOTO", "PORTRAIT"].forEach((m) => el(modes, "div", "", m === "PHOTO" ? { color: C.af } : {}, m));
+  const shut = el(ui, "div", "abs", { left: "462px", top: "1726px", width: "156px", height: "156px", borderRadius: "78px", border: "8px solid #fff", boxSizing: "border-box" });
+  const shutIn = el(shut, "div", "abs", { left: "8px", top: "8px", width: "124px", height: "124px", borderRadius: "62px", background: "#fff" });
+  const thumb = el(ui, "div", "abs", { left: "96px", top: "1752px", width: "104px", height: "104px", borderRadius: "16px", overflow: "hidden", background: "#1a1c22" });
+  const old = el(thumb, "img", "abs", { inset: "0", width: "104px", height: "104px", objectFit: "cover", filter: "brightness(0.7)" });
+  old.src = "/public/fits/f22.webp";
+  const shotImg = el(thumb, "img", "abs", { inset: "0", width: "104px", height: "104px", objectFit: "cover", opacity: 0 });
+  shotImg.src = "/public/fits/f46.webp";
+  const flip = el(ui, "div", "abs", { left: "880px", top: "1752px", width: "104px", height: "104px", borderRadius: "52px", background: "rgba(255,255,255,0.14)", display: "flex", alignItems: "center", justifyContent: "center" });
+  flip.innerHTML = ICON.flip;
+  return { flash, af, zp, shutIn, shotImg };
 }
-function mirrorUpdate(o, t, { scale, flashAt = null }) {
-  o.cam.style.transform = `scale(${scale})`;
-  const sway = Math.sin(t * 1.3) * 0.35;
-  o.f.img.style.transform = `translate(${290 - o.f.w / 2}px, ${1092 - o.f.h + Math.sin(t * 2.1) * 1.5}px) rotate(${sway}deg)`;
-  o.f.img.style.transformOrigin = "50% 100%";
-  o.motes.forEach((m) => set(m.e, { left: px(m.x + Math.sin(t * 0.5 + m.ph) * 20), top: px(m.y - t * m.v), opacity: 0.25 + 0.25 * Math.sin(t * 1.7 + m.ph) }));
-  let k = 0; // flash light amount
-  if (flashAt !== null && t >= flashAt) {
-    const d = t - flashAt;
-    k = d < 4 * FR ? 1 : Math.exp(-(d - 4 * FR) / 0.12);
-    FLASH = Math.max(FLASH, d < FR ? 1 : 0.55 * Math.exp(-(d - FR) / 0.05));
+function viewfinderUpdate(o, lt, { zoom, afAt, afPos, flashOn = false, pressAt = null }) {
+  const zi = zoom >= 1.95 ? 2 : zoom >= 0.95 ? 1 : 0;
+  o.zp.forEach((p, i) => {
+    const on = i === zi;
+    p.textContent = on ? `${(zoom >= 1.95 ? 2 : zoom >= 0.95 && zoom < 1.05 ? 1 : Math.round(zoom * 10) / 10)}×` : [".5", "1", "2"][i];
+    set(p, { color: on ? C.af : "#fff", width: on ? "84px" : "66px", height: on ? "84px" : "66px", borderRadius: on ? "42px" : "33px", fontSize: on ? "27px" : "25px" });
+  });
+  const on = !!flashOn;
+  if (o.flashOn !== on) { o.flash.innerHTML = ICON.bolt(on); o.flashOn = on; }
+  let a = 0, sc = 1;
+  for (const at of afAt) if (lt >= at) {
+    const d = lt - at;
+    sc = lerp(1.32, 1, eOut(prog(d, 0, 0.24)));
+    a = d < 0.9 ? 1 : lerp(1, 0.45, prog(d, 0.9, 1.3));
   }
-  o.f.img.style.filter = k > 0.01
-    ? `grayscale(${lerp(0.5, 0.05, k)}) brightness(${lerp(0.4, 1.18, k)}) contrast(${lerp(1.2, 1.12, k)})`
-    : "grayscale(0.5) brightness(0.4) contrast(1.2)";
-  o.shadow.style.opacity = 0.85 * k;
-  o.flashGlow.style.opacity = k;
-  o.star.style.opacity = k > 0.01 ? Math.min(1, k * 1.3) : 0;
-  o.star.style.transform = `scale(${lerp(0.7, 1.08, k)})`;
-  o.roomFlash.style.opacity = k;
-  o.lit.style.opacity = 1 - k;
+  set(o.af, { opacity: a, transform: `translate(${afPos[0] - 110}px, ${afPos[1] - 110}px) scale(${sc})` });
+  let press = 1;
+  if (pressAt !== null && lt >= pressAt && lt < pressAt + 5 * FR) press = 0.8;
+  o.shutIn.style.transform = `scale(${press})`;
+  if (pressAt !== null) {
+    const q = eOut(prog(lt, pressAt + 0.12, pressAt + 0.3));
+    set(o.shotImg, { opacity: lt >= pressAt + 0.12 ? 1 : 0, transform: `scale(${lerp(0.55, 1, q)})` });
+  }
 }
 
-/* A fit shot with direct flash against a wall: hard shadow, hot centre, an evidence marker. */
-function flashScene(e, id, { h = 1200, x = 540, floor = 1450, score, word = null, wall = 0 }) {
-  const cam = el(e, "div", "abs", { inset: "0", transformOrigin: `${x}px ${floor - 500}px` });
-  const tint = ["#5a6273", "#596070", "#5d6472", "#566072"][wall % 4];
-  el(cam, "div", "abs", { inset: "-200px", background: `radial-gradient(ellipse 52% 40% at ${((x + 200) / 1480) * 100}% 40%, ${tint} 0%, #2c313c 40%, #0d0f14 78%, #050608 100%)` });
-  el(cam, "div", "abs", { left: "-200px", right: "-200px", top: px(floor - 36), bottom: "-200px", background: `radial-gradient(ellipse 50% 70% at ${((x + 200) / 1480) * 100}% 0%, #3a3f4a 0%, #17191f 55%, #060709 100%)` });
-  const f = fig(cam, id, h, 1.9);
-  const fade = "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 5%, #000 27%)";
-  set(f.img, { webkitMaskImage: fade, maskImage: fade });
-  const tx = x - f.w / 2, ty = floor - f.h;
-  const shWrap = el(cam, "div", "abs", { left: "0", top: "0", width: px(f.w), height: px(f.h), transform: `translate(${tx + 38}px, ${ty + 14}px)`, webkitMaskImage: fade, maskImage: fade });
-  sil(shWrap, id, f.w, f.h, "rgba(0,0,0,0.72)", { filter: "blur(5px)" });
-  el(cam, "div", "abs", { left: px(x - f.w * 0.42), top: px(floor - 26), width: px(f.w * 0.9), height: "52px", borderRadius: "50%", background: "radial-gradient(ellipse, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 70%)" });
-  cam.appendChild(f.img);
-  set(f.img, { transform: `translate(${tx}px, ${ty}px)` });
-  const bloom = el(cam, "img", "fig", { width: px(f.w), height: px(f.h), transform: `translate(${tx}px, ${ty}px)`, filter: "blur(18px) brightness(1.5)", mixBlendMode: "screen", opacity: "0.22", webkitMaskImage: fade, maskImage: fade });
-  bloom.src = CUT(id);
-  // evidence marker (a tent card): the jury's score
-  let tent = null;
-  if (score !== undefined) {
-    const lx = Math.max(84, Math.min(tx - 40, x - f.w / 2 - 180)), ly = floor - 158;
-    tent = el(cam, "div", "abs", { left: px(lx), top: px(ly), width: "180px", height: "158px" });
-    el(tent, "div", "abs", { left: "26px", top: "144px", width: "180px", height: "30px", borderRadius: "50%", background: "radial-gradient(ellipse, rgba(0,0,0,0.6), rgba(0,0,0,0) 70%)", transform: "translateX(18px)" });
-    el(tent, "div", "abs", { inset: "0", background: C.flare, clipPath: "polygon(13% 0, 87% 0, 100% 100%, 0 100%)" });
-    el(tent, "div", "abs", { left: "13%", right: "13%", top: "0", height: "14px", background: "#c8431f" });
-    el(tent, "div", "caps abs", { left: "0", right: "0", top: "24px", textAlign: "center", fontSize: "24px", color: C.ink, letterSpacing: "0.2em", fontWeight: 800 }, "JURY");
-    el(tent, "div", "num abs", { left: "0", right: "0", top: "56px", textAlign: "center", fontSize: "104px", color: C.ink }, String(score));
-  }
-  let wd = null;
-  if (word) {
-    const fs = fitSize([word], "didone", 880, 168, { textTransform: "uppercase", fontWeight: 600, letterSpacing: "0.02em" });
-    wd = el(e, "div", "didone abs", { left: "0", right: "0", top: px(276), textAlign: "center", fontSize: px(fs), fontWeight: 600, letterSpacing: "0.02em", whiteSpace: "nowrap", textTransform: "uppercase",
-      color: "#f6f8fc", textShadow: "0 8px 40px rgba(0,0,0,0.75), 0 2px 6px rgba(0,0,0,0.5)" }, word);
-  }
-  return { cam, f, bloom, tent, wd };
+/* A real photo, hit with direct flash: the overexposure decays, flash falloff darkens the street. */
+function evidence(e, score) {
+  const b = el(e, "div", "evid");
+  el(b, "div", "caps", { fontSize: "24px", fontWeight: 800, letterSpacing: "0.22em", padding: "20px 0 0 24px", color: C.ink }, "JURY");
+  el(b, "div", "num", { fontSize: "150px", padding: "12px 0 22px 20px", color: C.ink }, String(score));
+  return b;
 }
-function flashUpdate(o, lt, dur) {
-  const k = decay(lt, 0, 0.05);
-  FLASH = Math.max(FLASH, lt < FR ? 0.92 : 0.6 * k);
-  o.f.img.style.filter = `contrast(1.16) saturate(0.94) brightness(${1.06 + 1.4 * k})`;
-  o.cam.style.transform = `scale(${1 + 0.03 * (lt / dur)})`;
+function flashShot(id, t0, t1, { photo, center, score, word }) {
+  shot(id, t0, t1, GL, (e) => {
+    const o = {};
+    if (score !== undefined) o.tag = evidence(e, score);
+    if (word) {
+      const fs = fitSize([word], "didone", 880, 168, { textTransform: "uppercase", fontWeight: 600, letterSpacing: "0.02em" });
+      o.wd = el(e, "div", "didone abs", { left: "0", right: "0", top: px(276), textAlign: "center", fontSize: px(fs), fontWeight: 600, letterSpacing: "0.02em", whiteSpace: "nowrap", textTransform: "uppercase",
+        color: "#f6f8fc", textShadow: "0 8px 40px rgba(0,0,0,0.75), 0 2px 6px rgba(0,0,0,0.5)" }, word);
+    }
+    return o;
+  }, (lt) => {
+    FLASH = Math.max(FLASH, lt < FR ? 0.92 : 0.55 * decay(lt, 0, 0.05));
+  }, (lt, t) => {
+    const k = decay(lt, 0, Math.min(0.1, (t1 - t0) * 0.2)); // the hit is shorter on the fastest barrage cuts
+    return {
+      kind: "photo", id: photo, center, zoom: 1.05 + 0.04 * lt + 0.035 * k,
+      shake: [drift(t, 0.0025, 1), drift(t, 0.0025, 2)], rot: drift(t, 0.003, 3),
+      exposure: -0.25 + 1.0 * k, contrast: 1.22, sat: 0.6, tint: [0.93, 0.98, 1.06], vig: 0.62, lift: 0.004,
+      grain: 0.08, vignette: 0.35, ca: 0.0032, bloom: 0.18 + 0.2 * k,
+    };
+  });
 }
 
 /* ── build ──────────────────────────────────────────────────────────── */
 function buildAll() {
   /* S01 · cold open: the phone buzzes in the dark */
-  shot("S01", 0, 3.0, { ...IMAGE, vignette: 0.8 }, (e) => phoneScene(e, { time: "7:42", cards: [{ when: "now", body: "The jury has seen your outfit." }] }),
-    (lt, t, o) => phoneUpdate(o, lt, { wake: 0, drops: [0.1], buzzes: [0, 0.54], push: [1.0, 1.22, 3.0] }));
+  shot("S01", 0, 3.0, GL, () => ({}), () => {}, (lt) => ({
+    kind: "phone", time: "7:42", on: clamp((lt + FR) / (2 * FR)),
+    cards: lockCards(lt, [{ at: 0.1, when: "now", body: "The jury has seen your outfit." }]),
+    dist: lerp(0.42, 0.3, sInOut(lt / 3.0)), jitter: buzz(lt, [0, 0.54]),
+  }));
 
   card("S02", 3.0, 5.5, ["Every morning,", "you get dressed."], { size: 70 });
 
-  /* S03 · the mirror, wide */
-  shot("S03", 5.5, 8.0, IMAGE, mirrorScene, (lt, t, o) => mirrorUpdate(o, t, { scale: lerp(1.0, 1.1, sInOut(lt / 2.5)) }));
+  /* S03 · the camera, live: framing the fit. Autofocus hunts, exposure settles. */
+  const AF1 = [540, 900];
+  shot("S03", 5.5, 8.0, GL, viewfinderScene, (lt, t, o) => viewfinderUpdate(o, lt, { zoom: 1, afAt: [0.1], afPos: AF1 }), (lt, t) => {
+    const hunt = lerp(3.2, 0, eOut(prog(lt, 0.04, 0.3))) + 1.1 * Math.sin(Math.PI * prog(lt, 0.3, 0.52));
+    return {
+      kind: "photo", id: "f46", rect: [VF.x, VF.y, VF.w, VF.h], center: [0.5, 0.5], zoom: 1.03 + 0.015 * lt,
+      shake: [drift(t, 0.0035, 4), drift(t, 0.003, 5)], rot: drift(t, 0.004, 6), blur: hunt,
+      exposure: -0.55 + 0.55 * decay(lt, 0, 0.45), contrast: 1.06, sat: 0.58, tint: [0.93, 0.98, 1.07], vig: 0.12,
+      grain: 0.035, vignette: 0, ca: 0, bloom: 0,
+    };
+  });
 
   card("S04", 8.0, 9.75, ["Every morning,", "you think it works."], { size: 70 });
 
-  /* S05 · the mirror, one size tighter; the selfie flash */
-  shot("S05", 9.75, 11.0, IMAGE, mirrorScene, (lt, t, o) => mirrorUpdate(o, t, { scale: lerp(1.34, 1.4, lt / 1.25), flashAt: T.FLASH0 }));
+  /* S05 · pinch to 2×; the flash charges (whine) and fires: the capture */
+  const AF2 = [520, 860], PRESS = T.FLASH0 - T.MIRROR2;
+  const z5 = (lt) => lerp(1.5, 2.0, eOut(prog(lt, 0, 0.3)));
+  shot("S05", T.MIRROR2, T.BLACK, GL, viewfinderScene, (lt, t, o) => {
+    viewfinderUpdate(o, lt, { zoom: z5(lt), afAt: [0.0, T.WHINE - T.MIRROR2], afPos: AF2, flashOn: lt >= T.WHINE - T.MIRROR2, pressAt: PRESS });
+    if (lt >= PRESS) { const d = lt - PRESS; FLASH = Math.max(FLASH, d < FR ? 1 : 0.55 * Math.exp(-(d - FR) / 0.05)); }
+  }, (lt, t) => {
+    const live = {
+      kind: "photo", id: "f46", rect: [VF.x, VF.y, VF.w, VF.h], center: [0.33, 0.52], zoom: z5(lt) * 1.03,
+      shake: [drift(t, 0.003, 4) / 1.6, drift(t, 0.0026, 5) / 1.6], rot: drift(t, 0.004, 6),
+      exposure: -0.58, contrast: 1.06, sat: 0.58, tint: [0.93, 0.98, 1.07], vig: 0.12, grain: 0.035, vignette: 0, ca: 0, bloom: 0,
+    };
+    if (lt < PRESS) return live;
+    const d = lt - PRESS, tf = T.FLASH0; // the captured frame: frozen, flash-lit, hard
+    return { ...live, shake: [drift(tf, 0.003, 4) / 1.6, drift(tf, 0.0026, 5) / 1.6], rot: drift(tf, 0.004, 6),
+      exposure: -0.1 + 0.9 * Math.exp(-d / 0.15), contrast: 1.3, sat: 0.85, tint: [1.0, 1.0, 1.03], vig: 0.8, bloom: 0, grain: 0.045 };
+  });
 
   shot("S06", 11.0, 11.5, DARK, () => ({}), () => {});
   card("S07", 11.5, 13.5, ["Somewhere,", "a stranger disagrees."], { size: 72, at: 0.0, fade: 0.2 });
@@ -377,66 +353,28 @@ function buildAll() {
   }, (lt, t, o) => set(o.g, { opacity: clamp(lt / (3 * FR)), transform: `scale(${1 + 0.025 * (lt / 1.75)})` }));
 
   card("S09", T.CARD4, T.F1, ["They don’t know", "your name."], { size: 70, at: 0.06, fade: 0.2 });
-  shot("S10", T.F1, T.CARD5, IMAGE, (e) => flashScene(e, "f39", { h: 1250, x: 560, score: 73, wall: 0 }), (lt, t, o) => flashUpdate(o, lt, T.CARD5 - T.F1));
+  flashShot("S10", T.F1, T.CARD5, { photo: "f39", center: [0.64, 0.5], score: 73 });
   card("S11", T.CARD5, T.F2, ["They never see", "your face."], { size: 70, at: 0.06, fade: 0.2 });
-  shot("S12", T.F2, T.CARD6, IMAGE, (e) => flashScene(e, "f01", { h: 1230, x: 600, score: 88, wall: 1 }), (lt, t, o) => flashUpdate(o, lt, T.CARD6 - T.F2));
+  flashShot("S12", T.F2, T.CARD6, { photo: "f01", center: [0.5, 0.5], score: 88 });
   card("S13", T.CARD6, T.F3, ["Only the clothes."], { size: 76, at: 0.04, fade: 0.16 });
-  shot("S14", T.F3, T.JURY, IMAGE, (e) => flashScene(e, "f33", { h: 1200, x: 590, score: 41, wall: 2 }), (lt, t, o) => flashUpdate(o, lt, T.JURY - T.F3));
+  flashShot("S14", T.F3, T.JURY, { photo: "f33", center: [0.47, 0.5], score: 41 });
 
-  /* S15 · the jury: an audience of phones in the dark, all looking at your photo */
-  shot("S15", T.JURY, BARRAGE[0], { ...IMAGE, vignette: 0.7, bg: "#020306" }, (e) => {
-    const st = el(e, "div", "abs", { inset: "0", perspective: "900px", perspectiveOrigin: "50% 46%" });
-    const w3 = el(st, "div", "abs", { left: "540px", top: "900px", width: "0", height: "0", transformStyle: "preserve-3d" });
-    const r = rng(2026), phones = [];
-    const spots = [{ x: 0, y: 40, z: -520, hero: true }];
-    for (let i = 0; i < 84; i++) {
-      const z = -3400 + r() * 3700;
-      let x = (r() * 2 - 1) * (900 + (-z) * 0.55);
-      const y = (r() * 2 - 1) * (1300 + (-z) * 0.7);
-      if (Math.abs(x) < 300 && Math.abs(y) < 480 && z > -1500) x += (x < 0 ? -1 : 1) * 480;
-      spots.push({ x, y, z });
-    }
-    spots.forEach((s) => {
-      const ph = el(w3, "div", "abs", { left: "-80px", top: "-166px", width: "160px", height: "332px", borderRadius: "26px", background: "#0b0c10", boxShadow: "0 0 0 2px #1d2027 inset",
-        transform: `translate3d(${s.x}px, ${s.y}px, ${s.z}px) rotateY(${(r() * 2 - 1) * 14}deg) rotateZ(${(r() * 2 - 1) * 6}deg)` });
-      const sc = el(ph, "div", "abs", { left: "7px", top: "7px", right: "7px", bottom: "7px", borderRadius: "20px", background: C.powder, overflow: "hidden" });
-      el(sc, "div", "abs", { left: "12px", top: "16px", width: "54px", height: "8px", borderRadius: "4px", background: C.ink });
-      el(sc, "div", "abs", { right: "12px", top: "16px", width: "30px", height: "8px", borderRadius: "4px", background: "rgba(10,18,48,0.35)" });
-      const im = el(sc, "img", "abs", { left: "26px", top: "40px", width: "94px", height: "132px" });
-      im.src = CUT("f46");
-      el(sc, "div", "abs", { left: "16px", right: "16px", top: "262px", height: "6px", borderRadius: "3px", background: "rgba(10,18,48,0.22)" });
-      const knob = el(sc, "div", "abs", { left: "16px", top: "254px", width: "22px", height: "22px", borderRadius: "11px", background: C.ink });
-      phones.push({ ph, sc, knob, s, on: 0.04 + Math.min(1.2, Math.max(0, (-s.z - 200) / 2700)) + r() * 0.2, f: 0.6 + r() * 0.9, p: r() * 6 });
-    });
-    el(e, "div", "abs", { left: "0", right: "0", top: "0", height: "620px", background: "linear-gradient(180deg, rgba(2,3,6,0.96) 0%, rgba(2,3,6,0.9) 45%, rgba(2,3,6,0) 100%)" });
+  /* S15 · the jury: a crowd of phones in the dark, every one showing your photo (3D, gl.js) */
+  shot("S15", T.JURY, BARRAGE[0], GL, (e) => {
+    el(e, "div", "abs", { left: "0", right: "0", top: "0", height: "640px", background: "linear-gradient(180deg, rgba(1,2,4,0.94) 0%, rgba(1,2,4,0.82) 45%, rgba(1,2,4,0) 100%)" });
     const label = el(e, "div", "didone abs", { left: "0", right: "0", top: "290px", textAlign: "center", fontSize: "60px", color: C.text, textShadow: "0 6px 30px rgba(0,0,0,0.9)" });
     el(label, "div", "", {}, "Blind Jury No. 001");
     el(label, "div", "italic", {}, "is in session.");
-    return { w3, phones, label };
-  }, (lt, t, o) => {
-    const camZ = 900 * eInOut(lt / 2.0);
-    o.w3.style.transform = `translateZ(${camZ}px)`;
-    for (const p of o.phones) {
-      const zz = p.s.z + camZ;
-      const fog = clamp((zz + 3400) / 2600) * (1 - prog(zz, 560, 800));
-      const on = p.s.hero ? clamp(lt / (3 * FR) + 0.4) : clamp((lt - p.on) / (3 * FR));
-      p.ph.style.opacity = fog;
-      p.sc.style.filter = `brightness(${lerp(0.04, 1, on)})`;
-      p.ph.style.boxShadow = `0 0 0 2px #1d2027 inset, 0 0 60px rgba(170,195,235,${0.38 * on})`;
-      p.knob.style.left = px(16 + 88 * (0.5 + 0.42 * Math.sin(t * p.f * 2.4 + p.p)));
-    }
-    o.label.style.opacity = prog(lt, 0.45, 0.75);
-  });
+    return { label };
+  }, (lt, t, o) => { o.label.style.opacity = prog(lt, 0.45, 0.75); },
+  (lt) => ({ kind: "jury", t: lt, camZ: 0.5 * eInOut(lt / 2.0) }));
 
   /* B1–B8 · barrage: accelerating flash verdicts */
   const B = [
-    ["f12", "The belt.", 58, 520], ["f26", "The jorts.", 47, 580], ["f13", "The trousers.", 86, 510], ["f16", "The sandals.", 41, 590],
-    ["f43", "The rips.", 63, 530], ["f35", "The gown.", 91, 560], ["f22", "The hoodie.", 52, 540], ["f28", "The mary janes.", 77, 570],
+    ["f12", "The belt.", 58, 0.5], ["f26", "The jorts.", 47, 0.55], ["f13", "The trousers.", 86, 0.6], ["f16", "The sandals.", 41, 0.5],
+    ["f43", "The rips.", 63, 0.5], ["f35", "The gown.", 91, 0.5], ["f22", "The hoodie.", 52, 0.5], ["f28", "The mary janes.", 77, 0.55],
   ];
-  B.forEach(([id, word, score, x], i) => {
-    const t0 = BARRAGE[i], t1 = BARRAGE[i + 1];
-    shot(`B${i + 1}`, t0, t1, IMAGE, (e) => flashScene(e, id, { h: 1160 + (i % 3) * 40, x, score, word, wall: i }), (lt, t, o) => flashUpdate(o, lt, t1 - t0));
-  });
+  B.forEach(([photo, word, score, u], i) => flashShot(`B${i + 1}`, BARRAGE[i], BARRAGE[i + 1], { photo, center: [u, 0.5], score, word }));
 
   /* S16 · the silence */
   card("S16", T.SILENCE, T.TITLE, ["Everybody thinks", "they dress well."], { size: 74, at: 0.25, fade: 0.22, push: 0.035 });
@@ -461,12 +399,14 @@ function buildAll() {
   });
 
   /* S18 · button: the phone again, one minute later */
-  shot("S18", T.BUTTON, T.END, { ...IMAGE, vignette: 0.8 }, (e) => phoneScene(e, { time: "7:43", cards: [
-    { when: "now", body: "Your verdict is ready.", sub: "Tap to view." },
-    { when: "1m ago", body: "The jury has seen your outfit.", dim: true },
-  ] }), (lt, t, o) => {
-    phoneUpdate(o, lt, { wake: 0.25, drops: [0.29, 0.25], buzzes: [0.25, 0.79], push: [1.06, 1.2, 2.0] });
-  });
+  shot("S18", T.BUTTON, T.END, GL, () => ({}), () => {}, (lt) => ({
+    kind: "phone", time: "7:43", on: lt >= 0.25 ? clamp((lt - 0.25 + FR) / (2 * FR)) : 0,
+    cards: lockCards(lt, [
+      { at: 0.29, when: "now", body: "Your verdict is ready.", sub: "Tap to view." },
+      { at: 0.25, when: "1m ago", body: "The jury has seen your outfit.", dim: true },
+    ]),
+    dist: lerp(0.4, 0.3, sInOut(lt / 2.0)), jitter: buzz(lt, [0.25, 0.79]),
+  }));
 
   /* S19 · end card */
   shot("S19", T.END, DUR, DARK, (e) => {
@@ -488,7 +428,7 @@ function buildAll() {
   });
 }
 
-/* ── film: grain, weave, flicker, vignette ──────────────────────────── */
+/* ── grain for the type cards (the photographic layer grains itself) ── */
 const gctx = document.getElementById("grain").getContext("2d");
 const gimg = gctx.createImageData(540, 960);
 function drawGrain(frame) {
@@ -500,35 +440,38 @@ function drawGrain(frame) {
 /* ── entry points ───────────────────────────────────────────────────── */
 window.renderFrame = (t) => {
   FLASH = 0;
-  let look = DARK;
+  let look = DARK, glState = null;
   for (const s of SHOTS) {
     const on = t >= s.t0 && t < s.t1;
     s.e.style.display = on ? "block" : "none";
-    if (on) { look = s.look; s.update(t - s.t0, t, s.ctx, s.e); }
+    if (on) {
+      look = s.look;
+      s.update(t - s.t0, t, s.ctx, s.e);
+      if (s.gl) glState = s.gl(t - s.t0, t, s.ctx);
+    }
   }
   const frame = Math.round(t * FPS);
-  if (look.weave) {
-    world.style.transform = `translate(${fnoise(frame, 11) * 1.2}px, ${fnoise(frame, 12) * 1.2}px)`;
-    world.style.filter = `brightness(${1 + fnoise(frame, 13) * 0.025})`;
-  } else {
-    world.style.transform = "none";
-    world.style.filter = "none";
-  }
+  if (glState) { glState.frame = frame; RENDER[glState.kind](glState); } else clear();
   document.getElementById("vignette").style.opacity = look.vignette;
   document.getElementById("flash").style.opacity = FLASH;
   document.getElementById("grain").style.opacity = look.grain;
-  drawGrain(frame);
+  if (look.grain > 0) drawGrain(frame);
 };
 window.TRAILER = { W, H, FPS, DUR };
 window.ready = (async () => {
   await Promise.all([
     document.fonts.load('900 100px "Archivo V"'),
+    document.fonts.load('600 100px "Archivo V"'),
     document.fonts.load('500 100px "Bodoni V"'),
     document.fonts.load('italic 500 100px "Bodoni V"'),
     document.fonts.load('500 20px "Mono V"'),
   ]);
+  await initGL(document.getElementById("gl"), {
+    photos: Object.fromEntries(PHOTOS.map((id) => [id, photoSrc(id)])),
+    cardPhoto: photoSrc("f46"),
+  });
   buildAll();
-  await Promise.all([...document.images, ...PRELOAD].map((i) => i.decode().catch(() => console.error("image failed", i.src))));
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => console.error("image failed", i.src))));
   const q = new URLSearchParams(location.search);
   window.renderFrame(parseFloat(q.get("t") || "0"));
   return true;
