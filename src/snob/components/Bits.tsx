@@ -1,11 +1,11 @@
 "use client";
-import { AnimatePresence, motion, useDragControls, useReducedMotion } from "framer-motion";
-import { useEffect, useState, useSyncExternalStore, type ReactNode, type CSSProperties } from "react";
+import { useReducedMotion } from "framer-motion";
+import { useEffect, useState, type ReactNode, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { getFit, type Fit } from "../data/fits";
 import { tierFor } from "../data/critic";
 import { Down, Up } from "./Icons";
-import { tap } from "../lib/feedback";
+import { Button as AppleButton, SegmentedControl } from "../apple/Controls";
 
 /* ─────────── Photography ─────────── */
 
@@ -73,9 +73,10 @@ export function Avatar({ fitId, size = 36, ring, className = "" }: { fitId: stri
 
 /* ─────────── Type ─────────── */
 
+/** Small secondary label (was a mono uppercase kicker; now the system footnote voice). */
 export function Label({ children, className = "", style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   return (
-    <div className={`t-label text-ink-2 ${className}`} style={style}>
+    <div className={`t-footnote font-semibold text-label-2 ${className}`} style={style}>
       {children}
     </div>
   );
@@ -83,10 +84,10 @@ export function Label({ children, className = "", style }: { children: ReactNode
 
 export function SectionHead({ title, kicker, action, className = "" }: { title: string; kicker?: string; action?: ReactNode; className?: string }) {
   return (
-    <div className={`flex items-end justify-between gap-4 px-5 mb-4 ${className}`}>
-      <div>
-        {kicker && <Label className="mb-1.5">{kicker}</Label>}
-        <h3 className="t-wide text-[19px] leading-none uppercase tracking-tight">{title}</h3>
+    <div className={`flex items-end justify-between gap-4 px-5 mb-3 ${className}`}>
+      <div className="min-w-0">
+        {kicker && <div className="t-footnote font-semibold text-label-2 mb-0.5">{kicker}</div>}
+        <h3 className="t-title-2 text-label">{title}</h3>
       </div>
       {action}
     </div>
@@ -95,7 +96,7 @@ export function SectionHead({ title, kicker, action, className = "" }: { title: 
 
 export function ScoreNum({ score, size = 44, className = "", flareAbove = 90, color }: { score: number; size?: number; className?: string; flareAbove?: number; color?: string }) {
   return (
-    <span className={`t-cond inline-block ${className}`} style={{ fontSize: size, color: color ?? (score >= flareAbove ? "var(--flare)" : undefined) }}>
+    <span className={`t-score inline-block ${className}`} style={{ fontSize: size, color: color ?? (score >= flareAbove ? "var(--tint-text)" : undefined) }}>
       {score}
     </span>
   );
@@ -106,8 +107,8 @@ export function TierTag({ score, className = "" }: { score: number; className?: 
   const hot = score >= 90;
   return (
     <span
-      className={`t-label inline-flex items-center px-1.5 py-[3px] ${className}`}
-      style={{ background: hot ? "var(--flare)" : "transparent", color: hot ? "var(--midnight)" : "var(--ink-2)", boxShadow: hot ? undefined : "inset 0 0 0 1px var(--line)" }}
+      className={`t-caption-2 font-semibold inline-flex items-center h-[20px] px-2 rounded-full ${className}`}
+      style={{ background: hot ? "var(--tint)" : "var(--fill)", color: hot ? "var(--on-tint)" : "var(--label-2)" }}
     >
       {t.name}
     </span>
@@ -115,10 +116,10 @@ export function TierTag({ score, className = "" }: { score: number; className?: 
 }
 
 export function Delta({ v, suffix = "", className = "" }: { v: number; suffix?: string; className?: string }) {
-  if (!v) return <span className={`t-label text-ink-3 ${className}`}>—</span>;
+  if (!v) return <span className={`t-footnote text-label-3 ${className}`}>—</span>;
   const up = v > 0;
   return (
-    <span className={`inline-flex items-center gap-1 t-num font-semibold ${up ? "text-up" : "text-flare"} ${className}`}>
+    <span className={`inline-flex items-center gap-0.5 t-num font-semibold ${up ? "text-positive" : "text-tint-text"} ${className}`}>
       {up ? <Up /> : <Down />}
       {Math.abs(v)}
       {suffix}
@@ -126,14 +127,13 @@ export function Delta({ v, suffix = "", className = "" }: { v: number; suffix?: 
   );
 }
 
-/* ─────────── Controls ─────────── */
+/* ─────────── Controls (Apple idiom; see ../apple/Controls) ─────────── */
 
 export function Segmented<T extends string>({
   options,
   value,
   onChange,
   className = "",
-  size = "md",
 }: {
   options: { id: T; label: string }[];
   value: T;
@@ -141,28 +141,7 @@ export function Segmented<T extends string>({
   className?: string;
   size?: "sm" | "md";
 }) {
-  return (
-    <div className={`flex gap-5 ${className}`} role="tablist">
-      {options.map((o) => {
-        const active = o.id === value;
-        return (
-          <button
-            key={o.id}
-            role="tab"
-            aria-selected={active}
-            onClick={() => {
-              tap();
-              onChange(o.id);
-            }}
-            className={`tap relative pb-2 ${size === "sm" ? "t-label" : "t-wide text-[13px] uppercase tracking-[0.04em]"} transition-colors ${active ? "text-ink" : "text-ink-3"}`}
-          >
-            {o.label}
-            {active && <motion.span layoutId={`seg-${options.map((x) => x.id).join("")}`} className="absolute left-0 right-0 -bottom-px h-[2px] bg-ink" />}
-          </button>
-        );
-      })}
-    </div>
-  );
+  return <SegmentedControl options={options} value={value} onChange={onChange} className={className} />;
 }
 
 export function Button({
@@ -180,32 +159,16 @@ export function Button({
   disabled?: boolean;
   type?: "button" | "submit";
 }) {
-  const styles: Record<string, string> = {
-    ink: "bg-ink text-bg",
-    flare: "bg-flare text-midnight",
-    paper: "bg-paper text-midnight",
-    ghost: "bg-transparent text-ink",
-    line: "bg-transparent text-ink shadow-[inset_0_0_0_1.5px_var(--ink)]",
-  };
+  const map = { ink: "ink", flare: "filled", ghost: "plain", paper: "gray", line: "gray" } as const;
   return (
-    <motion.button
-      type={type}
-      whileTap={disabled ? undefined : { scale: 0.97 }}
-      onClick={() => {
-        if (disabled) return;
-        tap();
-        onClick?.();
-      }}
-      disabled={disabled}
-      className={`tap h-[52px] px-6 rounded-full t-wide text-[13px] uppercase tracking-[0.06em] inline-flex items-center justify-center gap-2 disabled:opacity-35 ${styles[variant]} ${className}`}
-    >
+    <AppleButton variant={map[variant]} onClick={onClick} className={className} disabled={disabled} type={type}>
       {children}
-    </motion.button>
+    </AppleButton>
   );
 }
 
 export function Hair({ className = "" }: { className?: string }) {
-  return <div className={`h-px bg-line ${className}`} />;
+  return <div className={`h-px bg-separator ${className}`} />;
 }
 
 /* ─────────── Overlay root (keeps sheets inside the phone frame) ─────────── */
@@ -216,114 +179,8 @@ export function Portal({ children }: { children: ReactNode }) {
   return el ? createPortal(children, el) : null;
 }
 
-export function Sheet({
-  open,
-  onClose,
-  children,
-  height = "88%",
-  dark,
-  label,
-}: {
-  open: boolean;
-  onClose: () => void;
-  children: ReactNode;
-  height?: string;
-  dark?: boolean;
-  label?: string;
-}) {
-  const reduce = useReducedMotion();
-  const controls = useDragControls();
-  useEffect(() => {
-    if (!open) return;
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
-  }, [open, onClose]);
-  return (
-    <Portal>
-      <AnimatePresence>
-        {open && (
-          <div className="absolute inset-0 z-50 pointer-events-auto" role="dialog" aria-modal="true" aria-label={label}>
-            <motion.div
-              className="absolute inset-0 bg-[rgb(7_12_31/0.45)]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduce ? 0 : 0.25 }}
-              onClick={onClose}
-            />
-            <motion.div
-              data-theme={dark ? "dark" : undefined}
-              className="absolute left-0 right-0 bottom-0 flex flex-col bg-bg text-ink rounded-t-[28px] overflow-hidden shadow-[0_-20px_60px_rgb(7_12_31/0.25)]"
-              style={{ height }}
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={reduce ? { duration: 0 } : { type: "spring", damping: 34, stiffness: 340, mass: 0.9 }}
-              drag="y"
-              dragConstraints={{ top: 0, bottom: 0 }}
-              dragElastic={{ top: 0, bottom: 0.6 }}
-              dragListener={false}
-              dragControls={controls}
-              onDragEnd={(_, i) => {
-                if (i.offset.y > 120 || i.velocity.y > 700) onClose();
-              }}
-            >
-              <div className="tap shrink-0 h-7 grid place-items-center cursor-grab touch-none" onPointerDown={(e) => controls.start(e)}>
-                <div className="w-10 h-[5px] rounded-full bg-ink-4" />
-              </div>
-              <div className="flex-1 overflow-y-auto overscroll-contain no-scrollbar">{children}</div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-    </Portal>
-  );
-}
-
-/* ─────────── Toasts ─────────── */
-
-type ToastT = { id: number; text: string; tone?: "ink" | "flare" };
-let toasts: ToastT[] = [];
-const subs = new Set<() => void>();
-const emit = () => subs.forEach((s) => s());
-export function toast(text: string, tone: "ink" | "flare" = "ink") {
-  const t = { id: Date.now() + Math.random(), text, tone };
-  toasts = [...toasts, t];
-  emit();
-  setTimeout(() => {
-    toasts = toasts.filter((x) => x.id !== t.id);
-    emit();
-  }, 2600);
-}
-export function Toasts() {
-  const list = useSyncExternalStore(
-    (cb) => {
-      subs.add(cb);
-      return () => subs.delete(cb);
-    },
-    () => toasts,
-    () => toasts,
-  );
-  return (
-    <div className="absolute left-0 right-0 top-[max(env(safe-area-inset-top),58px)] z-[70] flex flex-col items-center gap-2 pointer-events-none">
-      <AnimatePresence>
-        {list.map((t) => (
-          <motion.div
-            key={t.id}
-            initial={{ y: -20, opacity: 0, scale: 0.96 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: -12, opacity: 0 }}
-            className={`px-4 py-2.5 rounded-full t-wide text-[12px] uppercase tracking-[0.05em] shadow-lg ${t.tone === "flare" ? "bg-flare text-midnight" : "bg-ink text-bg"}`}
-            role="status"
-          >
-            {t.text}
-          </motion.div>
-        ))}
-      </AnimatePresence>
-    </div>
-  );
-}
+export { Sheet } from "../apple/Sheet";
+export { toast, Toasts } from "../apple/Controls";
 
 /* ─────────── Count-up number ─────────── */
 
