@@ -45,3 +45,4 @@ next-env.d.ts
 
 # trailer intermediates (frames, stills, picture-only encode, score wav)
 /marketing/trailer/build/
+__pycache__/
