@@ -289,3 +289,16 @@ textarea:focus-visible {
     animation: none !important;
   }
 }
+
+/* Lets the floating label notice browser autofill before React does */
+@keyframes snob-autofill {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+input:-webkit-autofill {
+  animation: snob-autofill 1ms;
+}

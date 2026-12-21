@@ -20,6 +20,9 @@ Only free tiers were installed. Nothing marked Pro, paid, or token-gated is incl
 | BoardUI (free source) | `src/components/{application,base,foundations}/**`, `src/styles/**`, `src/utils/**`, `src/hooks/use-count-up.ts`, `src/app/api/chat/route.ts`, `public/{ai-chat,avatars,brand,carousel,templates}/**` | MIT | © BoardUI — boardui.com/license ("The Free source is published on GitHub under the MIT licence") |
 | Kobra (free components) | `src/components/ui/{input-otp,navigation-menu,morphing-icons,copy-check,command-menu,conversation,halftone-dots,sound}.tsx` | Free, no account; **no licence text published** (kobra.systems/license returns 404) | © Kobra — kobra.systems. Treat as "free to use" per the site, not as MIT |
 | Transitions.dev (free recipes) | `transitions/**`, `src/app/(lab)/ui-lab/transitions.css` | Transitions.dev licence (free for commercial use; not to be repackaged as a competing library) — **not MIT** | © Transitions.dev — transitions.dev |
+| React Bits (Grainient, Counter, TiltedCard) | `src/vendor/react-bits/**` | **MIT + Commons Clause** — free to use inside an application; the components themselves may not be sold or redistributed as a library. **Not plain MIT** | Copyright (c) 2026 David Haz — github.com/DavidHDev/react-bits. Licence text in `src/vendor/react-bits/LICENSE.md` |
+| KokonutUI (receipt-printer, particle-button; invite-pass adapted from boarding-pass) | `src/vendor/kokonutui/**` | MIT | Copyright (c) 2025 kokonutUI — github.com/kokonut-labs/kokonutui. Licence text in `src/vendor/kokonutui/LICENSE`. Each file notes what SNOB changed |
+| Watermelon UI (floating-label input; hero-35 motion) | `src/vendor/watermelon/**` | MIT | Copyright (c) 2026 Watermelon Platform Contributors — github.com/WatermelonCorp/watermelon-platform. Licence text in `src/vendor/watermelon/LICENSE` |
 
 Some BoardUI files (`token-input`) note behaviour ported from vercel-labs/ui under Apache-2.0; those notes are kept in place.
 
@@ -38,6 +41,8 @@ Some BoardUI files (`token-input`) note behaviour ported from vercel-labs/ui und
 | @remixicon/react (BoardUI dependency) | Remix Icon License 1.0 — free in products, no standalone icon sales; **not MIT** | Copyright (c) 2017–2026 Remix Design |
 | @fontsource-variable/inter, archivo, bodoni-moda, jetbrains-mono | SIL Open Font License 1.1 | respective type designers |
 | @vercel/blob (jury storage) | Apache-2.0 | Copyright Vercel, Inc. |
+| animejs (jury headline and label motion) | MIT | Copyright (c) 2025 Julian Garnier |
+| echarts (jury "where you split" chart) | Apache-2.0 | Copyright The Apache Software Foundation. Its NOTICE file ships in `node_modules/echarts/NOTICE` |
 
 Static instances of Archivo, Bodoni Moda and JetBrains Mono (for the jury
 share card) live in `src/jury/fonts/`, with their OFL texts and a note on how

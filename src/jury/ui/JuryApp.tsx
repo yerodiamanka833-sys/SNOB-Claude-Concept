@@ -11,10 +11,11 @@ import {
   List,
   Numbers,
   PersonaScene,
+  Split,
   VERDICT_LIST,
   verdictTone,
 } from "./Reveal";
-import { Frame, INK, POWDER, Story } from "./Story";
+import { FLARE, FLARE_GRAIN, Frame, INK, POWDER, Story, grainOf } from "./Story";
 import {
   Crowd,
   Dress,
@@ -50,6 +51,8 @@ export type JState = {
   signup: { name: string; position: number | null } | null;
   ref: string | null;
   refPersona: PersonaId | null;
+  /** layout version of the verdict scenes (2 = with the split chart) */
+  layout?: number;
 };
 
 const KEY = "snob-jury-v1";
@@ -66,6 +69,7 @@ const fresh = (): JState => ({
   signup: null,
   ref: null,
   refPersona: null,
+  layout: 2,
 });
 
 function newId() {
@@ -90,7 +94,10 @@ export default function JuryApp() {
     const q = new URLSearchParams(location.search);
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw && !q.has("reset")) st = { ...st, ...JSON.parse(raw) };
+      if (raw && !q.has("reset")) {
+        const old = JSON.parse(raw) as Partial<JState>;
+        st = { ...st, ...old, layout: old.layout ?? 1 };
+      }
     } catch {}
     const from = (q.get("from") ?? "")
       .replace(/[^\p{L}\p{N} .'-]/gu, "")
@@ -102,8 +109,14 @@ export default function JuryApp() {
     // Older saved flows used different step names.
     const old = st.step as string;
     if (old === "peek" || old === "invite") st = { ...st, step: "intro", at: 0 };
-    if (old === "waitlist") st = { ...st, step: "verdict", at: VERDICT_LIST.length - 1 };
+    if (old === "waitlist") st = { ...st, step: "verdict", at: VERDICT_LIST.length - 1, layout: 2 };
     if (typeof st.at !== "number") st.at = 0;
+    // The verdict gained a scene (split) before beef; keep returning judges where they were.
+    if (st.layout !== 2) {
+      if (st.step === "verdict" && st.at >= 2) st.at += 1;
+      st.layout = 2;
+    }
+    if (st.step === "verdict") st.at = Math.min(st.at, VERDICT_LIST.length - 1);
     if (st.step === "verdict" && Object.keys(st.ratings).length < LOOKS.length)
       st = { ...st, step: "rate" };
     // A verdict that never reached the server goes back through deliberation.
@@ -180,6 +193,15 @@ export default function JuryApp() {
         ink={tone.ink}
         bg={tone.bg}
         label="Sneak peek"
+        gradient={
+          id === "find" || id === "you"
+            ? FLARE_GRAIN
+            : id === "summon"
+              ? tone.bg === FLARE
+                ? FLARE_GRAIN
+                : grainOf(tone.bg, FLARE)
+              : null
+        }
         right={
           id !== "you" ? (
             <button
@@ -229,6 +251,13 @@ export default function JuryApp() {
           ink={tone.ink}
           bg={tone.bg}
           label="Verdict · Jury No. 001"
+          gradient={
+            id === "persona" || id === "numbers"
+              ? tone.bg === FLARE
+                ? FLARE_GRAIN
+                : grainOf(tone.bg, FLARE)
+              : null
+          }
           right={
             id === "list" && !s.signup && !later ? (
               <button
@@ -246,6 +275,7 @@ export default function JuryApp() {
         >
           {id === "persona" && <PersonaScene v={v} />}
           {id === "numbers" && <Numbers v={v} ms={s.ms} />}
+          {id === "split" && <Split s={s} v={v} />}
           {id === "beef" && <Beef v={v} />}
           {id === "list" && (
             <List

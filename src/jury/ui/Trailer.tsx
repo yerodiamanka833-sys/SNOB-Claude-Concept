@@ -4,6 +4,7 @@ import { LayoutGroup, motion } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import { Ring, Stamp } from "@/snob/components/Brand";
 import { PERSONAS, type PersonaId } from "../persona";
+import { Scramble, SplitChars } from "./anime";
 import { img } from "./bits";
 import { Count, FLARE, ICE, INK, MIDNIGHT, POWDER, Rise, ease } from "./Story";
 
@@ -58,7 +59,7 @@ function Kicker({ children, d = 0 }: { children: ReactNode; d?: number }) {
       animate={{ opacity: 0.6 }}
       transition={{ duration: 0.5, delay: d }}
     >
-      {children}
+      {typeof children === "string" ? <Scramble text={children} delay={d} /> : children}
     </motion.div>
   );
 }
@@ -140,17 +141,11 @@ export function Dress() {
 export function Find() {
   return (
     <div className="absolute inset-0 flex flex-col justify-center px-6">
-      {["Let's", "find", "out."].map((w, i) => (
-        <motion.div
-          key={w}
-          className="t-display text-[21cqw] leading-[0.86] origin-left"
-          initial={{ opacity: 0, scale: 1.35, filter: "blur(6px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.45, delay: 0.05 + i * 0.16, ease }}
-        >
-          {w}
-        </motion.div>
-      ))}
+      <h1 className="t-display text-[21cqw] leading-[0.86]">
+        {["Let's", "find", "out."].map((w, i) => (
+          <SplitChars key={w} as="span" className="block" text={w} delay={0.05 + i * 0.2} step={42} />
+        ))}
+      </h1>
     </div>
   );
 }
@@ -427,12 +422,10 @@ export function You({
   return (
     <div className={`absolute inset-0 flex flex-col justify-end px-6 ${BOTTOM}`}>
       <Kicker>Your turn</Kicker>
-      <Rise
-        as="h1"
-        className="t-display text-[24cqw] leading-[0.84] mt-2"
-        step={0.12}
-        lines={["You", "do."]}
-      />
+      <h1 className="t-display text-[24cqw] leading-[0.84] mt-2">
+        <SplitChars as="span" className="block" text="You" delay={0.05} step={60} />
+        <SplitChars as="span" className="block" text="do." delay={0.28} step={60} />
+      </h1>
       <motion.p
         className="t-critic text-[7cqw] leading-[1.06] mt-5"
         initial={{ opacity: 0, y: 12 }}

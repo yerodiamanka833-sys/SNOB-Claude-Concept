@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 import { Wordmark } from "@/snob/components/Brand";
+import Grainient from "@/vendor/react-bits/Grainient";
+import DeskHero from "@/vendor/watermelon/desk-hero";
 
 export const POWDER = "#c9d8ec";
 export const ICE = "#dbe7f7";
@@ -15,6 +17,22 @@ export const FLARE = "#ff5a2c";
 export const INK = "#0a1230";
 export const MIDNIGHT = "#070c1f";
 export const ease = [0.2, 0.8, 0.2, 1] as const;
+
+/** Blend two #rrggbb colours: t=0 → a, t=1 → b. */
+export function mix(a: string, b: string, t: number) {
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return `#${x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("")}`;
+}
+/** A living grain gradient that stays close to one base colour. */
+export const grainOf = (base: string, accent: string) => [
+  mix(base, "#000000", 0.06),
+  base,
+  mix(base, accent, 0.16),
+  mix(base, "#ffffff", 0.07),
+  base,
+];
+export const FLARE_GRAIN = ["#f8481c", "#ff5a2c", "#ff6d3b", "#ff8455", "#ff5a2c"];
 
 /**
  * The phone. Full-bleed on mobile (no page scroll at all); on desktop a
@@ -26,7 +44,7 @@ export function Frame({ bg, children }: { bg: string; children: ReactNode }) {
   return (
     <div className="fixed inset-0 overflow-hidden bg-bg-2 sm:grid sm:place-items-center">
       <div
-        className="hidden sm:block absolute inset-0 pointer-events-none select-none"
+        className="hidden sm:block lg:hidden absolute inset-0 pointer-events-none select-none"
         aria-hidden
       >
         <div
@@ -41,15 +59,19 @@ export function Frame({ bg, children }: { bg: string; children: ReactNode }) {
           <br />A CRITIC.
         </div>
       </div>
-      <motion.main
-        className="relative isolate overflow-hidden h-full w-full sm:h-[min(860px,calc(100dvh-56px))] sm:w-auto sm:aspect-[430/860] sm:rounded-[38px] sm:shadow-[0_50px_120px_-40px_rgb(7_12_31/0.55),0_0_0_10px_rgb(7_12_31/0.9)]"
-        style={{ containerType: "size" }}
-        initial={false}
-        animate={{ backgroundColor: bg }}
-        transition={{ duration: 0.55, ease }}
-      >
-        {children}
-      </motion.main>
+      {/* Desktop: a Watermelon-style hero column beside the phone. */}
+      <div className="contents lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-[6vw] lg:w-full lg:max-w-[1320px] lg:h-full lg:px-[5vw]">
+        <DeskHero className="hidden lg:flex" />
+        <motion.main
+          className="relative isolate overflow-hidden h-full w-full sm:h-[min(860px,calc(100dvh-56px))] lg:h-[min(840px,calc(100dvh-72px))] sm:w-auto sm:aspect-[430/860] sm:rounded-[38px] sm:shadow-[0_50px_120px_-40px_rgb(7_12_31/0.55),0_0_0_10px_rgb(7_12_31/0.9)]"
+          style={{ containerType: "size" }}
+          initial={false}
+          animate={{ backgroundColor: bg }}
+          transition={{ duration: 0.55, ease }}
+        >
+          {children}
+        </motion.main>
+      </div>
     </div>
   );
 }
@@ -120,6 +142,7 @@ export function Story({
   label,
   right,
   nav = true,
+  gradient = null,
   onNext,
   onPrev,
   children,
@@ -133,6 +156,8 @@ export function Story({
   label?: ReactNode;
   right?: ReactNode;
   nav?: boolean;
+  /** colours for the React Bits grain gradient behind this scene */
+  gradient?: string[] | null;
   onNext: () => void;
   onPrev: () => void;
   children: ReactNode;
@@ -212,6 +237,32 @@ export function Story({
       onPointerLeave={(e) => e.pointerType === "mouse" && cancel()}
       onContextMenu={(e) => nav && e.preventDefault()}
     >
+      <AnimatePresence initial={false}>
+        {gradient && (
+          <motion.div
+            key="grain"
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, ease }}
+            aria-hidden
+          >
+            <Grainient
+              colors={gradient}
+              angle={62}
+              speed={0.9}
+              flow={0.9}
+              silk={0.45}
+              softness={1}
+              grainAmount={0.11}
+              grainSize={1.3}
+              stir={0.8}
+              intro={false}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
       <AnimatePresence initial={false} mode="popLayout">
         <motion.div
           key={sceneKey}

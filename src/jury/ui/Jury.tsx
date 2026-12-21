@@ -10,6 +10,8 @@ import {
 } from "react";
 import { haptic, tap, tick } from "@/snob/lib/feedback";
 import { LOOK, tierName } from "../looks";
+import Counter from "@/vendor/react-bits/Counter";
+import TiltedCard from "@/vendor/react-bits/TiltedCard";
 import { img } from "./bits";
 import { Bars, FLARE, INK, ease } from "./Story";
 import type { JState } from "./JuryApp";
@@ -162,18 +164,37 @@ export function Jury({
                   exit="gone"
                   transition={{ duration: reduce ? 0.12 : 0.45, ease }}
                 >
-                  <div className="absolute inset-0 rounded-[24px] overflow-hidden bg-surface shadow-[0_30px_70px_-30px_rgb(10_18_48/0.55)]">
-                    <img
-                      src={img(LOOK[cid].fit)}
-                      alt={
-                        front
-                          ? `Look ${s.idx + 1} of 10. An outfit photographed from the collar down.`
-                          : ""
-                      }
-                      className="w-full h-full object-cover"
-                      draggable={false}
+                  {front ? (
+                    // React Bits TiltedCard: the photo leans toward your
+                    // pointer (or finger) with a soft glare, like a print.
+                    <TiltedCard
+                      imageSrc={img(LOOK[cid].fit)}
+                      altText={`Look ${s.idx + 1} of 10. An outfit photographed from the collar down.`}
+                      containerWidth="100%"
+                      containerHeight="100%"
+                      imageWidth="100%"
+                      imageHeight="100%"
+                      radius={24}
+                      rotateAmplitude={8}
+                      scaleOnHover={1.02}
+                      glare={0.28}
+                      shadow={0.35}
+                      parallax={0.6}
+                      showTooltip={false}
+                      flipOnClick={false}
+                      gyroscope={false}
+                      intro={false}
                     />
-                  </div>
+                  ) : (
+                    <div className="absolute inset-0 rounded-[24px] overflow-hidden bg-surface shadow-[0_30px_70px_-30px_rgb(10_18_48/0.55)]">
+                      <img
+                        src={img(LOOK[cid].fit)}
+                        alt=""
+                        className="w-full h-full object-cover"
+                        draggable={false}
+                      />
+                    </div>
+                  )}
                   {front && stamp?.id === cid && <ScoreStamp v={stamp.v} />}
                 </motion.div>
               );
@@ -320,11 +341,18 @@ function Scorer({
               Your verdict?
             </span>
           ) : (
-            <span
-              className={`t-cond text-[25cqw] leading-[0.78] t-num ${hot ? "text-flare" : ""}`}
-            >
-              {v}
-            </span>
+            // React Bits Counter: digits roll like a scoreboard as you drag.
+            <Counter
+              value={v}
+              duration={0.32}
+              bounce={0.15}
+              stagger={0.02}
+              motionBlur
+              fade={0.12}
+              intro={false}
+              tabular
+              className={`t-cond text-[25cqw] leading-[0.78] ${hot ? "text-flare" : ""}`}
+            />
           )}
         </div>
         {v == null ? (

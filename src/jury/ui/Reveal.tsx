@@ -2,12 +2,17 @@
 /* eslint-disable @next/next/no-img-element */
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { chime } from "@/snob/lib/feedback";
 import { LOOK, snobTotal } from "../looks";
-import type { Verdict } from "../persona";
+import { verdictFor, type Verdict } from "../persona";
+import InvitePass from "@/vendor/kokonutui/invite-pass";
+import ParticleButton, { type ParticleButtonStatus } from "@/vendor/kokonutui/particle-button";
+import ReceiptPrinter from "@/vendor/kokonutui/receipt-printer";
+import { FloatingInput } from "@/vendor/watermelon/floating-input";
+import { Scramble, SplitChars } from "./anime";
 import { article } from "./Breakdown";
-import { img, shareLink, sharePng, thumb } from "./bits";
+import { img, shareLink, sharePng } from "./bits";
 import { Count, FLARE, ICE, INK, POWDER, Rise, ease } from "./Story";
 import type { JState } from "./JuryApp";
 
@@ -15,12 +20,13 @@ type Patch = (p: Partial<JState>) => void;
 const TOP = "pt-[calc(env(safe-area-inset-top)+70px)]";
 const BOTTOM = "pb-[calc(env(safe-area-inset-bottom)+30px)]";
 
-export type VerdictId = "persona" | "numbers" | "beef" | "list";
-export const VERDICT_LIST: VerdictId[] = ["persona", "numbers", "beef", "list"];
+export type VerdictId = "persona" | "numbers" | "split" | "beef" | "list";
+export const VERDICT_LIST: VerdictId[] = ["persona", "numbers", "split", "beef", "list"];
 export function verdictTone(id: VerdictId, v: Verdict) {
   const P = v.persona;
   if (id === "persona") return { bg: P.bg, ink: P.ink, d: 6800 };
   if (id === "numbers") return { bg: P.bg, ink: P.ink, d: 6500 };
+  if (id === "split") return { bg: ICE, ink: INK, d: 9500 };
   if (id === "beef") return { bg: POWDER, ink: INK, d: 7200 };
   return { bg: ICE, ink: INK, d: null };
 }
@@ -33,7 +39,7 @@ function Kicker({ children, d = 0 }: { children: ReactNode; d?: number }) {
       animate={{ opacity: 0.65 }}
       transition={{ duration: 0.5, delay: d }}
     >
-      {children}
+      {typeof children === "string" ? <Scramble text={children} delay={d} /> : children}
     </motion.div>
   );
 }
@@ -61,12 +67,30 @@ export function inviteUrl(s: JState, persona: string) {
 }
 
 /* ─── The beat between the last vote and the verdict (also saves the ballot) ─── */
+const shortDate = () =>
+  new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const ballotNo = (id: string) => {
+  let n = 7;
+  for (const c of id) n = (n * 31 + c.charCodeAt(0)) % 9973;
+  return String(n).padStart(4, "0");
+};
+
 export function Deliberate({ s, patch }: { s: JState; patch: Patch }) {
   const lines = ["Counting the evictions…", "Arguing with the critic…", "Reaching a verdict…"];
   const [i, setI] = useState(0);
+  const [printed, setPrinted] = useState(false);
+  const save = useRef<Promise<boolean> | null>(null);
+  const [date] = useState(shortDate);
+  const v = verdictFor(s.ratings);
+  const snobAvg = Math.round(s.order.reduce((a, id) => a + snobTotal(LOOK[id]), 0) / s.order.length);
+
+  // Fetch the chart code for the "split" scene while the ballot prints.
   useEffect(() => {
-    const t = setInterval(() => setI((x) => Math.min(lines.length - 1, x + 1)), 800);
-    const save = s.saved
+    void import("./taste-chart");
+  }, []);
+  useEffect(() => {
+    const t = setInterval(() => setI((x) => Math.min(lines.length - 1, x + 1)), 900);
+    save.current = s.saved
       ? Promise.resolve(true)
       : fetch("/api/jury/ballot", {
           method: "POST",
@@ -75,41 +99,35 @@ export function Deliberate({ s, patch }: { s: JState; patch: Patch }) {
         })
           .then((r) => r.ok)
           .catch(() => false);
-    const wait = new Promise((r) => setTimeout(r, 2600));
-    Promise.all([save, wait]).then(([ok]) => {
-      chime();
-      patch({ step: "verdict", at: 0, saved: !!ok });
-    });
-    return () => clearInterval(t);
+    // If the printer never reports in, don't strand anyone here.
+    const bail = setTimeout(() => setPrinted(true), 7000);
+    return () => {
+      clearInterval(t);
+      clearTimeout(bail);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    if (!printed) return;
+    let live = true;
+    const t = setTimeout(async () => {
+      const ok = await (save.current ?? Promise.resolve(false));
+      if (!live) return;
+      chime();
+      patch({ step: "verdict", at: 0, saved: ok });
+    }, 1300);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [printed, patch]);
+
   return (
-    <div className="absolute inset-0 flex flex-col justify-center px-6" style={{ color: INK }}>
-      <div className="grid grid-cols-5 gap-2">
-        {s.order.map((id, k) => (
-          <motion.div
-            key={id}
-            className="relative aspect-[422/680] rounded-xl overflow-hidden bg-surface"
-            initial={{ opacity: 0, y: 18, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ delay: 0.08 * k, duration: 0.45, ease }}
-          >
-            <img src={thumb(LOOK[id].fit)} alt="" className="w-full h-full object-cover" />
-            <motion.div
-              className={`absolute inset-x-1 bottom-1 rounded-md text-center t-cond text-[6cqw] leading-[1.15] t-num ${s.ratings[id] >= 90 ? "bg-flare text-midnight" : "bg-white/90 text-ink"}`}
-              initial={{ opacity: 0, scale: 1.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.6 + 0.09 * k, type: "spring", stiffness: 500, damping: 24 }}
-            >
-              {s.ratings[id]}
-            </motion.div>
-          </motion.div>
-        ))}
-      </div>
-      <div className="t-label mt-10 opacity-60">The jury is deliberating</div>
+    <div className="absolute inset-0 flex flex-col items-center px-6 pt-[calc(env(safe-area-inset-top)+34px)] pb-[calc(env(safe-area-inset-bottom)+20px)]" style={{ color: INK }}>
+      <div className="t-label opacity-60">The jury is deliberating</div>
       <motion.p
         key={i}
-        className="t-critic text-[8cqw] leading-[1.05] mt-2"
+        className="t-critic text-[7.4cqw] leading-[1.05] mt-1.5 text-center"
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
@@ -117,6 +135,25 @@ export function Deliberate({ s, patch }: { s: JState; patch: Patch }) {
       >
         {lines[i]}
       </motion.p>
+      {/* KokonutUI receipt printer: your ballot, itemised. Pull it to tear it off. */}
+      <div className="relative flex-1 min-h-0 w-full mt-5 grid place-items-center" data-interactive>
+        <ReceiptPrinter
+          className="h-full max-h-[30rem] w-[min(18rem,86cqw)] shadow-[0_30px_60px_-30px_rgb(10_18_48/0.5)]"
+          merchant="SNOB Blind Jury"
+          order={`Ballot No. ${ballotNo(s.judge || "x")}`}
+          date={date}
+          rows={s.order.map((id) => ({ name: LOOK[id].name, value: String(s.ratings[id]) }))}
+          summary={[
+            { name: "Your average", value: String(v.avg) },
+            { name: "SNOB average", value: String(snobAvg) },
+          ]}
+          total={{ name: "Verdict", value: "Sealed" }}
+          footer="Everybody's a critic."
+          speed={2.4}
+          onPrinted={() => setPrinted(true)}
+          doneLabel="Sealed ✓"
+        />
+      </div>
     </div>
   );
 }
@@ -175,15 +212,7 @@ export function PersonaScene({ v }: { v: Verdict }) {
             fontSize: `min(19cqw, calc((100cqw - 48px) / ${((word.length + 1) * 0.84).toFixed(2)}))`,
           }}
         >
-          <motion.span
-            className="block"
-            initial={{ y: "110%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8, ease }}
-          >
-            {word}
-            <span style={{ color: ring }}>.</span>
-          </motion.span>
+          <SplitChars as="span" className="block" text={word} dot={ring} delay={0.8} step={45} from="center" />
         </h1>
       </div>
       <motion.p className="t-critic text-[6.6cqw] leading-[1.08] mt-4" {...fade(1.3)}>
@@ -248,6 +277,114 @@ export function Numbers({ v, ms }: { v: Verdict; ms: number | null }) {
       >
         Taste match = 100 − 2 × your average gap from SNOB&apos;s score.
       </motion.p>
+    </div>
+  );
+}
+
+/* ─── Where you split: all ten, you vs SNOB (Apache ECharts) ─── */
+export function Split({ s, v }: { s: JState; v: Verdict }) {
+  const box = useRef<HTMLDivElement>(null);
+  const legend = useRef<HTMLDivElement>(null);
+  const rows = s.order
+    .filter((id) => typeof s.ratings[id] === "number")
+    .map((id) => ({ id, name: LOOK[id].name, you: s.ratings[id], snob: snobTotal(LOOK[id]) }))
+    .sort((a, b) => b.snob - a.snob || a.name.localeCompare(b.name));
+  const close = rows.filter((r) => Math.abs(r.you - r.snob) <= 10).length;
+  const beefName = LOOK[v.beef.look].name;
+  const key = rows.map((r) => `${r.id}:${r.you}`).join(",");
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let live = true;
+    let chart: { dispose: () => void } | null = null;
+    const font = legend.current ? getComputedStyle(legend.current).fontFamily : "monospace";
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    import("./taste-chart").then(({ mountSplit }) => {
+      if (live) chart = mountSplit(el, rows, { beef: v.beef.look, font, reduced });
+    });
+    return () => {
+      live = false;
+      chart?.dispose();
+    };
+    // rows is derived from `key`
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, v.beef.look]);
+
+  return (
+    <div className={`absolute inset-0 flex flex-col px-6 ${TOP} ${BOTTOM}`}>
+      <Kicker>All ten, side by side</Kicker>
+      <Rise
+        className="t-display text-[8.6cqw] leading-[0.92] mt-2"
+        lines={[close >= 7 ? "Mostly in step." : "Where you split."]}
+      />
+      <motion.div
+        ref={legend}
+        className="t-label flex items-center gap-4 mt-4"
+        style={{ fontSize: 9.5 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.8 }}
+        transition={{ delay: 0.3 }}
+        aria-hidden
+      >
+        <span className="flex items-center gap-1.5">
+          <span className="size-2.5 rounded-full" style={{ background: "#2f55c8" }} />
+          You
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="size-2.5 rotate-45 scale-90" style={{ background: "#e04a1c" }} />
+          SNOB
+        </span>
+        <span className="flex items-center gap-1.5 opacity-70">
+          <span className="w-4 h-0.5 rounded-full" style={{ background: INK }} />
+          The gap
+        </span>
+      </motion.div>
+      <motion.div
+        className="relative flex-1 min-h-0 mt-2 -mx-1"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.25, duration: 0.4 }}
+        data-interactive
+      >
+        <div
+          ref={box}
+          className="absolute inset-0"
+          role="img"
+          aria-label={`Your scores against SNOB's for all ten looks. You were within 10 points on ${close} of 10. Furthest apart on ${beefName}.`}
+        />
+        <table className="sr-only">
+          <caption>Your score and SNOB&apos;s score for each look, sorted by SNOB&apos;s score</caption>
+          <thead>
+            <tr>
+              <th scope="col">Look</th>
+              <th scope="col">You</th>
+              <th scope="col">SNOB</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id}>
+                <th scope="row">{r.name}</th>
+                <td>{r.you}</td>
+                <td>{r.snob}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </motion.div>
+      <motion.p className="t-critic text-[6.2cqw] leading-[1.08] mt-3" {...fade(1.2)}>
+        Within 10 of the critic on {close} of 10. Furthest apart on {beefName}.
+      </motion.p>
+      <motion.div
+        className="t-label mt-2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.5 }}
+        transition={{ delay: 1.5 }}
+        style={{ fontSize: 9.5 }}
+      >
+        Sorted by SNOB&apos;s score. Tap a row for both numbers.
+      </motion.div>
     </div>
   );
 }
@@ -335,20 +472,27 @@ export function List({
 function Join({ s, v, patch }: { s: JState; v: Verdict; patch: Patch }) {
   const [f, setF] = useState({ name: "", email: "", phone: "", company: "" });
   const [errors, setErrors] = useState<Errors>({});
-  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState<ParticleButtonStatus>("idle");
   const edit = (k: "name" | "email" | "phone", val: string) => {
     setF((x) => ({ ...x, [k]: val }));
     setErrors((x) => ({ ...x, [k]: undefined, form: undefined }));
+    if (status === "error") setStatus("idle");
+  };
+  const fail = (e: Errors) => {
+    setErrors(e);
+    setStatus("error");
+    setTimeout(() => setStatus((x) => (x === "error" ? "idle" : x)), 2600);
   };
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (status === "pending" || status === "success") return;
     const local: Errors = {};
     if (!f.name.trim()) local.name = "We need something to call you.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) local.email = "That email doesn't look right.";
     if (f.phone.trim() && f.phone.replace(/\D/g, "").length < 7) local.phone = "That number looks short.";
-    setErrors(local);
-    if (Object.keys(local).length) return;
-    setBusy(true);
+    if (Object.keys(local).length) return fail(local);
+    setErrors({});
+    setStatus("pending");
     try {
       const r = await fetch("/api/jury/waitlist", {
         method: "POST",
@@ -357,19 +501,17 @@ function Join({ s, v, patch }: { s: JState; v: Verdict; patch: Patch }) {
         body: JSON.stringify({ ...f, consent: true, persona: v.persona.id, ballot: s.judge || null, ref: s.ref }),
       });
       const d = await r.json().catch(() => ({}));
-      if (r.status === 422 && d.errors) setErrors(d.errors);
-      else if (!r.ok)
-        setErrors({
+      if (r.status === 422 && d.errors) return fail(d.errors);
+      if (!r.ok)
+        return fail({
           form: r.status === 503 ? "The list isn't open yet. Try again soon." : "Something broke on our end. Try again in a minute.",
         });
-      else {
-        chime();
-        patch({ signup: { name: f.name.trim(), position: d.position ?? null } });
-      }
+      // Let the check and the particle burst land before the ticket prints.
+      setStatus("success");
+      chime();
+      setTimeout(() => patch({ signup: { name: f.name.trim(), position: d.position ?? null } }), 1000);
     } catch {
-      setErrors({ form: "No connection. Try again." });
-    } finally {
-      setBusy(false);
+      fail({ form: "No connection. Try again." });
     }
   };
   return (
@@ -380,46 +522,40 @@ function Join({ s, v, patch }: { s: JState; v: Verdict; patch: Patch }) {
         <motion.p className="t-critic text-[6cqw] leading-[1.08] mt-3" {...fade(0.3)}>
           SNOB opens invite-only, city by city. Tomorrow, they judge you.
         </motion.p>
-        <motion.form onSubmit={submit} noValidate className="relative mt-auto pt-5 space-y-4" {...fade(0.45)}>
-          <Field label="First name" error={errors.name}>
-            <input
-              value={f.name}
-              onChange={(e) => edit("name", e.target.value)}
-              autoComplete="given-name"
-              enterKeyHint="next"
-              maxLength={40}
-              required
-              aria-invalid={!!errors.name}
-              className="input"
-            />
-          </Field>
-          <Field label="Email" error={errors.email}>
-            <input
-              value={f.email}
-              onChange={(e) => edit("email", e.target.value)}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              enterKeyHint="next"
-              maxLength={120}
-              required
-              aria-invalid={!!errors.email}
-              className="input"
-            />
-          </Field>
-          <Field label="Phone · optional" error={errors.phone}>
-            <input
-              value={f.phone}
-              onChange={(e) => edit("phone", e.target.value)}
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              enterKeyHint="done"
-              maxLength={24}
-              aria-invalid={!!errors.phone}
-              className="input"
-            />
-          </Field>
+        <motion.form onSubmit={submit} noValidate className="relative mt-auto pt-4 space-y-3" {...fade(0.45)}>
+          <FloatingInput
+            label="First name"
+            value={f.name}
+            onChange={(e) => edit("name", e.target.value)}
+            error={errors.name}
+            autoComplete="given-name"
+            enterKeyHint="next"
+            maxLength={40}
+            required
+          />
+          <FloatingInput
+            label="Email"
+            value={f.email}
+            onChange={(e) => edit("email", e.target.value)}
+            error={errors.email}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            enterKeyHint="next"
+            maxLength={120}
+            required
+          />
+          <FloatingInput
+            label="Phone · optional"
+            value={f.phone}
+            onChange={(e) => edit("phone", e.target.value)}
+            error={errors.phone}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            enterKeyHint="done"
+            maxLength={24}
+          />
           <div aria-hidden className="absolute -left-[9999px] w-px h-px overflow-hidden">
             <label>
               Company
@@ -427,14 +563,22 @@ function Join({ s, v, patch }: { s: JState; v: Verdict; patch: Patch }) {
             </label>
           </div>
           {errors.form && <p className="text-[14px] text-flare">{errors.form}</p>}
-          <button
-            type="submit"
-            disabled={busy}
-            className="tap w-full h-[60px] rounded-full bg-ink text-bg t-wide text-[15px] uppercase tracking-[0.08em] active:scale-[0.98] transition-transform disabled:opacity-50"
-          >
-            {busy ? "Adding you…" : "Get my invite"}
-          </button>
-          <p className="text-[12px] leading-snug opacity-60 -mt-1">
+          {/* KokonutUI particle button: spinner while we save, then a drawn check and a burst. */}
+          <div className="pt-3">
+            <ParticleButton
+              type="submit"
+              fill
+              status={status}
+              particleColor={FLARE}
+              pendingLabel="Adding you"
+              successLabel="You're in"
+              errorLabel="Check the form"
+              className="tap w-full h-[60px] rounded-full bg-ink text-bg t-wide text-[15px] uppercase tracking-[0.08em] data-[status=success]:bg-flare data-[status=success]:text-midnight data-[status=error]:bg-flare data-[status=error]:text-midnight"
+            >
+              Get my invite
+            </ParticleButton>
+          </div>
+          <p className="text-[12px] leading-snug opacity-60">
             We&apos;ll email your invite and launch news, and text once if you add a number. Unsubscribe anytime.{" "}
             <a href="/jury/privacy" target="_blank" className="underline underline-offset-2">
               Privacy
@@ -443,16 +587,6 @@ function Join({ s, v, patch }: { s: JState; v: Verdict; patch: Patch }) {
         </motion.form>
       </div>
     </div>
-  );
-}
-
-function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
-  return (
-    <label className="block">
-      <span className="t-label opacity-70">{label}</span>
-      {children}
-      {error && <span className="block t-label text-flare mt-1.5">{error}</span>}
-    </label>
   );
 }
 
@@ -469,82 +603,88 @@ function Done({
 }) {
   const P = v.persona;
   const [note, setNote] = useState<string | null>(null);
+  const [date] = useState(() => new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }));
   const shareText = `I'm ${P.name}. Think you have better taste?`;
-  const pos = s.signup?.position ?? null;
   return (
-    <div className={`absolute inset-0 flex flex-col px-6 ${TOP} ${BOTTOM}`} data-interactive>
-      {s.signup ? (
-        <>
-          <Kicker>You&apos;re on the list</Kicker>
-          {pos ? (
-            <div className="t-cond text-[44cqw] leading-[0.78] text-flare mt-3">
-              #<Count to={pos} duration={1} />
-            </div>
-          ) : null}
-          <Rise
-            as="h1"
-            className="t-display text-[11cqw] leading-[0.88] mt-3"
-            delay={0.2}
-            lines={[`You're in,`, `${s.signup.name.split(" ")[0]}.`]}
-          />
-          <motion.p className="t-critic text-[6.6cqw] leading-[1.08] mt-3" {...fade(0.5)}>
-            We&apos;ll be in touch before the critic is.
-          </motion.p>
-        </>
-      ) : (
-        <>
-          <Kicker>No pressure</Kicker>
-          <Rise as="h1" className="t-display text-[12cqw] leading-[0.88] mt-2" lines={["The list", "stays open."]} />
-          <motion.p className="t-critic text-[6.6cqw] leading-[1.08] mt-3" {...fade(0.3)}>
-            Show off your verdict in the meantime.
-          </motion.p>
-        </>
-      )}
-      <motion.div className="mt-auto space-y-2.5" {...fade(0.6)}>
-        {!s.signup && (
+    <div className={`absolute inset-0 overflow-y-auto overscroll-contain ${TOP} ${BOTTOM}`} data-interactive>
+      <div className="px-6 min-h-full flex flex-col">
+        {s.signup ? (
+          <>
+            <Kicker>You&apos;re on the list</Kicker>
+            <Rise as="h1" className="t-display text-[10cqw] leading-[0.9] mt-2" lines={[`You're in, ${s.signup.name.split(" ")[0]}.`]} />
+            {/* KokonutUI boarding pass, reissued as your invite. */}
+            <motion.div
+              className="mt-5"
+              initial={{ opacity: 0, y: 40, rotate: -4 }}
+              animate={{ opacity: 1, y: 0, rotate: -1.5 }}
+              transition={{ type: "spring", stiffness: 160, damping: 18, delay: 0.15 }}
+            >
+              <InvitePass
+                name={s.signup.name}
+                position={s.signup.position}
+                critic={P.name.replace(/^The /, "")}
+                match={v.match}
+                date={date}
+              />
+            </motion.div>
+          </>
+        ) : (
+          <>
+            <Kicker>No pressure</Kicker>
+            <Rise as="h1" className="t-display text-[12cqw] leading-[0.88] mt-2" lines={["The list", "stays open."]} />
+            <motion.p className="t-critic text-[6.6cqw] leading-[1.08] mt-3" {...fade(0.3)}>
+              Show off your verdict in the meantime.
+            </motion.p>
+          </>
+        )}
+        <motion.div className="mt-auto pt-6 space-y-2.5" {...fade(0.6)}>
+          {!s.signup && (
+            <button
+              onClick={onJoin}
+              className="tap w-full h-[58px] rounded-full bg-ink text-bg t-wide text-[14px] uppercase tracking-[0.08em]"
+            >
+              Join the list
+            </button>
+          )}
           <button
-            onClick={onJoin}
-            className="tap w-full h-[58px] rounded-full bg-ink text-bg t-wide text-[14px] uppercase tracking-[0.08em]"
+            onClick={async () => {
+              setNote("Printing your card…");
+              const r = await sharePng(cardUrl(v), `snob-${P.id}.png`, `${shareText} ${inviteUrl(s, P.id)}`);
+              setNote(r === "downloaded" ? "Card saved. Post it to your story." : r === "shared" ? "Sent." : null);
+            }}
+            className="tap w-full h-[58px] rounded-full bg-flare text-midnight t-wide text-[14px] uppercase tracking-[0.08em]"
           >
-            Join the list
+            Share my card
           </button>
-        )}
-        <button
-          onClick={async () => {
-            setNote("Printing your card…");
-            const r = await sharePng(cardUrl(v), `snob-${P.id}.png`, `${shareText} ${inviteUrl(s, P.id)}`);
-            setNote(r === "downloaded" ? "Card saved. Post it to your story." : r === "shared" ? "Sent." : null);
-          }}
-          className="tap w-full h-[58px] rounded-full bg-flare text-midnight t-wide text-[14px] uppercase tracking-[0.08em]"
-        >
-          Share my card
-        </button>
-        <button
-          onClick={async () => {
-            const r = await shareLink(inviteUrl(s, P.id), shareText);
-            setNote(r === "copied" ? "Invite link copied." : r === "shared" ? "Sent." : null);
-          }}
-          className="tap w-full h-[58px] rounded-full t-wide text-[14px] uppercase tracking-[0.08em] shadow-[inset_0_0_0_1.5px_currentColor]"
-        >
-          Summon a friend
-        </button>
-        {s.signup && (
-          <Link
-            href="/"
-            className="tap flex items-center justify-center w-full h-[58px] rounded-full bg-ink text-bg t-wide text-[14px] uppercase tracking-[0.08em]"
-          >
-            Peek inside the app →
-          </Link>
-        )}
-        <div className="flex items-center justify-between pt-1">
-          <button onClick={onBreakdown} className="tap t-label h-9 underline underline-offset-4 opacity-75">
-            How SNOB scored all ten
-          </button>
-          <span className="t-label opacity-70 text-right" aria-live="polite" style={{ fontSize: 9.5 }}>
-            {note}
-          </span>
-        </div>
-      </motion.div>
+          <div className={s.signup ? "grid grid-cols-2 gap-2.5" : ""}>
+            <button
+              onClick={async () => {
+                const r = await shareLink(inviteUrl(s, P.id), shareText);
+                setNote(r === "copied" ? "Invite link copied." : r === "shared" ? "Sent." : null);
+              }}
+              className="tap w-full h-[52px] rounded-full t-wide text-[12px] uppercase tracking-[0.06em] shadow-[inset_0_0_0_1.5px_currentColor]"
+            >
+              Summon a friend
+            </button>
+            {s.signup && (
+              <Link
+                href="/"
+                className="tap flex items-center justify-center w-full h-[52px] rounded-full bg-ink text-bg t-wide text-[12px] uppercase tracking-[0.06em]"
+              >
+                Peek inside →
+              </Link>
+            )}
+          </div>
+          <div className="flex items-center justify-between pt-1">
+            <button onClick={onBreakdown} className="tap t-label h-9 underline underline-offset-4 opacity-75">
+              How SNOB scored all ten
+            </button>
+            <span className="t-label opacity-70 text-right" aria-live="polite" style={{ fontSize: 9.5 }}>
+              {note}
+            </span>
+          </div>
+        </motion.div>
+      </div>
     </div>
   );
 }
