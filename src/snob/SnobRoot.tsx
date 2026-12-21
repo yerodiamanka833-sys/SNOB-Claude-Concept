@@ -54,41 +54,46 @@ export default function SnobRoot() {
   );
 }
 
+const STEPS = [
+  ["Shoot today\u2019s fit", "Tap the camera button beside the tab bar."],
+  ["Judge 14 strangers", "Swipe the card, or use \u2190 \u2192 \u2191. Z undoes."],
+  ["Check the standings", "Ranks, then pick one of your leagues."],
+  ["Open your recap", "The Week 50 recap row on Today."],
+] as const;
+
+/** Desktop-only frame around the device: a calm, product-page presentation. */
 function Backdrop() {
   return (
     <>
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden>
         <div
-          className="absolute -left-[4vw] top-1/2 -translate-y-1/2 t-display whitespace-nowrap text-transparent select-none"
-          style={{ fontSize: "17vw", WebkitTextStroke: "1.5px var(--line)", lineHeight: 0.82 }}
+          className="absolute -left-[3vw] top-1/2 -translate-y-1/2 whitespace-nowrap select-none text-ink"
+          style={{ fontFamily: "var(--font-ui)", fontWeight: 800, fontSize: "15vw", letterSpacing: "-0.055em", lineHeight: 0.86, opacity: 0.05 }}
         >
-          EVERYBODY&apos;S
-          <br />A CRITIC.
+          Everybody&apos;s
+          <br />a critic.
         </div>
       </div>
-      <div className="hidden xl:flex absolute left-12 top-10 bottom-10 flex-col justify-between w-[260px]">
+      <div className="hidden xl:flex absolute left-12 top-10 bottom-10 flex-col justify-between w-[270px]">
         <Wordmark size={22} />
-        <div className="t-critic text-[30px] leading-[1.05] text-ink">
+        <div className="t-critic text-[30px] leading-[1.08] text-ink">
           One fit a day. Scored by a critic with opinions. Judged by strangers. Ranked against your friends.
         </div>
-        <div className="t-label text-ink-3 leading-relaxed">Concept prototype · all people, scores &amp; votes are simulated</div>
+        <div className="t-footnote text-label-3">Concept prototype. Every person, score and vote is simulated.</div>
       </div>
-      <div className="hidden xl:flex absolute right-12 top-10 bottom-10 flex-col justify-end w-[230px] gap-5">
-        {[
-          ["01", "Shoot today's fit", "Tap the ring in the tab bar."],
-          ["02", "Judge 14 strangers", "Swipe, or use ← → ↑ keys."],
-          ["03", "Check the standings", "Ranks → your leagues."],
-          ["04", "Open your recap", "You → Week 50."],
-        ].map(([n, t, d]) => (
-          <div key={n} className="flex gap-3">
-            <span className="t-label text-flare">{n}</span>
+      <ol className="hidden xl:flex absolute right-12 top-10 bottom-10 flex-col justify-end w-[250px] gap-4">
+        {STEPS.map(([t, d], i) => (
+          <li key={t} className="flex gap-3">
+            <span className="t-caption-1 font-semibold tabular-nums grid place-items-center size-6 shrink-0 rounded-full bg-tint text-on-tint">
+              {i + 1}
+            </span>
             <div>
-              <div className="t-wide text-[13px] uppercase">{t}</div>
-              <div className="text-[13px] text-ink-2">{d}</div>
+              <div className="t-headline text-label">{t}</div>
+              <div className="t-subhead text-label-2">{d}</div>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </>
   );
 }

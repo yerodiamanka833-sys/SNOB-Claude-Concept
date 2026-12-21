@@ -6,6 +6,7 @@ import { getFit, type Fit } from "../data/fits";
 import { tierFor } from "../data/critic";
 import { Down, Up } from "./Icons";
 import { Button as AppleButton, SegmentedControl } from "../apple/Controls";
+import { useOverlayRoot } from "../apple/Sheet";
 
 /* ─────────── Photography ─────────── */
 
@@ -174,8 +175,7 @@ export function Hair({ className = "" }: { className?: string }) {
 /* ─────────── Overlay root (keeps sheets inside the phone frame) ─────────── */
 
 export function Portal({ children }: { children: ReactNode }) {
-  const [el, setEl] = useState<HTMLElement | null>(null);
-  useEffect(() => setEl(document.getElementById("snob-overlay")), []);
+  const el = useOverlayRoot();
   return el ? createPortal(children, el) : null;
 }
 
@@ -188,10 +188,7 @@ export function useCountUp(target: number, duration = 1200, deps: unknown[] = []
   const reduce = useReducedMotion();
   const [v, setV] = useState(reduce ? target : 0);
   useEffect(() => {
-    if (reduce) {
-      setV(target);
-      return;
-    }
+    if (reduce) return;
     let raf = 0;
     const t0 = performance.now();
     const step = (t: number) => {
@@ -204,7 +201,7 @@ export function useCountUp(target: number, duration = 1200, deps: unknown[] = []
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target, duration, reduce, ...deps]);
-  return v;
+  return reduce ? target : v;
 }
 
 export function Swatches({ colors, size = 14, className = "" }: { colors: string[]; size?: number; className?: string }) {

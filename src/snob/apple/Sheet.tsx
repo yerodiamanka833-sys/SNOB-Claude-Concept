@@ -12,7 +12,7 @@
  * - The screen behind dims and steps back as the sheet rises.
  */
 import { animate, motion, motionValue, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from "framer-motion";
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { VelocityTracker, nearest, project, rubberband, springs } from "./motion";
 
@@ -21,16 +21,31 @@ export type Detent = "medium" | "large";
 /* ── How far the frontmost sheet has risen (0–1), for the screen behind it ── */
 const presences = new Map<string, number>();
 export const sheetPresence: MotionValue<number> = motionValue(0);
+/* Sheets in the order they opened, and how much each is covered by the ones above it,
+   so a sheet steps back (shrinks and lifts) when another sheet rises over it. */
+const order: string[] = [];
+const covers = new Map<string, MotionValue<number>>();
 function setPresence(id: string, v: number | null) {
-  if (v === null) presences.delete(id);
-  else presences.set(id, v);
+  if (v === null) {
+    presences.delete(id);
+    const i = order.indexOf(id);
+    if (i >= 0) order.splice(i, 1);
+  } else {
+    presences.set(id, v);
+    if (!order.includes(id)) order.push(id);
+  }
   sheetPresence.set(presences.size ? Math.max(...presences.values()) : 0);
+  for (let i = 0; i < order.length; i++) {
+    let above = 0;
+    for (let j = i + 1; j < order.length; j++) above = Math.max(above, presences.get(order[j]) ?? 0);
+    covers.get(order[i])?.set(above);
+  }
 }
 
-function useOverlayRoot() {
-  const [el, setEl] = useState<HTMLElement | null>(null);
-  useEffect(() => setEl(document.getElementById("snob-overlay")), []);
-  return el;
+const noSubscribe = () => () => {};
+/** The phone's overlay layer; re-read after mount, so it is found once App has rendered it. */
+export function useOverlayRoot() {
+  return useSyncExternalStore(noSubscribe, () => document.getElementById("snob-overlay"), () => null);
 }
 
 export function Sheet({
@@ -73,6 +88,17 @@ export function Sheet({
   const opacity = useMotionValue(reduce ? 0 : 1);
   const anim = useRef<ReturnType<typeof animate> | null>(null);
   const closing = useRef(false);
+  // covered by a sheet above: step back like iOS stacked sheets
+  const cover = useMotionValue(0);
+  useEffect(() => {
+    covers.set(id, cover);
+    return () => {
+      covers.delete(id);
+    };
+  }, [id, cover]);
+  const stackY = useTransform([y, cover], ([a, c]: number[]) => a - (reduce ? 0 : 14 * c));
+  const stackScale = useTransform(cover, (c) => (reduce ? 1 : 1 - 0.07 * c));
+  const stackDim = useTransform(cover, (c) => c * 0.18);
 
   if (open && !mounted) setMounted(true);
 
@@ -245,9 +271,9 @@ export function Sheet({
         aria-label={label}
         tabIndex={-1}
         className="absolute left-0 right-0 bottom-0 flex flex-col bg-bg text-label rounded-t-[28px] overflow-hidden outline-none"
-        style={{ height, y, opacity: reduce ? opacity : 1, boxShadow: "0 -1px 0 var(--mat-edge), 0 -18px 50px -12px rgb(7 12 31 / 0.28)" }}
+        style={{ height, y: stackY, scale: stackScale, transformOrigin: "50% 0%", opacity: reduce ? opacity : 1, boxShadow: "0 -1px 0 var(--mat-edge), 0 -18px 50px -12px rgb(7 12 31 / 0.28)" }}
       >
-        <div className="shrink-0 touch-none cursor-grab active:cursor-grabbing" onPointerDown={onHandleDown} onPointerMove={(e) => drag.current && move(e.clientY)} onPointerUp={end} onPointerCancel={end}>
+        <div className="shrink-0 touch-none select-none cursor-grab active:cursor-grabbing" onPointerDown={onHandleDown} onPointerMove={(e) => drag.current && move(e.clientY)} onPointerUp={end} onPointerCancel={end}>
           <div className="h-[18px] grid place-items-center">
             <div className="w-9 h-[5px] rounded-full bg-label-4" />
           </div>
@@ -256,6 +282,7 @@ export function Sheet({
         <div ref={scrollRef} className="relative flex-1 overflow-y-auto overscroll-contain no-scrollbar">
           {children}
         </div>
+        <motion.div className="absolute inset-0 pointer-events-none bg-black" style={{ opacity: stackDim }} aria-hidden />
       </motion.div>
     </div>,
     root,

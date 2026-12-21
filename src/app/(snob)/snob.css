@@ -480,18 +480,18 @@ input:-webkit-autofill {
    Bigger surfaces read thicker (more blur, deeper shadow). */
 @utility material-thin {
   background: var(--mat-thin);
-  backdrop-filter: blur(14px) saturate(170%);
   -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
 }
 @utility material-regular {
   background: var(--mat-regular);
-  backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
 }
 @utility material-thick {
   background: var(--mat-thick);
-  backdrop-filter: blur(32px) saturate(190%);
   -webkit-backdrop-filter: blur(32px) saturate(190%);
+  backdrop-filter: blur(32px) saturate(190%);
 }
 /* a bright top edge: light catching the material */
 @utility material-edge {
@@ -503,8 +503,8 @@ input:-webkit-autofill {
   .material-regular,
   .material-thick {
     background: var(--card) !important;
-    backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 @media (prefers-contrast: more) {
@@ -512,8 +512,8 @@ input:-webkit-autofill {
   .material-regular,
   .material-thick {
     background: var(--card) !important;
-    backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
     box-shadow: inset 0 0 0 1px var(--label-2) !important;
   }
   #snob-app {
