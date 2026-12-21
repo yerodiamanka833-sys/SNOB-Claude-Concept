@@ -1,0 +1,636 @@
+<!doctype html>
+<!--
+  SNOB launch trailer — deterministic renderer.
+  Every frame is a pure function of time: window.renderFrame(t). render.mjs steps t at 30 fps,
+  screenshots the 1080×1920 stage and pipes the frames to ffmpeg. Shot timings follow DIRECTOR.md
+  and land on the 120 BPM grid of score.py (beat = 0.5 s).
+  Serve the repo root (python3 -m http.server) and open /marketing/trailer/index.html?t=13 to scrub.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SNOB — PROVE IT (trailer)</title>
+<style>
+  @font-face {
+    font-family: "Archivo V";
+    src: url(/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2) format("woff2-variations");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+  }
+  @font-face {
+    font-family: "Bodoni V";
+    font-style: italic;
+    src: url(/node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-italic.woff2) format("woff2-variations");
+    font-weight: 400 900;
+  }
+  @font-face {
+    font-family: "Mono V";
+    src: url(/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format("woff2-variations");
+    font-weight: 100 800;
+  }
+  :root {
+    --powder: #c9d8ec;
+    --ice: #dbe7f7;
+    --flare: #ff5a2c;
+    --ink: #0a1230;
+    --midnight: #070c1f;
+  }
+  html, body { margin: 0; background: #111; }
+  #stage {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: var(--powder); color: var(--ink);
+    font-family: "Archivo V"; -webkit-font-smoothing: antialiased;
+  }
+  .scene { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .abs { position: absolute; }
+  .disp { font-family: "Archivo V"; font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.88; white-space: nowrap; }
+  .wide { font-family: "Archivo V"; font-stretch: 118%; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .cond { font-family: "Archivo V"; font-stretch: 62%; font-weight: 800; letter-spacing: -0.015em; line-height: 0.8; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .critic { font-family: "Bodoni V"; font-style: italic; font-weight: 450; letter-spacing: -0.012em; }
+  .label { font-family: "Mono V"; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; white-space: nowrap; }
+  .card { position: absolute; border-radius: 36px; overflow: hidden; background: #b9c8de; box-shadow: 0 50px 90px -40px rgba(10, 18, 48, 0.55); }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .clip { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0.02em 0.08em; margin: -0.06em -0.02em -0.08em; }
+  .ch { display: inline-block; }
+  .tag { position: absolute; border-radius: 22px; padding: 14px 22px 16px; display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 20px 40px -18px rgba(10, 18, 48, 0.6); }
+  #grain { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; mix-blend-mode: overlay; opacity: 0.16; z-index: 100; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="grain" width="540" height="960"></canvas></div>
+<script>
+"use strict";
+const W = 1080, H = 1920, FPS = 30, DUR = 32;
+const X0 = 72, X1 = 1008, SAFE_R = 930; // safe column; right of SAFE_R below y 900 belongs to the platform buttons
+const C = { powder: "#c9d8ec", ice: "#dbe7f7", flare: "#ff5a2c", ink: "#0a1230", midnight: "#070c1f" };
+const stage = document.getElementById("stage");
+
+/* ── math ─────────────────────────────────────────────────────────────── */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, x) => a + (b - a) * x;
+const eOut = (x) => 1 - Math.pow(1 - x, 3);
+const eOut4 = (x) => 1 - Math.pow(1 - x, 4);
+const eExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const eInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+/** Damped spring from 0 to 1, closed form. k stiffness, c damping (mass 1). */
+function spring(t, k = 170, c = 20) {
+  if (t <= 0) return 0;
+  const w0 = Math.sqrt(k), z = c / (2 * w0);
+  if (z < 1) {
+    const wd = w0 * Math.sqrt(1 - z * z);
+    return 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + ((z * w0) / wd) * Math.sin(wd * t));
+  }
+  return 1 - Math.exp(-w0 * t) * (1 + w0 * t);
+}
+function rng(seed) { // mulberry32
+  return function () {
+    seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
+    let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ── DOM helpers ─────────────────────────────────────────────────────── */
+function el(parent, tag, cls = "", style = {}, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  Object.assign(e.style, style);
+  if (text !== undefined) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+const px = (n) => `${n}px`;
+function set(e, s) { Object.assign(e.style, s); }
+/** Largest font size (≤ max) at which every line fits the width. */
+function fitSize(lines, cls, maxW, max, extra = {}) {
+  const probe = el(stage, "div", cls, { position: "absolute", left: "-9999px", top: "0", fontSize: px(100), ...extra });
+  let w = 0;
+  for (const l of lines) { probe.textContent = l; w = Math.max(w, probe.getBoundingClientRect().width); }
+  probe.remove();
+  return Math.min(max, Math.floor((100 * maxW) / w));
+}
+/** Splits a line into clipped words of characters for the rise effect. */
+function splitLine(lineEl) {
+  const text = lineEl.textContent;
+  lineEl.textContent = "";
+  const chars = [];
+  text.split(/(\s+)/).forEach((w) => {
+    if (!w) return;
+    if (/^\s+$/.test(w)) { lineEl.appendChild(document.createTextNode(" ")); return; }
+    const clip = el(lineEl, "span", "clip");
+    for (const c of w) chars.push(el(clip, "span", "ch", {}, c));
+  });
+  return chars;
+}
+function riseChars(chars, t, start, step = 0.035, dur = 0.55) {
+  chars.forEach((c, i) => {
+    const k = eExpo(prog(t, start + i * step, start + i * step + dur));
+    c.style.transform = `translateY(${(1 - k) * 112}%) rotate(${(1 - k) * 8}deg)`;
+  });
+}
+function card(parent, src, x, y, w, h, extra = {}) {
+  const c = el(parent, "div", "card", { left: px(x), top: px(y), width: px(w), height: px(h), ...extra });
+  const img = el(c, "img");
+  img.src = src;
+  return c;
+}
+const PHOTO = (id) => `/public/fits/${id}.webp`;
+const CUT = (id) => `/public/fits/cutouts/${id}.webp`;
+function label(parent, text, x, y, size = 24, extra = {}) {
+  return el(parent, "div", "label abs", { left: px(x), top: px(y), fontSize: px(size), ...extra }, text);
+}
+function scramble(target, text, t, start, dur, seedBase) {
+  const k = prog(t, start, start + dur);
+  const shown = Math.floor(k * text.length);
+  const r = rng(seedBase + Math.floor(t * FPS));
+  const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%";
+  let out = "";
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    out += i < shown || ch === " " || ch === "·" ? ch : A[Math.floor(r() * A.length)];
+  }
+  target.textContent = k <= 0 ? "" : out;
+}
+function ringSVG(parent, size, stroke, color, track) {
+  const r = (size - stroke) / 2, circ = 2 * Math.PI * r;
+  const wrap = el(parent, "div", "abs", { width: px(size), height: px(size) });
+  wrap.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg)">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${track}" stroke-width="${stroke}"/>
+    <circle class="arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}"
+      stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"/></svg>`;
+  const arc = wrap.querySelector(".arc");
+  return { wrap, setValue: (v) => arc.setAttribute("stroke-dashoffset", String(circ * (1 - clamp(v / 100)))) };
+}
+function flareBg(e, t) {
+  const a = 30 + 18 * Math.sin(t * 0.9), b = 25 + 12 * Math.cos(t * 0.7);
+  const c = 70 + 15 * Math.cos(t * 0.8), d = 78 + 10 * Math.sin(t * 0.6);
+  e.style.background =
+    `radial-gradient(70% 45% at ${a}% ${b}%, #ff8a5c 0%, rgba(255,138,92,0) 70%),` +
+    `radial-gradient(80% 55% at ${c}% ${d}%, #f2400f 0%, rgba(242,64,15,0) 72%), ${C.flare}`;
+}
+function wordmark(parent, size, ring = C.flare, color = C.ink) {
+  const fs = size * 1.4;
+  const w = el(parent, "div", "disp abs", { fontSize: px(fs), lineHeight: "1", display: "flex", alignItems: "center", color });
+  el(w, "span", "", {}, "SN");
+  el(w, "span", "", { display: "inline-block", borderRadius: "50%", width: px(size * 1.08), height: px(size * 1.08), border: `${Math.max(2, size * 0.2)}px solid ${ring}`, margin: `0 ${size * 0.06}px 0 ${size * 0.08}px`, boxSizing: "border-box" });
+  el(w, "span", "", {}, "B");
+  return w;
+}
+
+/* ── scenes ──────────────────────────────────────────────────────────── */
+const SHOTS = [];
+function shot(id, t0, t1, bg, build, update) {
+  const e = el(stage, "div", "scene", { background: bg });
+  e.id = id;
+  const ctx = build(e) || {};
+  SHOTS.push({ id, t0, t1, e, ctx, update });
+}
+
+function buildAll() {
+  /* SH01 · 0–2 · Hook: the line is legible on frame 0; the parade gets stamped */
+  shot("SH01", 0, 2, C.powder, (e) => {
+    const lines = ["EVERYBODY", "THINKS", "THEY DRESS", "WELL."];
+    const fs = fitSize(lines, "disp", X1 - X0, 150);
+    const head = el(e, "div", "disp abs", { left: px(X0), top: px(262), fontSize: px(fs), zIndex: 5 });
+    lines.forEach((l) => el(head, "div", "", {}, l));
+    const order = ["f39", "f16", "f01", "f33", "f25", "f22", "f57", "f46"]; // f21 has no cutout; f16 (Pexels) takes its slot
+    const cuts = order.map((id, i) => {
+      const img = el(e, "img", "abs", { height: px(700), top: px(1536 - 700), left: "0", filter: "drop-shadow(0 30px 30px rgba(10,18,48,.25))" });
+      img.src = CUT(id);
+      return img;
+    });
+    const mkTag = (num, word, bg, fg) => {
+      const t = el(e, "div", "tag", { background: bg, color: fg, zIndex: 6, opacity: 0 });
+      el(t, "div", "cond", { fontSize: px(132) }, num);
+      el(t, "div", "label", { fontSize: px(26), marginTop: px(8) }, word);
+      return t;
+    };
+    return { cuts, tagA: mkTag("41", "Rough", "#ffffff", C.ink), tagB: mkTag("96", "Icon", C.flare, C.ink) };
+  }, (t, g, { cuts, tagA, tagB }) => {
+    const xs = cuts.map((c, i) => 60 + i * 400 - 280 * t);
+    cuts.forEach((c, i) => {
+      const bob = Math.sin(t * Math.PI * 4 + i * 1.3);
+      set(c, { transform: `translate(${xs[i]}px, ${bob * 6}px) rotate(${bob * 1.2}deg)` });
+    });
+    const place = (tag, i, at, rot) => {
+      const k = spring(t - at, 420, 24);
+      set(tag, {
+        opacity: t >= at ? 1 : 0,
+        left: px(xs[i] + 120), top: px(1536 - 700 + 150),
+        transform: `scale(${lerp(1.9, 1, k)}) rotate(${lerp(-14, rot, k)}deg)`,
+      });
+    };
+    place(tagA, 1, 0.95, -5);
+    place(tagB, 2, 1.45, 4);
+  });
+
+  /* SH02 · 2–4 · LET'S FIND OUT. — the drop */
+  shot("SH02", 2, 4, C.flare, (e) => {
+    label(e, "SNOB · Blind Jury No. 001", X0, 290, 26, { opacity: 0.75 });
+    const words = ["LET'S", "FIND", "OUT."];
+    const fs = fitSize(words, "disp", SAFE_R - X0, 250) / 1.04; // pushes to 1.04
+    const block = el(e, "div", "disp abs", { left: px(X0), top: px((H - fs * 0.88 * 3) / 2 + 20), fontSize: px(fs), transformOrigin: "0% 50%" });
+    const chars = words.map((w) => splitLine(el(block, "div", "", {}, w)));
+    return { block, chars };
+  }, (t, g, { block, chars }, e) => {
+    flareBg(e, g);
+    chars.forEach((cs, li) => riseChars(cs, t, 0.02 + li * 0.16, 0.04, 0.55));
+    block.style.transform = `scale(${1 + 0.04 * eInOut(prog(t, 0, 2))})`;
+  });
+
+  /* SH03 · 4–8 · Premise: post one fit → the critic scores it (Act 1 move: card rise) */
+  shot("SH03", 4, 8, C.powder, (e) => {
+    const kick = label(e, "", X0, 268, 26, { opacity: 0.7 });
+    const head = el(e, "div", "disp abs", { left: px(X0), top: px(316), fontSize: px(fitSize(["ONE FIT."], "disp", X1 - X0, 150)) });
+    el(head, "div", "", {}, "POST");
+    el(head, "div", "", {}, "ONE FIT.");
+    const cw = 470, ch = Math.round(470 / 0.664);
+    const c = card(e, PHOTO("f39"), X0, 600, cw, ch);
+    const flash = el(c, "div", "abs", { inset: "0", background: "#fff", opacity: 0 });
+    const ringBox = el(e, "div", "abs", { left: px(590), top: px(640), width: px(340), height: px(340) });
+    const disc = el(ringBox, "div", "abs", { inset: "0", borderRadius: "50%", background: C.ice, boxShadow: "0 30px 60px -30px rgba(10,18,48,.5)" });
+    const ring = ringSVG(ringBox, 340, 22, C.flare, "rgba(10,18,48,.12)");
+    const num = el(ringBox, "div", "cond abs", { left: "0", right: "0", top: px(92), textAlign: "center", fontSize: px(170) }, "0");
+    const sub = el(ringBox, "div", "label abs", { left: "0", right: "0", top: px(250), textAlign: "center", fontSize: px(24), opacity: 0.7 }, "Scoring");
+    const tier = el(e, "div", "disp abs", { left: px(590), width: px(340), textAlign: "center", top: px(1010), fontSize: px(78), color: C.flare }, "ELITE");
+    const quote = el(e, "div", "critic abs", { left: px(X0), width: px(SAFE_R - X0), top: px(1352), fontSize: px(52), lineHeight: "1.08" });
+    const qText = "“Orange against snow and black. Planes could land on this. Planes should.”";
+    const qChars = [...qText].map((ch) => el(quote, "span", "", { opacity: 0 }, ch));
+    return { kick, c, flash, ringBox, ring, num, sub, tier, qChars };
+  }, (t, g, o) => {
+    scramble(o.kick, "EVERY DAY", t, 0.05, 0.35, 11);
+    const k = spring(t - 0.1, 120, 17);
+    set(o.c, { transform: `translateY(${(1 - k) * 440}px) rotate(${lerp(5, -2, k)}deg) scale(${1 + 0.025 * Math.exp(-Math.max(0, t - 1.0) / 0.12) * (t >= 1 ? 1 : 0)})`, opacity: clamp((t - 0.1) / 0.15) });
+    o.flash.style.opacity = t >= 1.0 ? 0.85 * Math.exp(-(t - 1.0) / 0.09) : 0;
+    const rk = eOut(prog(t, 1.3, 2.4));
+    set(o.ringBox, { opacity: clamp((t - 1.15) / 0.15), transform: `scale(${lerp(0.86, 1, eOut(prog(t, 1.15, 1.45)))})` });
+    o.ring.setValue(90 * rk);
+    o.num.textContent = String(Math.round(90 * rk));
+    const hit = t >= 2.4;
+    o.sub.textContent = hit ? "Your score" : "Scoring";
+    const tk = spring(t - 2.4, 380, 22);
+    set(o.tier, { opacity: hit ? 1 : 0, transform: `scale(${lerp(1.6, 1, tk)})` });
+    set(o.num, { transform: `scale(${hit ? 1 + 0.08 * Math.exp(-(t - 2.4) / 0.1) : 1})` });
+    const shown = Math.floor(prog(t, 2.5, 3.65) * o.qChars.length);
+    o.qChars.forEach((c, i) => (c.style.opacity = i < shown ? 1 : 0));
+  });
+
+  /* SH04 · 8–10 · Stakes: some days ICON, some days EVICTED */
+  shot("SH04", 8, 10, C.ice, (e) => {
+    const fs = fitSize(["SOME DAYS,", "EVICTED."], "disp", X1 - X0, 140);
+    el(e, "div", "disp abs", { left: px(X0), top: px(292), fontSize: px(fs) }, "SOME DAYS,");
+    const reel = el(e, "div", "abs", { left: px(X0), top: px(292 + fs * 0.88), height: px(fs * 0.98), overflow: "hidden", width: px(X1 - X0) });
+    const inner = el(reel, "div", "disp abs", { left: "0", top: "0", fontSize: px(fs) });
+    el(inner, "div", "", { color: C.flare, height: px(fs * 0.98) }, "ICON.");
+    el(inner, "div", "", { height: px(fs * 0.98) }, "EVICTED.");
+    const cw = 330, ch = Math.round(330 * 1.53);
+    const specs = [
+      { id: "f01", x: 66, rot: -7, num: "96", word: "Icon", bg: C.flare, fg: C.ink },
+      { id: "f22", x: 375, rot: 0, num: "73", word: "Solid", bg: "#fff", fg: C.ink },
+      { id: "f21", x: 684, rot: 7, num: "41", word: "Evicted", bg: C.ink, fg: C.ice },
+    ];
+    const cards = specs.map((s) => {
+      const c = card(e, PHOTO(s.id), s.x, 720, cw, ch);
+      const tg = el(e, "div", "tag", { background: s.bg, color: s.fg, opacity: 0, zIndex: 4 });
+      el(tg, "div", "cond", { fontSize: px(96) }, s.num);
+      el(tg, "div", "label", { fontSize: px(24), marginTop: px(6) }, s.word);
+      return { c, tg, s };
+    });
+    const foot = label(e, "Under 50 gets evicted.", X0, 1452, 26, { opacity: 0 });
+    return { inner, fs, cards, foot };
+  }, (t, g, o) => {
+    const swap = eOut4(prog(t, 1.0, 1.25));
+    o.inner.style.transform = `translateY(${-swap * o.fs * 0.98}px)`;
+    o.cards.forEach(({ c, tg, s }, i) => {
+      const k = spring(t - i * 0.12, 150, 18);
+      const evicted = s.id === "f21" && t >= 1.0;
+      const shake = evicted ? Math.sin((t - 1) * 60) * 10 * Math.exp(-(t - 1) / 0.12) : 0;
+      set(c, {
+        transform: `translateY(${(1 - k) * 700}px) rotate(${s.rot + (evicted ? 4 * spring(t - 1, 300, 18) : 0) + shake * 0.2}deg)`,
+        filter: evicted ? `grayscale(${eOut(prog(t, 1, 1.3))}) brightness(${1 - 0.15 * eOut(prog(t, 1, 1.3))})` : "none",
+        top: px(i === 1 ? 690 : 720),
+      });
+      const at = s.id === "f01" ? 0.5 : s.id === "f22" ? 0.72 : 1.0;
+      const tk = spring(t - at, 420, 24);
+      set(tg, { opacity: t >= at ? 1 : 0, left: px(s.x + 24), top: px((i === 1 ? 690 : 720) + 300), transform: `scale(${lerp(s.id === "f22" ? 1.2 : 1.9, 1, tk)}) rotate(${lerp(-12, s.rot - 3, tk)}deg)` });
+    });
+    o.foot.style.opacity = 0.7 * clamp((t - 1.15) / 0.2);
+  });
+
+  /* SH05 · 10–12 · The crowd votes */
+  shot("SH05", 10, 12, C.powder, (e) => {
+    const fs = fitSize(["THEN THE", "CROWD VOTES."], "disp", X1 - X0, 130);
+    const head = el(e, "div", "disp abs", { left: px(X0), top: px(286), fontSize: px(fs) });
+    el(head, "div", "", {}, "THEN THE");
+    el(head, "div", "", {}, "CROWD VOTES.");
+    const tallyY = 286 + fs * 0.88 * 2 + 28;
+    const tally = el(e, "div", "abs", { left: px(X0), top: px(tallyY), display: "flex", alignItems: "baseline", gap: "18px" });
+    el(tally, "div", "label", { fontSize: px(24), opacity: 0.7 }, "Crowd");
+    const num = el(tally, "div", "cond", { fontSize: px(120), color: C.ink }, "61%");
+    const cw = 500, ch = 750, cx = (W - cw) / 2, cy = tallyY + 130;
+    const ids = ["f46", "f57", "f25", "f33"]; // bottom → top
+    const cards = ids.map((id) => {
+      const c = card(e, PHOTO(id), cx, cy, cw, ch);
+      const badge = el(c, "div", "abs", { right: "26px", top: "26px", width: "120px", height: "120px", borderRadius: "50%", display: "grid", placeItems: "center", fontSize: "70px", fontWeight: 800, opacity: 0 });
+      return { c, badge };
+    });
+    return { num, cards };
+  }, (t, g, o) => {
+    o.num.textContent = `${Math.round(lerp(61, 94, eOut(prog(t, 0.2, 1.9))))}%`;
+    const flings = [{ at: 0.5, dir: 1 }, { at: 1.0, dir: -1 }, { at: 1.5, dir: 1 }];
+    const top = o.cards.length - 1;
+    o.cards.forEach(({ c, badge }, idx) => {
+      const depth = top - idx; // 0 = top card
+      // how many flings already happened decides who is on top
+      const gone = flings.filter((f) => t >= f.at).length;
+      const myFling = flings[depth];
+      let x = 0, y = 0, r = 0, s = 1;
+      const level = Math.max(0, depth - gone + (myFling && t >= myFling.at ? 0 : 0));
+      const lift = (lv) => ({ y: lv * 46, s: 1 - lv * 0.04 });
+      // smooth promotion when the card above leaves
+      const prev = flings[depth - 1];
+      const promo = prev ? eOut(prog(t, prev.at, prev.at + 0.3)) : 1;
+      const from = lift(Math.max(0, depth - (gone - (prev && t >= prev.at ? 1 : 0)))), to = lift(level);
+      y = lerp(from.y, to.y, promo); s = lerp(from.s, to.s, promo);
+      if (myFling) {
+        const k = eOut(prog(t, myFling.at, myFling.at + 0.38));
+        const pre = prog(t, myFling.at - 0.12, myFling.at);
+        x = myFling.dir * (k * 980 + pre * 24);
+        r = myFling.dir * (k * 24 + pre * 2);
+        badge.textContent = myFling.dir > 0 ? "✓" : "✕";
+        set(badge, { opacity: clamp(pre * 1.5 + k), background: myFling.dir > 0 ? C.flare : C.ink, color: myFling.dir > 0 ? C.ink : C.ice });
+      }
+      set(c, { transform: `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`, zIndex: idx });
+    });
+  });
+
+  /* SH06 · 12–14 · Payoff: the critic vs the crowd → ROBBED. */
+  shot("SH06", 12, 14, C.ice, (e) => {
+    const fs = fitSize(["THE CRITIC", "VS THE CROWD"], "disp", X1 - X0, 124);
+    const head = el(e, "div", "disp abs", { left: px(X0), top: px(286), fontSize: px(fs) });
+    el(head, "div", "", {}, "THE CRITIC");
+    el(head, "div", "", {}, "VS THE CROWD");
+    const c = card(e, PHOTO("f28"), X0, 560, 470, 758);
+    const tile = (y, bg, fg, k, v) => {
+      const t = el(e, "div", "abs", { left: px(580), top: px(y), width: px(SAFE_R - 580), height: px(236), borderRadius: "30px", background: bg, color: fg, boxShadow: "0 30px 60px -30px rgba(10,18,48,.45)", padding: "26px 30px", boxSizing: "border-box" });
+      el(t, "div", "label", { fontSize: px(26), opacity: 0.75 }, k);
+      el(t, "div", "cond", { fontSize: px(150), marginTop: px(10) }, v);
+      return t;
+    };
+    const tA = tile(600, "#fff", C.ink, "Critic", "62");
+    const tB = tile(866, C.flare, C.ink, "Crowd", "94%");
+    const stamp = el(e, "div", "disp abs", { left: px(96), top: px(1150), fontSize: px(150), color: C.flare, border: `12px solid ${C.flare}`, borderRadius: "26px", padding: "18px 30px 8px", background: "rgba(219,231,247,.82)", zIndex: 10, opacity: 0 }, "ROBBED.");
+    const foot = label(e, "Preview · simulated votes", X0, 1452, 24, { opacity: 0.6 });
+    return { root: e, c, tA, tB, stamp };
+  }, (t, g, o) => {
+    const ka = spring(t - 0.2, 200, 20), kb = spring(t - 0.45, 200, 20);
+    set(o.tA, { transform: `translateX(${(1 - ka) * 520}px)`, opacity: clamp((t - 0.2) / 0.1) });
+    set(o.tB, { transform: `translateX(${(1 - kb) * 520}px)`, opacity: clamp((t - 0.45) / 0.1) });
+    set(o.c, { transform: `translateY(${(1 - spring(t, 160, 19)) * 120}px)` });
+    const k = spring(t - 1.0, 520, 26);
+    set(o.stamp, { opacity: t >= 1.0 ? 1 : 0, transform: `scale(${lerp(2.6, 1, k)}) rotate(${lerp(-20, -9, k)}deg)` });
+    const kick = t >= 1.0 ? Math.exp(-(t - 1.0) / 0.07) : 0;
+    o.root.style.transform = `translate(${Math.sin(t * 90) * 14 * kick}px, ${Math.cos(t * 70) * 10 * kick}px)`;
+  });
+
+  /* SH07 · 14–16 · The league (Act 2 move: YOU climbs to 1st) */
+  shot("SH07", 14, 16, C.powder, (e) => {
+    label(e, "Simulated league · Week 12", X0, 268, 24, { opacity: 0.7 });
+    const fs = fitSize(["CLIMB THE", "LEAGUE."], "disp", X1 - X0, 140);
+    const head = el(e, "div", "disp abs", { left: px(X0), top: px(314), fontSize: px(fs) });
+    el(head, "div", "", {}, "CLIMB THE");
+    el(head, "div", "", {}, "LEAGUE.");
+    const players = [["@mara.wears", 91], ["@tobi_fits", 89], ["@lena.k", 88], ["@dre.archive", 86], ["@jun.layers", 84]];
+    const y0 = 314 + fs * 0.88 * 2 + 40, rh = 118, gap = 12;
+    const row = (name, score, you) => {
+      const r = el(e, "div", "abs", { left: px(X0), width: px(SAFE_R - X0), height: px(rh), borderRadius: "26px", background: you ? C.flare : "rgba(255,255,255,.62)", display: "flex", alignItems: "center", padding: "0 34px", boxSizing: "border-box", gap: "28px", boxShadow: you ? "0 30px 60px -28px rgba(10,18,48,.55)" : "none", zIndex: you ? 5 : 1 });
+      const rank = el(r, "div", "cond", { fontSize: px(70), width: px(70) });
+      el(r, "div", "wide", { fontSize: px(you ? 46 : 40), flex: "1" }, name);
+      const sc = el(r, "div", "cond", { fontSize: px(70) }, String(score));
+      return { r, rank, sc };
+    };
+    const others = players.map(([n, s]) => row(n, s, false));
+    const you = row("YOU", 81, true);
+    const foot = el(e, "div", "disp abs", { left: px(X0), top: px(y0 + 6 * (rh + gap) + 24), fontSize: px(fitSize(["A 93 TODAY TAKES 1ST."], "disp", SAFE_R - X0, 60)), opacity: 0 }, "A 93 TODAY TAKES 1ST.");
+    return { others, you, y0, rh, gap, foot };
+  }, (t, g, o) => {
+    const u = eInOut(prog(t, 0.4, 1.4));
+    const v = 5 - 5 * u; // YOU's virtual index
+    const step = o.rh + o.gap;
+    o.others.forEach((p, i) => {
+      const shift = smooth(i + 1 - v);
+      set(p.r, { top: px(o.y0 + (i + shift) * step) });
+      p.rank.textContent = String(i + 1 + Math.round(shift));
+    });
+    const pop = t >= 1.4 ? 1 + 0.05 * Math.exp(-(t - 1.4) / 0.12) : 1;
+    set(o.you.r, { top: px(o.y0 + v * step), transform: `scale(${pop})` });
+    o.you.rank.textContent = String(Math.round(v) + 1);
+    o.you.sc.textContent = String(Math.round(lerp(81, 93, u)));
+    o.foot.style.opacity = clamp((t - 1.45) / 0.15);
+  });
+
+  /* SH08 · 16–18 · Train your taste (dark stats) */
+  shot("SH08", 16, 18, C.midnight, (e) => {
+    const fs = fitSize(["TRAIN YOUR", "TASTE."], "disp", X1 - X0, 140);
+    const head = el(e, "div", "disp abs", { left: px(X0), top: px(286), fontSize: px(fs), color: C.ice });
+    el(head, "div", "", {}, "TRAIN YOUR");
+    el(head, "div", "", {}, "TASTE.");
+    const size = 430, ry = 286 + fs * 0.88 * 2 + 50;
+    const box = el(e, "div", "abs", { left: px((W - size) / 2), top: px(ry), width: px(size), height: px(size) });
+    const ring = ringSVG(box, size, 26, C.flare, "rgba(219,231,247,.12)");
+    const num = el(box, "div", "cond abs", { left: "0", right: "0", top: px(118), textAlign: "center", fontSize: px(190), color: C.ice }, "0%");
+    el(box, "div", "label abs", { left: "0", right: "0", top: px(312), textAlign: "center", fontSize: px(26), color: C.ice, opacity: 0.75 }, "Taste match");
+    const tiles = [["Streak", 12, " days"], ["Ovations", 4, ""]].map(([k, v, unit], i) => {
+      const w = (SAFE_R - X0 - 26) / 2;
+      const tl = el(e, "div", "abs", { left: px(X0 + i * (w + 26)), top: px(ry + size + 50), width: px(w), height: px(220), borderRadius: "28px", background: "rgba(219,231,247,.07)", border: "2px solid rgba(219,231,247,.14)", boxSizing: "border-box", padding: "26px 30px", color: C.ice });
+      el(tl, "div", "label", { fontSize: px(26), opacity: 0.75 }, k);
+      const n = el(tl, "div", "cond", { fontSize: px(124), marginTop: px(14) }, "0");
+      return { tl, n, v, unit };
+    });
+    label(e, "Simulated profile", X0, 1468, 24, { color: C.ice, opacity: 0.55 });
+    return { ring, num, tiles, box };
+  }, (t, g, o) => {
+    const k = eOut(prog(t, 0.2, 1.4));
+    o.ring.setValue(71 * k);
+    o.num.textContent = `${Math.round(71 * k)}%`;
+    set(o.box, { transform: `scale(${lerp(0.9, 1, eOut(prog(t, 0, 0.4)))})`, opacity: clamp(t / 0.15) });
+    o.tiles.forEach((tl, i) => {
+      const kk = eOut(prog(t, 0.35 + i * 0.12, 1.4));
+      tl.n.textContent = `${Math.round(tl.v * kk)}${tl.unit}`;
+      set(tl.tl, { opacity: clamp((t - 0.3 - i * 0.12) / 0.15), transform: `translateY(${(1 - eOut(prog(t, 0.3 + i * 0.12, 0.7 + i * 0.12))) * 60}px)` });
+    });
+  });
+
+  /* SH09 · 18–20 · What kind of critic are you? → THE ??? (the denied ending) */
+  shot("SH09", 18, 20, C.flare, (e) => {
+    const lines = ["WHAT KIND", "OF CRITIC", "ARE YOU?"];
+    const fs = fitSize(lines, "disp", X1 - X0, 140);
+    const head = el(e, "div", "disp abs", { left: px(X0), top: px(286), fontSize: px(fs) });
+    lines.forEach((l) => el(head, "div", "", {}, l));
+    const wy = 286 + fs * 0.88 * 3 + 80, wh = 300;
+    const win = el(e, "div", "abs", { left: px(X0), width: px(SAFE_R - X0), top: px(wy), height: px(wh), overflow: "hidden", borderTop: `4px solid ${C.ink}`, borderBottom: `4px solid ${C.ink}` });
+    const names = ["EXECUTIONER", "HYPE FRIEND", "WILDCARD", "CURATOR", "CONTRARIAN", "EDITOR", "DIPLOMAT"];
+    const seq = [...names, ...names, "???"];
+    const nfs = fitSize(names, "disp", SAFE_R - X0, 150);
+    const reel = el(win, "div", "abs", { left: "0", top: "0", width: "100%" });
+    seq.forEach((n) => {
+      const it = el(reel, "div", "", { height: px(wh), display: "flex", flexDirection: "column", justifyContent: "center" });
+      el(it, "div", "label", { fontSize: px(30), marginBottom: px(10) }, "The");
+      el(it, "div", "disp", { fontSize: px(n === "???" ? 190 : nfs) }, n);
+    });
+    const foot = label(e, "Seven critic types. One is yours.", X0, wy + wh + 40, 26, { opacity: 0 });
+    return { reel, seq, wh, foot, last: reel.lastChild.lastChild };
+  }, (t, g, o) => {
+    const end = (o.seq.length - 1) * o.wh;
+    const k = eOut4(prog(t, 0.0, 1.5));
+    const y = -end * k;
+    const vel = end * 4 * Math.pow(1 - prog(t, 0, 1.5), 3) / 1.5; // px per second
+    set(o.reel, { transform: `translateY(${y}px)`, filter: `blur(${clamp(vel / 2600, 0, 7)}px)` });
+    if (t >= 1.5) {
+      const r = rng(900 + Math.floor(t * FPS));
+      o.last.textContent = t < 1.95 ? "???".replace(/\?/g, () => (r() < 0.35 ? "?" : "?")) : "???";
+    }
+    o.foot.style.opacity = 0.8 * clamp((t - 1.6) / 0.2);
+  });
+
+  /* SH10 · 20–23 · The jury: rate ten fits, blind */
+  shot("SH10", 20, 23, C.ice, (e) => {
+    label(e, "Pre-launch · Blind Jury No. 001", X0, 268, 24, { opacity: 0.7 });
+    const fs = fitSize(["RATE TEN", "FITS, BLIND."], "disp", X1 - X0, 130);
+    const head = el(e, "div", "disp abs", { left: px(X0), top: px(314), fontSize: px(fs) });
+    el(head, "div", "", {}, "RATE TEN");
+    el(head, "div", "", {}, "FITS, BLIND.");
+    const cy = 314 + fs * 0.88 * 2 + 36, cw = 470, ch = 1290 - cy;
+    const cA = card(e, PHOTO("f57"), (W - cw) / 2, cy, cw, ch);
+    const cB = card(e, PHOTO("f25"), (W - cw) / 2, cy, cw, ch);
+    const lockA = el(e, "div", "disp abs", { left: px(330), top: px(cy + ch * 0.42), fontSize: px(64), background: C.ink, color: C.ice, padding: "20px 30px 14px", borderRadius: "999px", zIndex: 8, opacity: 0 }, "LOCKED ✓");
+    const lockB = lockA.cloneNode(true);
+    e.appendChild(lockB);
+    const num = el(e, "div", "cond abs", { left: px(X0), top: px(1306), fontSize: px(124) }, "50");
+    const tier = el(e, "div", "disp abs", { right: px(W - SAFE_R), top: px(1330), fontSize: px(46), color: C.flare }, "");
+    const track = el(e, "div", "abs", { left: px(X0), width: px(SAFE_R - X0), top: px(1468), height: px(12), borderRadius: "6px", background: "rgba(10,18,48,.14)" });
+    const fill = el(track, "div", "abs", { left: "0", top: "0", bottom: "0", borderRadius: "6px", background: C.flare });
+    const knob = el(track, "div", "abs", { top: px(-28), width: px(68), height: px(68), borderRadius: "50%", background: C.ink, border: "6px solid #fff", boxSizing: "border-box", boxShadow: "0 14px 30px -10px rgba(10,18,48,.6)" });
+    const tw = SAFE_R - X0;
+    return { cA, cB, lockA, lockB, num, tier, fill, knob, tw };
+  }, (t, g, o) => {
+    const tierOf = (s) => (s >= 95 ? "ICON" : s >= 90 ? "ELITE" : s >= 85 ? "SHARP" : s >= 80 ? "STRONG" : s >= 70 ? "SOLID" : s >= 60 ? "SHAKY" : s >= 50 ? "QUESTIONABLE" : s >= 40 ? "ROUGH" : "REBUILDING");
+    let v;
+    if (t < 1.5) v = lerp(50, 88, eInOut(prog(t, 0.4, 1.0)));
+    else v = lerp(50, 44, eInOut(prog(t, 1.9, 2.4)));
+    const active = (t >= 0.4 && t < 1.5) || t >= 1.9;
+    o.num.textContent = String(Math.round(v));
+    o.tier.textContent = active ? tierOf(Math.round(v)) : "";
+    const x = (v / 100) * o.tw;
+    set(o.fill, { width: px(x) });
+    set(o.knob, { left: px(x - 34), transform: `scale(${active && t % 1.5 < 1.05 ? 1.12 : 1})` });
+    const ka = spring(t, 160, 19);
+    const outA = eOut(prog(t, 1.5, 1.8));
+    set(o.cA, { transform: `translateX(${(1 - ka) * 700 - outA * 1000}px) rotate(${-outA * 14}deg)`, zIndex: 3 });
+    const kb = spring(t - 1.5, 160, 19);
+    set(o.cB, { transform: `translateX(${(1 - kb) * 900}px)`, opacity: t >= 1.5 ? 1 : 0, zIndex: 2 });
+    const la = spring(t - 1.2, 460, 24);
+    set(o.lockA, { opacity: t >= 1.2 && t < 1.8 ? 1 : 0, transform: `translateX(${-outA * 1000}px) scale(${lerp(1.8, 1, la)}) rotate(${lerp(-14, -6, la)}deg)` });
+    const lb = spring(t - 2.6, 460, 24);
+    set(o.lockB, { opacity: t >= 2.6 ? 1 : 0, transform: `scale(${lerp(1.8, 1, lb)}) rotate(${lerp(14, 5, lb)}deg)` });
+  });
+
+  /* SH11 · 23–24 · The full stop */
+  shot("SH11", 23, 24, C.midnight, (e) => {
+    const l = el(e, "div", "label abs", { left: "0", right: "0", top: px(940), textAlign: "center", fontSize: px(30), color: C.ice, opacity: 0 }, "No names · No faces · Just clothes");
+    return { l };
+  }, (t, g, o) => { o.l.style.opacity = 0.85 * clamp((t - 0.1) / 0.3); });
+
+  /* SH12a–d · 24–28 · Barrage */
+  const slams = [
+    { t0: 24, bg: C.flare, fg: C.ink, lines: ["TEN", "FITS."], id: "f01", cx: 520, rot: 6, tagText: "" },
+    { t0: 25, bg: C.midnight, fg: C.powder, lines: ["BLIND."], id: "f39", cx: 90, rot: -5, tagText: "Score hidden" },
+    { t0: 26, bg: C.powder, fg: C.ink, lines: ["ONE", "VERDICT."], id: "f33", cx: 540, rot: 4, tagText: "" },
+    { t0: 27, bg: C.flare, fg: C.ink, lines: ["YOURS."], id: "f46", cx: 120, rot: -6, tagText: "" },
+  ];
+  slams.forEach((s, i) => {
+    shot(`SH12${"abcd"[i]}`, s.t0, s.t0 + 1, s.bg, (e) => {
+      const c = card(e, PHOTO(s.id), s.cx, 300, 420, 560, { transformOrigin: "50% 50%" });
+      if (s.tagText) el(c, "div", "label abs", { left: "22px", bottom: "22px", fontSize: "26px", background: C.ink, color: C.ice, padding: "12px 18px", borderRadius: "999px" }, s.tagText);
+      const fs = fitSize(s.lines, "disp", SAFE_R - X0, 250);
+      const block = el(e, "div", "disp abs", { left: px(X0), top: px(910), fontSize: px(fs), color: s.fg, transformOrigin: "0% 0%" });
+      s.lines.forEach((l, li) => el(block, "div", "", li === s.lines.length - 1 && i === 3 ? { color: C.ink } : {}, l));
+      return { c, block };
+    }, (t, g, o, e) => {
+      if (s.bg === C.flare) flareBg(e, g);
+      const k = eOut(prog(t, 0, 0.13));
+      set(o.block, { transform: `scale(${lerp(1.25, 1, k)})`, opacity: t > 0 ? 1 : 0 });
+      const punch = t >= 0.5 ? 1 + 0.06 * Math.exp(-(t - 0.5) / 0.1) : 1;
+      set(o.c, { transform: `rotate(${s.rot}deg) scale(${lerp(1.12, 1, eOut(prog(t, 0, 0.2))) * punch})` });
+      e.style.transform = `translateY(${Math.exp(-t / 0.05) * 10}px)`;
+    });
+  });
+
+  /* SH13 · 28–32 · Button (Act 3 move: the wordmark settles) */
+  shot("SH13", 28, 32, C.powder, (e) => {
+    const wm = wordmark(e, 176);
+    const crit = el(e, "div", "disp abs", { left: "0", right: "0", textAlign: "center", top: px(780), fontSize: px(fitSize(["EVERYBODY'S A CRITIC."], "disp", X1 - X0, 70)) }, "EVERYBODY'S A CRITIC.");
+    const cChars = splitLine(crit);
+    const prove = el(e, "div", "disp abs", { left: "0", right: "0", textAlign: "center", top: px(870), fontSize: px(fitSize(["PROVE IT."], "disp", 2 * (SAFE_R - W / 2), 200)) });
+    el(prove, "span", "", {}, "PROVE IT");
+    el(prove, "span", "", { color: C.flare }, ".");
+    const pill = el(e, "div", "wide abs", { left: px(150), right: px(150), top: px(1130), height: px(118), borderRadius: "999px", background: C.ink, color: C.powder, display: "flex", alignItems: "center", justifyContent: "center", fontSize: px(34), letterSpacing: "0.02em", textTransform: "uppercase" }, "Rate 10 fits  →  link in bio");
+    const url = el(e, "div", "label abs", { left: "0", right: "0", textAlign: "center", top: px(1296), fontSize: px(26), letterSpacing: "0.04em", textTransform: "none", opacity: 0 }, "snob-claude-concept.vercel.app/jury");
+    const fine = el(e, "div", "label abs", { left: px(X0), right: px(X0), textAlign: "center", top: px(1366), fontSize: px(22), lineHeight: "1.5", letterSpacing: "0.06em", whiteSpace: "normal", opacity: 0 });
+    fine.innerHTML = "Blind Jury No. 001 · Free · Invite-only launch<br>Scores, players and votes shown are simulated<br>Photos: CC BY 2.0, Unsplash &amp; Pexels<br>contributors via Fashionpedia · credits at /credits";
+    return { wm, cChars, prove, pill, url, fine };
+  }, (t, g, o) => {
+    const k = spring(t, 160, 15);
+    set(o.wm, { left: px((W - o.wm.offsetWidth) / 2), top: px(470), opacity: t > 0 ? 1 : 0, transform: `scale(${lerp(0.9, 1, k)})`, transformOrigin: "50% 50%" });
+    riseChars(o.cChars, t, 0.4, 0.018, 0.5);
+    const pk = spring(t - 0.9, 300, 20);
+    set(o.prove, { opacity: t >= 0.9 ? 1 : 0, transform: `scale(${lerp(1.3, 1, pk)})` });
+    const lk = spring(t - 1.5, 260, 20);
+    set(o.pill, { opacity: t >= 1.5 ? 1 : 0, transform: `translateY(${(1 - lk) * 60}px)` });
+    o.url.style.opacity = 0.85 * clamp((t - 1.75) / 0.2);
+    o.fine.style.opacity = 0.6 * clamp((t - 2.0) / 0.3);
+  });
+}
+
+/* ── grain ───────────────────────────────────────────────────────────── */
+const gctx = document.getElementById("grain").getContext("2d");
+const gimg = gctx.createImageData(540, 960);
+function drawGrain(frame) {
+  const r = rng(7919 * (frame + 1));
+  const d = gimg.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const v = 128 + (r() + r() + r() - 1.5) * 120;
+    d[i] = d[i + 1] = d[i + 2] = v;
+    d[i + 3] = 255;
+  }
+  gctx.putImageData(gimg, 0, 0);
+}
+
+/* ── entry points ────────────────────────────────────────────────────── */
+window.renderFrame = (t) => {
+  for (const s of SHOTS) {
+    const on = t >= s.t0 && t < s.t1;
+    s.e.style.display = on ? "block" : "none";
+    if (on) s.update(t - s.t0, t, s.ctx, s.e);
+  }
+};
+window.TRAILER = { W, H, FPS, DUR };
+window.ready = (async () => {
+  await Promise.all([
+    document.fonts.load('800 100px "Archivo V"'),
+    document.fonts.load('italic 450 100px "Bodoni V"'),
+    document.fonts.load('500 20px "Mono V"'),
+  ]);
+  buildAll();
+  drawGrain(0); // static paper grain: texture without per-frame noise, so encodes stay small and clean on re-upload
+  await Promise.all([...document.images].map((i) => i.decode().catch(() => console.error("image failed", i.src))));
+  const q = new URLSearchParams(location.search);
+  window.renderFrame(parseFloat(q.get("t") || "0"));
+  return true;
+})();
+</script>
+</body>
+</html>

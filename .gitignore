@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local jury data (dev only; production uses private Vercel Blob)
 /.data/
+
+# trailer intermediates (frames, stills, picture-only encode, score wav)
+/marketing/trailer/build/
