@@ -1,10 +1,13 @@
 "use client";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useSnob, type Tab } from "./store";
 import { useUI } from "./ui";
 import { Ring } from "./components/Brand";
-import { Toasts, toast } from "./components/Bits";
+import { Toasts, toast } from "./apple/Controls";
+import { sheetPresence } from "./apple/Sheet";
+import { springs } from "./apple/motion";
+import { SCamera, SJudge, SRanks, SToday, SYou } from "./apple/Symbols";
 import { setSoundEnabled, tap } from "./lib/feedback";
 import { DECK, ROLL } from "./data/world";
 import { registerFit } from "./data/fits";
@@ -17,11 +20,11 @@ import Recap from "./screens/Recap";
 import Onboarding from "./screens/Onboarding";
 import { AppealSheet, FitSheet, H2HSheet, SettingsSheet, ShareSheet, ResultSheet } from "./screens/Sheets";
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: "today", label: "Today" },
-  { id: "ranks", label: "Ranks" },
-  { id: "judge", label: "Judge" },
-  { id: "you", label: "You" },
+const TABS: { id: Tab; label: string; icon: typeof SToday }[] = [
+  { id: "today", label: "Today", icon: SToday },
+  { id: "ranks", label: "Ranks", icon: SRanks },
+  { id: "judge", label: "Judge", icon: SJudge },
+  { id: "you", label: "You", icon: SYou },
 ];
 
 export default function App({ framed }: { framed: boolean }) {
@@ -66,7 +69,8 @@ export default function App({ framed }: { framed: boolean }) {
   const remaining = DECK.length - Object.keys(s.votes).length;
   const go = (t: Tab) => {
     tap();
-    s.set({ tab: t });
+    if (t === s.tab) window.dispatchEvent(new CustomEvent("snob:top", { detail: t }));
+    else s.set({ tab: t });
   };
 
   return (
@@ -74,25 +78,28 @@ export default function App({ framed }: { framed: boolean }) {
       <div className="absolute inset-0 overflow-hidden bg-bg text-ink" id="snob-app" style={{ containerType: "inline-size" }}>
         {framed && <StatusBar dark={s.tab === "judge"} />}
 
-        {/* Screens stay mounted so each keeps its scroll position */}
-        {TABS.map((t) =>
-          visited[t.id] ? (
-            <div
-              key={t.id}
-              className="absolute inset-0 transition-opacity duration-200"
-              style={{ opacity: s.tab === t.id ? 1 : 0, pointerEvents: s.tab === t.id ? "auto" : "none", zIndex: s.tab === t.id ? 1 : 0 }}
-              aria-hidden={s.tab !== t.id}
-              data-theme={t.id === "judge" ? "dark" : undefined}
-            >
-              {t.id === "today" && <Today active={s.tab === "today"} />}
-              {t.id === "ranks" && <Ranks active={s.tab === "ranks"} />}
-              {t.id === "judge" && <Judge active={s.tab === "judge"} />}
-              {t.id === "you" && <You active={s.tab === "you"} />}
-            </div>
-          ) : null,
-        )}
+        <Stage>
+          {/* Screens stay mounted so each keeps its scroll position; tabs switch instantly, as on iOS */}
+          {TABS.map((t) =>
+            visited[t.id] ? (
+              <div
+                key={t.id}
+                className="absolute inset-0"
+                style={{ visibility: s.tab === t.id ? "visible" : "hidden", zIndex: s.tab === t.id ? 1 : 0 }}
+                inert={s.tab !== t.id}
+                aria-hidden={s.tab !== t.id}
+                data-theme={t.id === "judge" ? "dark" : undefined}
+              >
+                {t.id === "today" && <Today active={s.tab === "today"} />}
+                {t.id === "ranks" && <Ranks active={s.tab === "ranks"} />}
+                {t.id === "judge" && <Judge active={s.tab === "judge"} />}
+                {t.id === "you" && <You active={s.tab === "you"} />}
+              </div>
+            ) : null,
+          )}
 
-        <TabBar tab={s.tab} go={go} remaining={remaining} />
+          <TabBar tab={s.tab} go={go} remaining={remaining} />
+        </Stage>
 
         <AnimatePresence>{ui.capture && <Capture key="capture" roll={ROLL} />}</AnimatePresence>
         <AnimatePresence>{ui.recap && <Recap key="recap" />}</AnimatePresence>
@@ -112,6 +119,22 @@ export default function App({ framed }: { framed: boolean }) {
   );
 }
 
+/** The screen behind a sheet steps back and rounds off as the sheet rises (iOS page sheets). */
+function Stage({ children }: { children: React.ReactNode }) {
+  const scale = useTransform(sheetPresence, [0, 1], [1, 0.935]);
+  const y = useTransform(sheetPresence, [0, 1], [0, 10]);
+  const radius = useTransform(sheetPresence, [0, 0.02, 1], [0, 24, 34]);
+  return (
+    <motion.div className="absolute inset-0 overflow-hidden origin-top bg-bg" style={{ scale, y, borderRadius: radius }}>
+      {children}
+    </motion.div>
+  );
+}
+
+/**
+ * Floating glass tab bar (iOS 26): four tabs in one capsule, and today's fit in
+ * its own circle beside it, the one action that is not a place.
+ */
 function TabBar({ tab, go, remaining }: { tab: Tab; go: (t: Tab) => void; remaining: number }) {
   const sub = useSnob((x) => x.submission);
   const ui = useUI();
@@ -124,61 +147,47 @@ function TabBar({ tab, go, remaining }: { tab: Tab; go: (t: Tab) => void; remain
   return (
     <nav
       data-theme={dark ? "dark" : undefined}
-      className="absolute left-0 right-0 bottom-0 z-30 bg-bg/92 backdrop-blur-xl text-ink"
-      style={{ paddingBottom: "var(--sab)", boxShadow: "0 -1px 0 var(--line)" }}
+      className="absolute left-0 right-0 bottom-0 z-30 px-4 flex items-end gap-2.5 pointer-events-none"
+      style={{ paddingBottom: "calc(max(var(--sab), 12px) + 4px)" }}
       aria-label="Primary"
     >
-      <div className="relative h-[62px] grid grid-cols-5 items-center">
-        {[TABS[0], TABS[1]].map((t) => (
-          <TabBtn key={t.id} t={t} active={tab === t.id} onClick={() => go(t.id)} />
-        ))}
-        <div className="flex justify-center">
-          <motion.button
-            whileTap={{ scale: 0.92 }}
-            onClick={ringTap}
-            className="tap relative -mt-7 rounded-full bg-midnight grid place-items-center shadow-[0_10px_30px_-8px_rgb(7_12_31/0.6)]"
-            style={{ width: 66, height: 66, boxShadow: "0 0 0 5px var(--bg), 0 12px 30px -10px rgb(7 12 31 / .6)" }}
-            aria-label={sub ? `Today's score ${sub.score}. Open result` : "Shoot today's fit"}
-          >
-            {sub ? (
-              <Ring size={58} stroke={3.5} value={sub.score} track="rgb(217 228 244 / .14)">
-                <span className="t-cond text-[26px] text-[#eef3fb] leading-none">{sub.score}</span>
-              </Ring>
-            ) : (
-              <ShutterRing />
-            )}
-          </motion.button>
-        </div>
-        {[TABS[2], TABS[3]].map((t) => (
+      <div className="pointer-events-auto flex-1 h-[62px] rounded-full material-regular material-edge p-1 flex items-stretch">
+        {TABS.map((t) => (
           <TabBtn key={t.id} t={t} active={tab === t.id} onClick={() => go(t.id)} badge={t.id === "judge" && remaining > 0 ? remaining : undefined} />
         ))}
       </div>
+      <motion.button
+        onClick={ringTap}
+        whileTap={{ scale: 0.92 }}
+        transition={springs.snappy}
+        className="pointer-events-auto relative shrink-0 w-[62px] h-[62px] rounded-full grid place-items-center tap"
+        style={{ background: sub ? "var(--label)" : "var(--tint)", color: sub ? "var(--bg)" : "var(--on-tint)", boxShadow: "inset 0 0.5px 0 rgb(255 255 255 / .35), var(--mat-shadow)" }}
+        aria-label={sub ? `Today's score ${sub.score}. Open result` : "Shoot today's fit"}
+      >
+        {sub ? (
+          <Ring size={54} stroke={3.5} value={sub.score} track="color-mix(in srgb, currentColor 18%, transparent)" color="var(--tint)">
+            <span className="t-score text-[22px] leading-none">{sub.score}</span>
+          </Ring>
+        ) : (
+          <SCamera size={27} filled style={{ ["--sym-cut" as string]: "var(--tint)" }} />
+        )}
+      </motion.button>
     </nav>
   );
 }
 
-function ShutterRing() {
+function TabBtn({ t, active, onClick, badge }: { t: (typeof TABS)[number]; active: boolean; onClick: () => void; badge?: number }) {
+  const Icon = t.icon;
   return (
-    <div className="relative w-[58px] h-[58px] grid place-items-center">
-      <motion.div
-        className="absolute inset-0 rounded-full"
-        style={{ border: "3.5px solid var(--flare)" }}
-        animate={{ scale: [1, 1.08, 1], opacity: [1, 0.55, 1] }}
-        transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-      />
-      <div className="w-[40px] h-[40px] rounded-full bg-[#eef3fb]" />
-    </div>
-  );
-}
-
-function TabBtn({ t, active, onClick, badge }: { t: { id: Tab; label: string }; active: boolean; onClick: () => void; badge?: number }) {
-  return (
-    <button onClick={onClick} className="tap relative h-full flex flex-col items-center justify-center gap-1.5" aria-current={active ? "page" : undefined}>
-      <span className={`t-wide text-[11.5px] uppercase tracking-[0.08em] transition-colors ${active ? "text-ink" : "text-ink-3"}`}>
-        {t.label}
-        {badge != null && <sup className="t-label text-flare ml-0.5 text-[9px]">{badge}</sup>}
+    <button onClick={onClick} className="tap relative flex-1 flex flex-col items-center justify-center gap-[3px] rounded-full" aria-current={active ? "page" : undefined} aria-label={badge ? `${t.label}, ${badge} left to judge` : t.label}>
+      {active && <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-fill" transition={springs.snappy} />}
+      <span className={`relative transition-colors duration-150 ${active ? "text-tint-text" : "text-label"}`}>
+        <Icon size={24} filled={active} style={{ ["--sym-cut" as string]: "var(--card)" }} />
+        {badge != null && (
+          <span className="absolute -top-1 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-tint text-on-tint t-caption-2 font-bold grid place-items-center">{badge}</span>
+        )}
       </span>
-      <motion.span className="h-[5px] w-[5px] rounded-full" animate={{ backgroundColor: active ? "var(--flare)" : "rgba(0,0,0,0)", scale: active ? 1 : 0.4 }} />
+      <span className={`relative t-caption-2 font-semibold transition-colors duration-150 ${active ? "text-tint-text" : "text-label"}`}>{t.label}</span>
     </button>
   );
 }
