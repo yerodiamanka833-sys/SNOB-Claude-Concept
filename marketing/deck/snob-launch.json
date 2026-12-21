@@ -1,0 +1,3464 @@
+{
+ "spec_version": "0.1",
+ "mode": "deck_deep",
+ "meta": {
+  "title": "Should SNOB launch?",
+  "subtitle": "Stress test of the idea before a public launch",
+  "company_name": "SNOB",
+  "audience": "Founder",
+  "purpose": "Should SNOB launch publicly by mid-2027, and what must be true about demand, retention, safety and revenue first?",
+  "date": "2026-12-21",
+  "language": "en-US",
+  "confidentiality": "Prepared for the founder; market numbers from public sources, SNOB economics are estimates",
+  "theme": "navy",
+  "deck_type": "client_diagnostic"
+ },
+ "storyline": {
+  "governing_thought": "Launch publicly by mid-2027 on one campus, adults-only and led by friend leagues; go national only after gates on verdict speed, habit, safety and brand revenue pass",
+  "exec_summary": [
+   {
+    "id": "1",
+    "text": "Outfit posting is a mass habit, and friends are the trusted judges: leagues must lead",
+    "supports": [
+     "L1",
+     "1a1",
+     "1a2",
+     "1b1",
+     "1b2"
+    ],
+    "sub_points": [
+     {
+      "text": "Young people trust friends ? as much as influencers for style advice",
+      "slide_id": "1b1"
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "text": "Novelty fades, but competition among friends lasts, and one campus can supply fast verdicts",
+    "supports": [
+     "L2",
+     "2a1",
+     "2b1",
+     "2c1"
+    ],
+    "sub_points": [
+     {
+      "text": "Verdicts within 10 minutes need about 300 daily posters on one campus",
+      "slide_id": "2c1"
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "text": "Clothes-only verdicts are cheap to police; the real risks are rating people and age checks",
+    "supports": [
+     "L3",
+     "3a1",
+     "3b1",
+     "3c1"
+    ],
+    "sub_points": [
+     {
+      "text": "Texas, Utah and Louisiana already require app age checks; California follows in January 2027",
+      "slide_id": "3c1"
+     }
+    ]
+   },
+   {
+    "id": "4",
+    "text": "Outfit apps died on revenue and platforms copy fast; SNOB's defence is jury data and leagues",
+    "supports": [
+     "L4",
+     "4a1",
+     "4b1"
+    ],
+    "sub_points": []
+   },
+   {
+    "id": "5",
+    "text": "Shop links cap near ? a user a year; brand-paid verdicts are the revenue line to test",
+    "supports": [
+     "L5",
+     "5a1",
+     "5b1"
+    ],
+    "sub_points": [
+     {
+      "text": "Brands invested ? in LTK creators in a year, so budgets for fashion content exist",
+      "slide_id": "5a1"
+     }
+    ]
+   },
+   {
+    "id": "6",
+    "text": "Launch on one campus in spring 2027 and go national only after four gates pass",
+    "supports": [
+     "L6",
+     "6a",
+     "6b"
+    ],
+    "sub_points": [
+     {
+      "text": "Gates: verdict speed, league habit, report handling and one paying brand",
+      "slide_id": "6a"
+     }
+    ]
+   }
+  ],
+  "next_steps": [
+   {
+    "action": "Ship 18+ sign-up with store age signals, the collar-down photo guide, and report and block",
+    "owner": "Founder",
+    "timing": "Jan–Feb 2027"
+   },
+   {
+    "action": "Pick the first campus and recruit ten founding leagues",
+    "owner": "Founder",
+    "timing": "Feb 2027"
+   },
+   {
+    "action": "Sign one brand for a paid blind jury panel",
+    "owner": "Founder",
+    "timing": "Feb–Apr 2027"
+   },
+   {
+    "action": "Run the campus beta and review the four gates",
+    "owner": "Founder",
+    "timing": "Mar–Apr 2027"
+   },
+   {
+    "action": "Make the go, fix or pivot call",
+    "owner": "Founder",
+    "timing": "May 2027"
+   }
+  ]
+ },
+ "decision_audit": {
+  "constraints": [
+   {
+    "item": "Free tools and a small budget",
+    "reflected": true,
+    "effect": "only Vercel Pro is added, once SNOB earns anything",
+    "slide_ids": [
+     "5b1",
+     "6b"
+    ]
+   },
+   {
+    "item": "Criticism only about clothes, never bodies",
+    "reflected": true,
+    "effect": "slider-only verdicts, collar-down photos, no comment box",
+    "slide_ids": [
+     "3b1"
+    ]
+   },
+   {
+    "item": "Age checks required even for 18+ apps in four states",
+    "reflected": true,
+    "effect": "store age signals built before the beta",
+    "slide_ids": [
+     "3c1",
+     "L6"
+    ]
+   },
+   {
+    "item": "App-store ban on rating real people",
+    "reflected": true,
+    "effect": "the prompt and photos are about the outfit only",
+    "slide_ids": [
+     "3b1"
+    ]
+   }
+  ],
+  "alternatives": [
+   {
+    "option": "Sell blind jury verdicts to brands instead of launching a consumer app",
+    "verdict": "combined",
+    "why": "brands need a jury, and the consumer app is what supplies it; a paid brand panel becomes the money gate",
+    "triage": "body",
+    "slide_ids": [
+     "5a1",
+     "6a"
+    ]
+   },
+   {
+    "option": "Launch nationally by mid-2027",
+    "verdict": "rejected",
+    "why": "verdicts in minutes need a dense network, and growth cannot be bought at today's install costs",
+    "triage": "body",
+    "slide_ids": [
+     "2c1",
+     "5b1"
+    ]
+   },
+   {
+    "option": "Run SNOB as a feature or bot inside an existing platform",
+    "verdict": "rejected",
+    "why": "it gives up the jury data and leagues, the only defence against copies",
+    "triage": "body",
+    "slide_ids": [
+     "4b1"
+    ]
+   },
+   {
+    "option": "Friend leagues only, no stranger jury",
+    "verdict": "combined",
+    "why": "leagues lead, but the blind jury gives the verdict and the hook",
+    "triage": "body",
+    "slide_ids": [
+     "1b1"
+    ]
+   }
+  ],
+  "failure_threshold": {
+   "driver": "ballots in the peak hour",
+   "threshold": "below 60 ballots in the busiest hour, the median verdict takes longer than 10 minutes at 10 votes",
+   "range": "daily posters needed: 100 low, 300 base, 1,600 high",
+   "triage": "body",
+   "slide_ids": [
+    "2c1",
+    "b3"
+   ]
+  },
+  "consistency": {
+   "headline": "Launch publicly by mid-2027 on one campus ... go national only after gates pass",
+   "holds": true,
+   "fix": ""
+  },
+  "cases": {
+   "base": "about 300 daily posters on one campus give 10-minute verdicts",
+   "stress": "at 20 votes, half the posts and a flat day, about 1,600 posters are needed: show an early verdict at fewer votes and add a second campus",
+   "holds_in_stress": true,
+   "slide_ids": [
+    "2c1",
+    "6a"
+   ]
+  },
+  "gates": [
+   {
+    "metric": "minutes from upload to verdict at peak",
+    "threshold": "more than 10",
+    "when": "weekly in the beta",
+    "response": "early verdict at fewer votes and delay opening; never fake jurors",
+    "slide_ids": [
+     "6a"
+    ]
+   },
+   {
+    "metric": "league members' DAU/MAU",
+    "threshold": "below 40%; below 25% is a fix",
+    "when": "end of the beta",
+    "response": "fix leagues before adding campuses",
+    "slide_ids": [
+     "6a"
+    ]
+   },
+   {
+    "metric": "hours to act on a report",
+    "threshold": "more than 24",
+    "when": "every report",
+    "response": "pause uploads until the queue clears",
+    "slide_ids": [
+     "6a"
+    ]
+   },
+   {
+    "metric": "brands paying for a jury panel",
+    "threshold": "0 paying brands by the end of the beta",
+    "when": "end of the beta",
+    "response": "rethink revenue before any national launch",
+    "slide_ids": [
+     "6a"
+    ]
+   }
+  ]
+ },
+ "problem": {
+  "statement": "Should SNOB launch publicly by mid-2027, and what must be true about demand, retention, safety and revenue first?",
+  "decision_maker": "The founder: go, fix or pivot",
+  "success_criteria": [
+   "A go, fix or pivot call with its conditions",
+   "Each critical risk has a test and a threshold",
+   "Runs on free tools and a small budget"
+  ],
+  "deadline": "Before the public-launch decision, Q1 2027",
+  "accuracy": "Order of magnitude (±25%)",
+  "out_of_scope": [
+   "Fundraising terms",
+   "Company and legal setup",
+   "Native-app build plan",
+   "Launches outside the US"
+  ],
+  "one_day_answer": {
+   "situation": "Posting outfits is a mass habit online, and SNOB has a working Blind Jury pre-launch built on free tools",
+   "complication": "Young people trust friends over strangers, novelty apps fade within months, stores ban rating people, and outfit apps died for lack of revenue",
+   "resolution": "Launch on one campus by mid-2027, adults-only and led by friend leagues, and go national only after gates on speed, habit, safety and money pass"
+  }
+ },
+ "issue_tree": [
+  {
+   "id": "n1",
+   "code": "1",
+   "label": "Demand",
+   "hypothesis": "Enough young adults want an outside verdict on their outfits to support a dedicated app"
+  },
+  {
+   "id": "n1a",
+   "code": "1a",
+   "parent": "n1",
+   "hypothesis": "\"Rate my fit\" is already a mass habit on TikTok, Instagram and Reddit",
+   "priority": {
+    "importance": "high",
+    "influence": "medium"
+   },
+   "workplan": {
+    "analysis": "Size of outfit communities and posts; platform use",
+    "exhibit": "kpi-big-numbers; bar-ranking",
+    "sources": [
+     "Pew",
+     "Reddit",
+     "TikTok",
+     "Pacsun Youth Report"
+    ],
+    "knock_out": true
+   },
+   "finding": {
+    "verdict": "revised",
+    "note": "Outfit posting is mass; asking strangers for a score is visible but not measured"
+   }
+  },
+  {
+   "id": "n1b",
+   "code": "1b",
+   "parent": "n1",
+   "hypothesis": "They want honest verdicts but avoid asking in public, so a blind, faceless jury is the draw",
+   "priority": {
+    "importance": "high",
+    "influence": "high"
+   },
+   "workplan": {
+    "analysis": "Who young people trust for style advice; how sharing is changing",
+    "exhibit": "survey-bars; quote-interview",
+    "sources": [
+     "Pacsun Youth Report",
+     "Pew",
+     "NPR"
+    ],
+    "knock_out": true
+   },
+   "finding": {
+    "verdict": "refuted",
+    "note": "Trust sits with friends; the league is the draw and the blind jury the hook"
+   }
+  },
+  {
+   "id": "n2",
+   "code": "2",
+   "label": "Habit",
+   "hypothesis": "A fit verdict can become a weekly habit, not a one-week novelty"
+  },
+  {
+   "id": "n2a",
+   "code": "2a",
+   "parent": "n2",
+   "hypothesis": "Social apps built on one gimmick usually spike and fade within a year",
+   "priority": {
+    "importance": "high",
+    "influence": "medium"
+   },
+   "workplan": {
+    "analysis": "Users after the peak for BeReal, tbh, Gas",
+    "exhibit": "column chart; sidebar",
+    "sources": [
+     "TechCrunch",
+     "Voodoo"
+    ],
+    "knock_out": true
+   },
+   "finding": {
+    "verdict": "confirmed",
+    "note": "BeReal kept 81% of US users after nine months; tbh and Gas closed within a year of being bought"
+   }
+  },
+  {
+   "id": "n2b",
+   "code": "2b",
+   "parent": "n2",
+   "hypothesis": "Friend leagues and streaks bring people back in a way strangers' scores alone don't",
+   "priority": {
+    "importance": "high",
+    "influence": "high"
+   },
+   "workplan": {
+    "analysis": "Effect of competition, support and collaboration in a randomised trial; streaks at scale",
+    "exhibit": "bar-ranking",
+    "sources": [
+     "JAMA Internal Medicine trial",
+     "Duolingo annual report"
+    ]
+   },
+   "finding": {
+    "verdict": "revised",
+    "note": "True for competition among friends, not friendship alone"
+   }
+  },
+  {
+   "id": "n2c",
+   "code": "2c",
+   "parent": "n2",
+   "hypothesis": "The jury can return a verdict within minutes on launch day without a big user base",
+   "priority": {
+    "importance": "high",
+    "influence": "high"
+   },
+   "workplan": {
+    "analysis": "Daily posters needed for a 10-minute verdict",
+    "exhibit": "calculation-bridge; estimate-model",
+    "sources": [
+     "SNOB repo",
+     "Checkpoint 4"
+    ],
+    "knock_out": true
+   },
+   "finding": {
+    "verdict": "revised",
+    "note": "Needs about 300 daily posters on one campus and required voting"
+   }
+  },
+  {
+   "id": "n3",
+   "code": "3",
+   "label": "Safety",
+   "hypothesis": "Every verdict can stay about clothes, not bodies, as SNOB grows"
+  },
+  {
+   "id": "n3a",
+   "code": "3a",
+   "parent": "n3",
+   "hypothesis": "Apps where strangers rate or message people anonymously keep ending in harm, bans or shutdown",
+   "priority": {
+    "importance": "high",
+    "influence": "medium"
+   },
+   "workplan": {
+    "analysis": "Actions against anonymous apps",
+    "exhibit": "timeline-roadmap",
+    "sources": [
+     "FTC",
+     "Apple",
+     "press"
+    ],
+    "knock_out": true
+   },
+   "finding": {
+    "verdict": "confirmed",
+    "note": "Cases turned on minors, deception or paid unmasking"
+   }
+  },
+  {
+   "id": "n3b",
+   "code": "3b",
+   "parent": "n3",
+   "hypothesis": "Neck-down photos, garment-only prompts and automated moderation keep the risk manageable at low cost",
+   "priority": {
+    "importance": "high",
+    "influence": "high"
+   },
+   "workplan": {
+    "analysis": "Harms, design controls and tool prices",
+    "exhibit": "comparison-table",
+    "sources": [
+     "Google Cloud",
+     "AWS",
+     "Apple"
+    ]
+   },
+   "finding": {
+    "verdict": "revised",
+    "note": "Checks cost about $1 per 1,000 images; the binding risk is the store's ban on rating people"
+   }
+  },
+  {
+   "id": "n3c",
+   "code": "3c",
+   "parent": "n3",
+   "hypothesis": "Allowing 16–17s brings legal duties SNOB can't meet yet, so launch is 18+",
+   "priority": {
+    "importance": "high",
+    "influence": "high"
+   },
+   "workplan": {
+    "analysis": "Age-check duties by state",
+    "exhibit": "comparison-table",
+    "sources": [
+     "Apple",
+     "Google"
+    ]
+   },
+   "finding": {
+    "verdict": "revised",
+    "note": "18+ is right but age signals are still required in four states"
+   }
+  },
+  {
+   "id": "n4",
+   "code": "4",
+   "label": "Position",
+   "hypothesis": "SNOB can own outfit verdicts and keep that space when big platforms notice"
+  },
+  {
+   "id": "n4a",
+   "code": "4a",
+   "parent": "n4",
+   "hypothesis": "Fashion social apps have a long graveyard; survivors are utilities or giant platforms",
+   "priority": {
+    "importance": "high",
+    "influence": "medium"
+   },
+   "workplan": {
+    "analysis": "Outfit apps since 2009 and their outcomes",
+    "exhibit": "landscape",
+    "sources": [
+     "Company releases",
+     "press"
+    ]
+   },
+   "finding": {
+    "verdict": "confirmed",
+    "note": "They died on revenue, not use"
+   }
+  },
+  {
+   "id": "n4b",
+   "code": "4b",
+   "parent": "n4",
+   "hypothesis": "Big platforms copy winning formats fast, so the moat must be jury data and leagues, not the mechanic",
+   "priority": {
+    "importance": "medium",
+    "influence": "high"
+   },
+   "workplan": {
+    "analysis": "Copies of breakout formats and what followed",
+    "exhibit": "timeline-roadmap",
+    "sources": [
+     "Snap",
+     "press"
+    ]
+   },
+   "finding": {
+    "verdict": "confirmed",
+    "note": "Copies come within months now, but capped rather than killed the originals"
+   }
+  },
+  {
+   "id": "n5",
+   "code": "5",
+   "label": "Money",
+   "hypothesis": "SNOB can earn without breaking its blind, clothes-only promise"
+  },
+  {
+   "id": "n5a",
+   "code": "5a",
+   "parent": "n5",
+   "hypothesis": "Shop-the-fit links and brand-sponsored leagues fit better than ads or a paywall",
+   "priority": {
+    "importance": "high",
+    "influence": "high"
+   },
+   "workplan": {
+    "analysis": "Revenue models by fit and revenue per user",
+    "exhibit": "matrix-2x2",
+    "sources": [
+     "Amazon",
+     "filings",
+     "LTK"
+    ]
+   },
+   "finding": {
+    "verdict": "revised",
+    "note": "Shop links fit but cap near $20 a user a year; brand-paid verdicts are the line to test"
+   }
+  },
+  {
+   "id": "n5b",
+   "code": "5b",
+   "parent": "n5",
+   "hypothesis": "A traction bar investors would back is reachable through shared verdicts rather than paid installs",
+   "priority": {
+    "importance": "high",
+    "influence": "medium"
+   },
+   "workplan": {
+    "analysis": "Cost per install compared with revenue per user",
+    "exhibit": "kpi-big-numbers",
+    "sources": [
+     "Adjust",
+     "a16z",
+     "Vercel"
+    ]
+   },
+   "finding": {
+    "verdict": "revised",
+    "note": "Organic growth is required: a paid install costs more than a year of revenue per user"
+   }
+  },
+  {
+   "id": "nx1",
+   "label": "Fashion spend",
+   "hypothesis": "Young people spend enough on clothes to make outfit verdicts commercially valuable",
+   "priority": {
+    "importance": "medium",
+    "influence": "low"
+   },
+   "cut_reason": "Context only: SNOB cannot move it; used to size shop links"
+  },
+  {
+   "id": "nx2",
+   "label": "AI judges",
+   "hypothesis": "An AI rater could replace the human jury",
+   "cut_reason": "Few young people trust AI for fashion advice"
+  },
+  {
+   "id": "nx3",
+   "label": "Native-app cost",
+   "hypothesis": "Building native iOS and Android apps is affordable before launch",
+   "cut_reason": "Out of scope (checkpoint 1)"
+  },
+  {
+   "id": "nx4",
+   "label": "International launch",
+   "hypothesis": "Launching in the UK or EU at the same time would speed growth",
+   "cut_reason": "Out of scope (checkpoint 1)"
+  }
+ ],
+ "sections": [
+  {
+   "id": "1",
+   "title": "Young adults want verdicts from friends first",
+   "tracker_label": "Demand",
+   "exec_item_id": "1",
+   "tree_node": "n1",
+   "lead_slide": "L1",
+   "question": "Do enough young adults want an outside verdict on their outfits, and why would they come to SNOB for it?"
+  },
+  {
+   "id": "2",
+   "title": "Competition among friends makes it a habit",
+   "tracker_label": "Habit",
+   "exec_item_id": "2",
+   "tree_node": "n2",
+   "lead_slide": "L2",
+   "question": "Can a fit verdict become a weekly habit rather than a one-week novelty?"
+  },
+  {
+   "id": "3",
+   "title": "SNOB rates garments, not people",
+   "tracker_label": "Safety",
+   "exec_item_id": "3",
+   "tree_node": "n3",
+   "lead_slide": "L3",
+   "question": "Can every verdict stay about clothes, not bodies, as SNOB grows?"
+  },
+  {
+   "id": "4",
+   "title": "Data and leagues hold the space",
+   "tracker_label": "Position",
+   "exec_item_id": "4",
+   "tree_node": "n4",
+   "lead_slide": "L4",
+   "question": "Can SNOB keep outfit verdicts once big platforms notice?"
+  },
+  {
+   "id": "5",
+   "title": "Brands paying for verdicts is the revenue test",
+   "tracker_label": "Money",
+   "exec_item_id": "5",
+   "tree_node": "n5",
+   "lead_slide": "L5",
+   "question": "How can SNOB earn without breaking its blind, clothes-only promise?"
+  },
+  {
+   "id": "6",
+   "title": "Campus first, national after the gates",
+   "tracker_label": "Launch plan",
+   "exec_item_id": "6",
+   "lead_slide": "L6",
+   "question": "What has to be true before a public launch, and how do we test it by mid-2027?"
+  }
+ ],
+ "slides": [
+  {
+   "id": "c",
+   "role": "cover",
+   "status": "filled"
+  },
+  {
+   "id": "q",
+   "role": "problem_statement",
+   "status": "filled"
+  },
+  {
+   "id": "es",
+   "role": "exec_summary",
+   "status": "filled",
+   "archetype": "exec-summary",
+   "message_type": "navigation"
+  },
+  {
+   "id": "d1",
+   "role": "agenda_tracker",
+   "section_id": "1",
+   "status": "filled",
+   "archetype": "agenda-tracker",
+   "message_type": "navigation"
+  },
+  {
+   "id": "L1",
+   "role": "content",
+   "section_id": "1",
+   "status": "drafted",
+   "lead_message": {
+    "text": "Outfit demand is real but runs through friends, which puts the league first and the blind jury second"
+   },
+   "message_type": "argument",
+   "archetype": "numbered-levers",
+   "unit_line": "**Status of each condition**, latest data",
+   "body": {
+    "kind": "levers",
+    "headers": [
+     "Finding",
+     "Evidence"
+    ],
+    "items": [
+     {
+      "code": "1a",
+      "text": "Posting outfits is a mass daily habit on the apps young people already use; asking strangers for a score is not measured anywhere",
+      "point": {
+       "placeholder": true,
+       "label": "US teens who use TikTok at least daily"
+      },
+      "metric": "of US teens use TikTok every day"
+     },
+     {
+      "code": "1b",
+      "text": "Young people trust friends far more than strangers, influencers or AI to judge their style",
+      "point": {
+       "placeholder": true,
+       "label": "Young Americans who trust friends most for style advice"
+      },
+      "metric": "of young Americans trust friends most for style advice"
+     }
+    ]
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-L1-0",
+     "description": "US teens who use TikTok at least daily: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-L1-1",
+     "description": "Young Americans who trust friends most for style advice: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "1a1",
+   "role": "content",
+   "section_id": "1",
+   "status": "drafted",
+   "lead_message": {
+    "text": "Outfit posting is already a mass habit, one SNOB can borrow rather than invent"
+   },
+   "message_type": "item",
+   "archetype": "kpi-big-numbers",
+   "unit_line": "**Size of outfit-posting activity**, latest available",
+   "body": {
+    "kind": "kpi",
+    "items": [
+     {
+      "point": {
+       "placeholder": true,
+       "label": "US teens who use TikTok at least daily"
+      },
+      "caption": "of US teens use TikTok every day",
+      "relation": "Instagram: ? daily",
+      "drivers": [
+       "Where fit checks and get-ready videos live",
+       "Daily, not occasional, use",
+       "Teens 13–17; adults 18–29 are similar"
+      ]
+     },
+     {
+      "point": {
+       "placeholder": true,
+       "label": "TikTok posts tagged #OOTD"
+      },
+      "caption": "TikTok posts tagged #OOTD",
+      "relation": "Global, all time",
+      "drivers": [
+       "Outfit of the day is its own format",
+       "Posts invite reactions, not scores",
+       "Counter shown on TikTok's tag page"
+      ]
+     },
+     {
+      "point": {
+       "placeholder": true,
+       "label": "Members of r/Outfits"
+      },
+      "caption": "members of r/Outfits, a forum for posting full outfits",
+      "relation": "Reddit, late 2024",
+      "drivers": [
+       "Strangers comment on whole looks",
+       "Members, not active users",
+       "Advice forums are larger still"
+      ]
+     }
+    ]
+   },
+   "tree_node": "n1a",
+   "so_what": "No survey yet measures how often young adults ask strangers to score an outfit",
+   "so_what_style": "bar",
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-1a1-0",
+     "description": "US teens who use TikTok at least daily: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-1a1-1",
+     "description": "TikTok posts tagged #OOTD: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-1a1-2",
+     "description": "Members of r/Outfits: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "1a2",
+   "role": "content",
+   "section_id": "1",
+   "status": "drafted",
+   "lead_message": {
+    "text": "SNOB's verdict cards must travel on TikTok and Instagram, where young people get outfit ideas",
+    "highlights": [
+     "TikTok",
+     "Instagram"
+    ]
+   },
+   "message_type": "item",
+   "archetype": "bar-ranking",
+   "unit_line": "**Sources of fashion inspiration**, % of US 11–24-year-olds naming each, June 2026, more than one answer allowed",
+   "body": {
+    "kind": "chart",
+    "chart_type": "bar",
+    "categories": [
+     "TikTok",
+     "Instagram",
+     "Pinterest",
+     "YouTube"
+    ],
+    "series": [
+     {
+      "name": "Named as a source of fashion inspiration",
+      "points": [
+       {
+        "placeholder": true,
+        "label": "Young Americans naming TikTok a source of fashion inspiration"
+       },
+       {
+        "placeholder": true,
+        "label": "Young Americans naming Instagram a source of fashion inspiration"
+       },
+       {
+        "placeholder": true,
+        "label": "Young Americans naming Pinterest a source of fashion inspiration"
+       },
+       {
+        "placeholder": true,
+        "label": "Young Americans naming YouTube a source of fashion inspiration"
+       }
+      ]
+     }
+    ],
+    "sort": "desc",
+    "highlight": [
+     "TikTok",
+     "Instagram"
+    ],
+    "value_format": "0%"
+   },
+   "tree_node": "n1a",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "kind": "bullets",
+     "header": "Distribution, not discovery, is SNOB's job on these apps",
+     "bullets": [
+      "**TikTok and Instagram:** where outfit ideas start, so a verdict card must look native there",
+      "**Pinterest:** saving looks for later, closer to a wardrobe tool than a game",
+      "**Shareable verdicts:** the jury already makes a story card, the cheapest growth channel SNOB has"
+     ],
+     "implication": "Every verdict should end in a card built for a TikTok or Instagram story"
+    }
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-1a2-0",
+     "description": "Young Americans naming TikTok a source of fashion inspiration: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-1a2-1",
+     "description": "Young Americans naming Instagram a source of fashion inspiration: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-1a2-2",
+     "description": "Young Americans naming Pinterest a source of fashion inspiration: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-1a2-3",
+     "description": "Young Americans naming YouTube a source of fashion inspiration: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "1b1",
+   "role": "content",
+   "section_id": "1",
+   "status": "drafted",
+   "lead_message": {
+    "text": "Friends are the trusted judges of style: young people trust them ? as much as influencers",
+    "highlights": [
+     "Friends"
+    ],
+    "numbers": [
+     {
+      "text": "?"
+     }
+    ]
+   },
+   "message_type": "frequency",
+   "archetype": "survey-bars",
+   "unit_line": "**Most trusted source of fashion and style advice**, % of US 11–24-year-olds, June 2026",
+   "body": {
+    "kind": "chart",
+    "chart_type": "survey_bar",
+    "categories": [
+     "Friends",
+     "Family",
+     "Influencers they follow"
+    ],
+    "series": [
+     {
+      "name": "Most trusted source for style advice",
+      "points": [
+       {
+        "placeholder": true,
+        "label": "Young Americans who trust friends most for style advice"
+       },
+       {
+        "placeholder": true,
+        "label": "Young Americans who trust family most for style advice"
+       },
+       {
+        "placeholder": true,
+        "label": "Young Americans who trust influencers they follow most for style advice"
+       }
+      ]
+     }
+    ],
+    "sort": "desc",
+    "highlight": [
+     "Friends"
+    ],
+    "value_format": "0%"
+   },
+   "tree_node": "n1b",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "kind": "big_number",
+     "big_number": {
+      "placeholder": true,
+      "label": "Trust in friends compared with influencers for style advice"
+     },
+     "caption": "trust in friends compared with influencers for style advice",
+     "bullets": [
+      "**Strangers rank lower still:** a blind jury starts with less trust than an influencer, so its verdict needs friends around it",
+      "**AI is no substitute:** only ? trust AI for fashion advice",
+      "**Some fear is real:** ? of teens feel pressure to post content that will be popular, which a blind jury relieves"
+     ],
+     "header": "The league is the draw; the jury is the hook"
+    }
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-1b1-0",
+     "description": "Young Americans who trust friends most for style advice: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-1b1-1",
+     "description": "Young Americans who trust family most for style advice: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-1b1-2",
+     "description": "Young Americans who trust influencers they follow most for style advice: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-1b1-3",
+     "description": "Trust in friends compared with influencers for style advice: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "1b2",
+   "role": "content",
+   "section_id": "1",
+   "status": "filled",
+   "lead_message": {
+    "text": "Young people are moving their sharing from public feeds into small trusted circles, where friend leagues live"
+   },
+   "message_type": "item",
+   "archetype": "quote-interview",
+   "unit_line": "**What platform owners say about how young people share**, 2023–2026",
+   "body": {
+    "kind": "text",
+    "style": "quotes",
+    "quotes": [
+     {
+      "header": "Sharing has moved to messages",
+      "text": "If you look at how teens spend their time on Instagram, **they spend more time in DMs than they do in stories**, and they spend more time in stories than they do in feed.",
+      "speaker": "Adam Mosseri, head of Instagram, as reported by NPR, April 2024",
+      "source_id": "npr",
+      "emphasis": true
+     },
+     {
+      "header": "Trust is shrinking to a close circle",
+      "text": "Gen Z and Gen Alpha are **retreating toward a smaller, more trusted circle of family, friends, and unfiltered connection.**",
+      "speaker": "Pacsun Youth Report 2026, press release",
+      "source_id": "pacsun"
+     },
+     {
+      "header": "Anonymous fun spreads fast",
+      "text": "Its tremendous success shows the opportunity that exists in **creating a playful yet meaningful place for young people.**",
+      "speaker": "Discord, on buying the anonymous compliments app Gas, January 2023",
+      "source_id": "cnbcgas"
+     }
+    ]
+   },
+   "tree_node": "n1b",
+   "so_what": "A league of friends matches where sharing is going; an open feed of strangers fights it",
+   "so_what_style": "line"
+  },
+  {
+   "id": "d2",
+   "role": "agenda_tracker",
+   "section_id": "2",
+   "status": "filled",
+   "archetype": "agenda-tracker",
+   "message_type": "navigation"
+  },
+  {
+   "id": "L2",
+   "role": "content",
+   "section_id": "2",
+   "status": "drafted",
+   "lead_message": {
+    "text": "A verdict becomes a habit only through competition among friends and verdicts that arrive in minutes"
+   },
+   "message_type": "argument",
+   "archetype": "numbered-levers",
+   "unit_line": "**Status of each condition**, latest data",
+   "body": {
+    "kind": "levers",
+    "headers": [
+     "Finding",
+     "Evidence"
+    ],
+    "items": [
+     {
+      "code": "2a",
+      "text": "Breakout social apps lose most of their users within months of the peak",
+      "point": {
+       "placeholder": true,
+       "label": "BeReal US monthly users left nine months after the peak"
+      },
+      "metric": "of BeReal's US monthly users left nine months after the peak"
+     },
+     {
+      "code": "2b",
+      "text": "Competition among friends is the one mechanic shown to keep people coming back after rewards stop",
+      "point": {
+       "placeholder": true,
+       "label": "Extra daily steps from competition after the trial's rewards ended"
+      },
+      "metric": "extra daily steps competition still added after a trial's rewards ended"
+     },
+     {
+      "code": "2c",
+      "text": "Verdicts within minutes need a few hundred daily posters, which one campus can supply",
+      "point": {
+       "data_ref": "ballot"
+      },
+      "metric": "looks every poster rates before posting, so the jury supplies itself"
+     }
+    ]
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-L2-0",
+     "description": "BeReal US monthly users left nine months after the peak: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-L2-1",
+     "description": "Extra daily steps from competition after the trial's rewards ended: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "2a1",
+   "role": "content",
+   "section_id": "2",
+   "status": "drafted",
+   "lead_message": {
+    "text": "BeReal lost a fifth of its US users within nine months, and other novelty apps closed outright"
+   },
+   "message_type": "time-series",
+   "archetype": "bar-ranking",
+   "unit_line": "**BeReal US monthly active users**, millions, iOS and Android, Similarweb estimates",
+   "body": {
+    "kind": "chart",
+    "chart_type": "column",
+    "categories": [
+     "Nov 2022 (peak)",
+     "Aug 2023"
+    ],
+    "series": [
+     {
+      "name": "BeReal US monthly active users",
+      "points": [
+       {
+        "placeholder": true,
+        "label": "BeReal US monthly active users, Nov 2022 (Similarweb estimate)"
+       },
+       {
+        "placeholder": true,
+        "label": "BeReal US monthly active users, Aug 2023 (Similarweb estimate)"
+       }
+      ]
+     }
+    ]
+   },
+   "tree_node": "n2a",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "kind": "big_number",
+     "big_number": {
+      "placeholder": true,
+      "label": "BeReal US monthly users left nine months after the peak"
+     },
+     "caption": "of BeReal's US monthly users left nine months after the peak",
+     "bullets": [
+      "**tbh:** ? daily users in nine weeks, then shut by Facebook within a year of buying it",
+      "**Gas:** topped the App Store in 2022, shut by Discord within a year of buying it",
+      "**Against the trend:** BeReal kept a daily core and was sold in 2024, so a fade can stop if a habit forms"
+     ],
+     "header": "Spike and fade is the base rate SNOB must beat"
+    }
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-2a1-0",
+     "description": "BeReal US monthly active users, Nov 2022 (Similarweb estimate): re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-2a1-1",
+     "description": "BeReal US monthly active users, Aug 2023 (Similarweb estimate): re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-2a1-2",
+     "description": "BeReal US monthly users left nine months after the peak: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "2b1",
+   "role": "content",
+   "section_id": "2",
+   "status": "drafted",
+   "lead_message": {
+    "text": "Only competition kept people active after rewards ended, which puts league standings at SNOB's core",
+    "highlights": [
+     "Competition"
+    ]
+   },
+   "message_type": "item",
+   "archetype": "bar-ranking",
+   "unit_line": "**Extra daily steps compared with the control group**, steps a day, 24-week randomised trial, US adults",
+   "body": {
+    "kind": "chart",
+    "chart_type": "bar",
+    "categories": [
+     "Competition",
+     "Support",
+     "Collaboration"
+    ],
+    "series": [
+     {
+      "name": "Extra daily steps compared with control, 24 weeks",
+      "points": [
+       {
+        "placeholder": true,
+        "label": "Extra daily steps from competition compared with control, 24 weeks"
+       },
+       {
+        "placeholder": true,
+        "label": "Extra daily steps from support compared with control, 24 weeks"
+       },
+       {
+        "placeholder": true,
+        "label": "Extra daily steps from collaboration compared with control, 24 weeks"
+       }
+      ]
+     }
+    ],
+    "sort": "desc",
+    "highlight": [
+     "Competition"
+    ],
+    "value_format": "#,##0"
+   },
+   "tree_node": "n2b",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "kind": "big_number",
+     "big_number": {
+      "placeholder": true,
+      "label": "Share of competition's extra steps still there after rewards ended"
+     },
+     "caption": "of competition's extra steps were still there after rewards ended",
+     "bullets": [
+      "**Only competition persisted:** it still added ? steps a day; support and collaboration faded once rewards stopped",
+      "**At scale:** ? Duolingo users are on a streak of 7 days or more, with friend leagues and streaks",
+      "**For SNOB:** league standings should be the reason to post, not a side feature"
+     ],
+     "header": "Friends competing beat friends supporting"
+    }
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-2b1-0",
+     "description": "Extra daily steps from competition compared with control, 24 weeks: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-2b1-1",
+     "description": "Extra daily steps from support compared with control, 24 weeks: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-2b1-2",
+     "description": "Extra daily steps from collaboration compared with control, 24 weeks: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-2b1-3",
+     "description": "Share of competition's extra steps still there after rewards ended: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "2c1",
+   "role": "content",
+   "section_id": "2",
+   "status": "filled",
+   "lead_message": {
+    "text": "Verdicts within 10 minutes need about 300 daily posters, a number one campus can supply",
+    "numbers": [
+     {
+      "text": "300",
+      "data_ref": "dap"
+     }
+    ]
+   },
+   "message_type": "component",
+   "archetype": "calculation-bridge",
+   "unit_line": "**Daily active posters needed at launch**, people, team estimate",
+   "body": {
+    "kind": "equation",
+    "terms": [
+     {
+      "point": {
+       "data_ref": "bph"
+      },
+      "caption": "ballots in the peak hour: each fit needs 10 votes, one per later ballot, within 10 minutes"
+     },
+     {
+      "op": "÷",
+      "point": {
+       "data_ref": "peak"
+      },
+      "caption": "of a day's posts land in the busiest hour (assumption)"
+     },
+     {
+      "op": "÷",
+      "point": {
+       "data_ref": "ppd"
+      },
+      "caption": "fit posted per poster per day (assumption)"
+     },
+     {
+      "op": "=",
+      "point": {
+       "data_ref": "dap"
+      },
+      "caption": "daily active posters for a verdict within 10 minutes"
+     }
+    ],
+    "assumptions_header": "The estimate rests on four assumptions",
+    "assumptions": [
+     "Every poster rates a ballot of ten looks first, as the Blind Jury already requires, so the jury supplies itself",
+     "Votes go to the oldest open fits first, so each later ballot adds one vote to a waiting fit",
+     "No fake or paid jurors: seeding with fake votes would break the blind, honest promise",
+     "Most people never contribute in open communities (? never do), so voting must stay required"
+    ]
+   },
+   "tree_node": "n2c"
+  },
+  {
+   "id": "d3",
+   "role": "agenda_tracker",
+   "section_id": "3",
+   "status": "filled",
+   "archetype": "agenda-tracker",
+   "message_type": "navigation"
+  },
+  {
+   "id": "L3",
+   "role": "content",
+   "section_id": "3",
+   "status": "drafted",
+   "lead_message": {
+    "text": "Clothes-only verdicts can stay safe and cheap if SNOB rates garments, not people, and checks ages"
+   },
+   "message_type": "argument",
+   "archetype": "numbered-levers",
+   "unit_line": "**Status of each condition**, latest data",
+   "body": {
+    "kind": "levers",
+    "headers": [
+     "Finding",
+     "Evidence"
+    ],
+    "items": [
+     {
+      "code": "3a",
+      "text": "Apps that let strangers judge people anonymously drew regulators, lawsuits and store bans",
+      "point": {
+       "placeholder": true,
+       "label": "NGL settlement with the FTC and Los Angeles District Attorney"
+      },
+      "metric": "NGL paid to settle with the FTC, plus a ban on users under 18"
+     },
+     {
+      "code": "3b",
+      "text": "Automated photo checks are cheap, but only design keeps verdicts off bodies",
+      "point": {
+       "data_ref": "aws"
+      },
+      "metric": "per 1,000 images for automated photo moderation"
+     },
+     {
+      "code": "3c",
+      "text": "Adults-only is right, yet three states already require age checks, even for 18+ apps",
+      "point": {
+       "data_ref": "apl150"
+      },
+      "metric": "apps Apple blocked for safety issues in a year: review is strict"
+     }
+    ]
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-L3-0",
+     "description": "NGL settlement with the FTC and Los Angeles District Attorney: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "3a1",
+   "role": "content",
+   "section_id": "3",
+   "status": "filled",
+   "lead_message": {
+    "text": "Apps that let strangers judge people anonymously ended in store removals, lawsuits or regulator action"
+   },
+   "message_type": "time-series",
+   "archetype": "timeline-roadmap",
+   "unit_line": "**Actions against anonymous rating and messaging apps**, 2014–2026",
+   "body": {
+    "kind": "timeline",
+    "periods": [
+     "2014",
+     "2016",
+     "2018",
+     "2020",
+     "2022",
+     "2024",
+     "2026"
+    ],
+    "rows": [
+     {
+      "label": "Pulled from stores",
+      "bars": [
+       {
+        "start": "2014",
+        "end": "2014",
+        "label": "After School: threats"
+       },
+       {
+        "start": "2018",
+        "end": "2018",
+        "label": "Sarahah: bullying petition"
+       }
+      ]
+     },
+     {
+      "label": "Lawsuits",
+      "bars": [
+       {
+        "start": "2020",
+        "end": "2020",
+        "label": "YOLO, LMK suspended by Snap, 2021"
+       }
+      ]
+     },
+     {
+      "label": "Regulators",
+      "bars": [
+       {
+        "start": "2024",
+        "end": "2024",
+        "label": "FTC v. NGL: fine and ban on minors",
+        "emphasis": true
+       }
+      ]
+     },
+     {
+      "label": "Store rules",
+      "bars": [
+       {
+        "start": "2026",
+        "end": "2026",
+        "label": "Apple bans hot-or-not voting",
+        "emphasis": true
+       }
+      ]
+     }
+    ],
+    "milestones": [
+     {
+      "at": "2024",
+      "label": "Regulators act"
+     }
+    ]
+   },
+   "tree_node": "n3a",
+   "so_what": "Each case turned on minors, deception or paid unmasking: the three things SNOB rules out by design",
+   "so_what_style": "line"
+  },
+  {
+   "id": "3b1",
+   "role": "content",
+   "section_id": "3",
+   "status": "filled",
+   "lead_message": {
+    "text": "Automated checks cost about $1 per thousand photos, but only design keeps verdicts off bodies",
+    "numbers": [
+     {
+      "text": "$1",
+      "data_ref": "aws"
+     }
+    ]
+   },
+   "message_type": "item",
+   "archetype": "comparison-table",
+   "unit_line": "**Main harms and how SNOB handles each**, list prices December 2026",
+   "body": {
+    "kind": "table",
+    "table_type": "comparison",
+    "columns": [
+     "SNOB's design control",
+     "Automated check and price"
+    ],
+    "rows": [
+     {
+      "label": "Nudity or explicit photos",
+      "cells": [
+       {
+        "text": "Collar-down photo guide; every jury photo is framed from the collar down"
+       },
+       {
+        "point": {
+         "data_ref": "aws"
+        }
+       }
+      ],
+      "note": "AWS, per thousand images"
+     },
+     {
+      "label": "Comments about bodies",
+      "cells": [
+       {
+        "text": "No comment box: the verdict is a slider on the outfit"
+       },
+       {
+        "text": "Nothing to scan"
+       }
+      ],
+      "note": "Designed out"
+     },
+     {
+      "label": "Rating people, not clothes",
+      "highlight": true,
+      "cells": [
+       {
+        "text": "Prompt asks if the outfit works; faces never shown"
+       },
+       {
+        "text": "Apple bans hot-or-not voting on real people"
+       }
+      ],
+      "note": "Binding risk"
+     },
+     {
+      "label": "Harassment",
+      "cells": [
+       {
+        "text": "Blind jury: no names, no messages between jurors"
+       },
+       {
+        "text": "Report, block and contact, as Apple requires"
+       }
+      ],
+      "note": "Required by stores"
+     },
+     {
+      "label": "Explicit images at scale",
+      "cells": [
+       {
+        "text": "Second check above the first million images"
+       },
+       {
+        "point": {
+         "data_ref": "gv"
+        }
+       }
+      ],
+      "note": "Google, per thousand"
+     }
+    ]
+   },
+   "tree_node": "n3b",
+   "callout": {
+    "target": "Rating people, not clothes",
+    "header": "The store rule is the real test",
+    "detail": "SNOB must show reviewers it rates garments, not people"
+   }
+  },
+  {
+   "id": "3c1",
+   "role": "content",
+   "section_id": "3",
+   "status": "filled",
+   "lead_message": {
+    "text": "Adults-only holds, but three states already require app age checks and California joins in 2027"
+   },
+   "message_type": "item",
+   "archetype": "comparison-table",
+   "unit_line": "**US age-check duties that apply to SNOB**, as described by Apple and Google, December 2026",
+   "body": {
+    "kind": "table",
+    "table_type": "comparison",
+    "columns": [
+     "In force",
+     "What it means for an 18+ SNOB"
+    ],
+    "rows": [
+     {
+      "label": "Texas app-store law",
+      "highlight": true,
+      "cells": [
+       {
+        "text": "June 4, 2026"
+       },
+       {
+        "text": "Read the store's age signal; parents consent for minors' downloads"
+       }
+      ]
+     },
+     {
+      "label": "Utah app-store law",
+      "cells": [
+       {
+        "text": "May 6, 2026"
+       },
+       {
+        "text": "Age category shared through Apple's Declared Age Range"
+       }
+      ]
+     },
+     {
+      "label": "Louisiana app-store law",
+      "cells": [
+       {
+        "text": "July 1, 2026"
+       },
+       {
+        "text": "Same as Utah"
+       }
+      ]
+     },
+     {
+      "label": "California",
+      "cells": [
+       {
+        "text": "January 2027"
+       },
+       {
+        "text": "Google Play returns an age range on a mandatory basis"
+       }
+      ]
+     },
+     {
+      "label": "Apple's own rule",
+      "cells": [
+       {
+        "text": "Now"
+       },
+       {
+        "text": "18+ apps must still check age where the law requires it"
+       }
+      ]
+     }
+    ]
+   },
+   "tree_node": "n3c",
+   "so_what": "An 18+ launch avoids parental consent and child-privacy duties, but not the age-signal work",
+   "so_what_style": "bar"
+  },
+  {
+   "id": "d4",
+   "role": "agenda_tracker",
+   "section_id": "4",
+   "status": "filled",
+   "archetype": "agenda-tracker",
+   "message_type": "navigation"
+  },
+  {
+   "id": "L4",
+   "role": "content",
+   "section_id": "4",
+   "status": "drafted",
+   "lead_message": {
+    "text": "The space is open because outfit apps died for lack of revenue, and only data and leagues will hold it"
+   },
+   "message_type": "argument",
+   "archetype": "numbered-levers",
+   "unit_line": "**Status of each condition**, latest data",
+   "body": {
+    "kind": "levers",
+    "headers": [
+     "Finding",
+     "Evidence"
+    ],
+    "items": [
+     {
+      "code": "4a",
+      "text": "Outfit-rating apps closed for lack of revenue; the survivors sell things or are giant platforms",
+      "point": {
+       "placeholder": true,
+       "label": "Pinterest global monthly active users"
+      },
+      "metric": "monthly users of Pinterest, the fashion-discovery giant that survived"
+     },
+     {
+      "code": "4b",
+      "text": "Platforms copy breakout formats fast, yet the copies capped rather than killed the originals",
+      "point": {
+       "placeholder": true,
+       "label": "Snapchat daily active users"
+      },
+      "metric": "Snapchat daily users today, a decade after Instagram copied Stories"
+     }
+    ]
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-L4-0",
+     "description": "Pinterest global monthly active users: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-L4-1",
+     "description": "Snapchat daily active users: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "4a1",
+   "role": "content",
+   "section_id": "4",
+   "status": "filled",
+   "lead_message": {
+    "text": "Outfit-rating apps keep closing for lack of revenue; the survivors sell things or are giant platforms"
+   },
+   "message_type": "item",
+   "archetype": "landscape",
+   "unit_line": "**Fashion and outfit apps since 2009**, by model; marked = closed or sold",
+   "body": {
+    "kind": "landscape",
+    "segments": [
+     {
+      "label": "Outfit rating",
+      "items": [
+       "Fashism",
+       "Go Try It On",
+       "Pose",
+       "Polyvore",
+       "Lookbook.nu"
+      ],
+      "note": "All closed or sold"
+     },
+     {
+      "label": "Rating apps",
+      "items": [
+       "SLYDE",
+       "AuraRate",
+       "AI outfit raters"
+      ],
+      "note": "Small, no leader"
+     },
+     {
+      "label": "Wardrobe apps",
+      "items": [
+       "Whering",
+       "Acloset",
+       "Indyx"
+      ],
+      "note": "Organize, then style"
+     },
+     {
+      "label": "Resale, creators",
+      "items": [
+       "Depop",
+       "Vinted",
+       "LTK"
+      ],
+      "note": "Earn on each sale"
+     },
+     {
+      "label": "Giant platforms",
+      "items": [
+       "Pinterest",
+       "Instagram",
+       "TikTok"
+      ],
+      "note": "Free, ad-funded"
+     },
+     {
+      "label": "Friend leagues",
+      "items": [
+       "SNOB"
+      ],
+      "note": "Empty until now"
+     }
+    ],
+    "marked": [
+     "Fashism",
+     "Go Try It On",
+     "Pose",
+     "Polyvore",
+     "Lookbook.nu"
+    ],
+    "marked_label": "Closed or sold",
+    "us": "SNOB"
+   },
+   "tree_node": "n4a",
+   "layout": {
+    "variant": "full"
+   },
+   "so_what": "They died on revenue, not on use, and even Depop's price fell ? after 2021: SNOB needs revenue before scale",
+   "so_what_style": "line"
+  },
+  {
+   "id": "4b1",
+   "role": "content",
+   "section_id": "4",
+   "status": "filled",
+   "lead_message": {
+    "text": "Platforms copy breakout formats within months, but copies capped the originals instead of killing them"
+   },
+   "message_type": "time-series",
+   "archetype": "timeline-roadmap",
+   "unit_line": "**Copies of breakout social formats and what followed**, 2013–2026",
+   "body": {
+    "kind": "timeline",
+    "periods": [
+     "2013",
+     "2016",
+     "2017",
+     "2020",
+     "2022",
+     "2023",
+     "2026"
+    ],
+    "rows": [
+     {
+      "label": "Original",
+      "bars": [
+       {
+        "start": "2013",
+        "end": "2013",
+        "label": "Snapchat Stories"
+       },
+       {
+        "start": "2022",
+        "end": "2022",
+        "label": "BeReal goes viral"
+       }
+      ]
+     },
+     {
+      "label": "Big-platform copy",
+      "bars": [
+       {
+        "start": "2016",
+        "end": "2016",
+        "label": "Instagram Stories",
+        "emphasis": true
+       },
+       {
+        "start": "2022",
+        "end": "2022",
+        "label": "TikTok Now, Instagram Dual",
+        "emphasis": true
+       }
+      ]
+     },
+     {
+      "label": "Outcome",
+      "bars": [
+       {
+        "start": "2017",
+        "end": "2017",
+        "label": "Copy passes Snapchat"
+       },
+       {
+        "start": "2023",
+        "end": "2023",
+        "label": "TikTok Now closed"
+       },
+       {
+        "start": "2026",
+        "end": "2026",
+        "label": "Snapchat still growing"
+       }
+      ]
+     }
+    ]
+   },
+   "tree_node": "n4b",
+   "so_what": "The copy came three years after Stories but within months of BeReal; Snapchat still has ? daily users",
+   "so_what_style": "line"
+  },
+  {
+   "id": "d5",
+   "role": "agenda_tracker",
+   "section_id": "5",
+   "status": "filled",
+   "archetype": "agenda-tracker",
+   "message_type": "navigation"
+  },
+  {
+   "id": "L5",
+   "role": "content",
+   "section_id": "5",
+   "status": "drafted",
+   "lead_message": {
+    "text": "Shop links fit the promise but stay small: brands paying for blind verdicts is the revenue to prove"
+   },
+   "message_type": "argument",
+   "archetype": "numbered-levers",
+   "unit_line": "**Status of each condition**, latest data",
+   "body": {
+    "kind": "levers",
+    "headers": [
+     "Finding",
+     "Evidence"
+    ],
+    "items": [
+     {
+      "code": "5a",
+      "text": "Shop links fit the clothes-only promise but are small; ads need scale; selling the reveal breaks the promise",
+      "point": {
+       "placeholder": true,
+       "label": "Amazon Associates commission on apparel (US)"
+      },
+      "metric": "Amazon commission on apparel, the benchmark for shop links"
+     },
+     {
+      "code": "5b",
+      "text": "Growth has to be organic: a paid install costs more than a user earns SNOB in a year",
+      "point": {
+       "placeholder": true,
+       "label": "Average cost per paid install, North American e-commerce apps"
+      },
+      "metric": "per paid install, North American e-commerce apps"
+     }
+    ]
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-L5-0",
+     "description": "Amazon Associates commission on apparel (US): re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-L5-1",
+     "description": "Average cost per paid install, North American e-commerce apps: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "5a1",
+   "role": "content",
+   "section_id": "5",
+   "status": "drafted",
+   "lead_message": {
+    "text": "Brand-paid verdicts and shop links fit the blind promise; ads need scale and paid reveals break it",
+    "highlights": [
+     "Brand-paid verdicts"
+    ]
+   },
+   "message_type": "correlation",
+   "archetype": "matrix-2x2",
+   "unit_line": "**Revenue models for SNOB**, team assessment of fit and revenue per user",
+   "body": {
+    "kind": "matrix",
+    "x_axis": {
+     "label": "Fit with the blind promise",
+     "low": "Breaks it",
+     "high": "Fits it"
+    },
+    "y_axis": {
+     "label": "Revenue per user",
+     "low": "Small",
+     "high": "Large"
+    },
+    "quadrant_labels": [
+     "Avoid",
+     "Test first",
+     "Not worth it",
+     "Keep, but small"
+    ],
+    "focus_quadrant": "top-right",
+    "items": [
+     {
+      "label": "Brand-paid verdicts",
+      "x": 0.85,
+      "y": 0.7,
+      "size": 1.0
+     },
+     {
+      "label": "Shop-the-fit links",
+      "x": 0.8,
+      "y": 0.3,
+      "size": 0.6
+     },
+     {
+      "label": "Subscription",
+      "x": 0.7,
+      "y": 0.15,
+      "size": 0.4
+     },
+     {
+      "label": "Ads",
+      "x": 0.42,
+      "y": 0.55,
+      "size": 0.7
+     },
+     {
+      "label": "Paid reveal of jurors",
+      "x": 0.1,
+      "y": 0.84,
+      "size": 0.6
+     }
+    ]
+   },
+   "tree_node": "n5a",
+   "layout": {
+    "variant": "takeaway_sidebar",
+    "sidebar": {
+     "kind": "reasons",
+     "header": "Why brand-paid verdicts go first",
+     "reasons": [
+      {
+       "header": "Brands already pay for fashion content",
+       "detail": "Brands invested this in LTK creators in the past year",
+       "point": {
+        "placeholder": true,
+        "label": "Brand investment in LTK creators in the past year"
+       }
+      },
+      {
+       "header": "Shop links pay a thin cut",
+       "detail": "Amazon's commission on apparel, the rate a shop link earns on each sale",
+       "point": {
+        "placeholder": true,
+        "label": "Amazon Associates commission on apparel (US)"
+       }
+      },
+      {
+       "header": "Paid reveals are proven but off-limits",
+       "detail": "Gas users spent this on hints of who sent compliments",
+       "point": {
+        "placeholder": true,
+        "label": "Gas users' spending on paid features hinting who sent a compliment"
+       }
+      }
+     ]
+    }
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-5a1-0",
+     "description": "Brand investment in LTK creators in the past year: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-5a1-1",
+     "description": "Amazon Associates commission on apparel (US): re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-5a1-2",
+     "description": "Gas users' spending on paid features hinting who sent a compliment: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "5b1",
+   "role": "content",
+   "section_id": "5",
+   "status": "drafted",
+   "lead_message": {
+    "text": "Growth has to be organic: one paid install costs ? what a user earns SNOB in a year",
+    "numbers": [
+     {
+      "text": "?"
+     }
+    ]
+   },
+   "message_type": "item",
+   "archetype": "kpi-big-numbers",
+   "unit_line": "**Cost of growth compared with revenue per user**, latest prices; revenue per user is a team estimate",
+   "body": {
+    "kind": "kpi",
+    "items": [
+     {
+      "point": {
+       "placeholder": true,
+       "label": "Average cost per paid install, North American e-commerce apps"
+      },
+      "caption": "average cost per paid install, North American e-commerce apps",
+      "relation": "No social-app figure published",
+      "drivers": [
+       "Buying users does not pay back",
+       "Friends inviting friends must do it"
+      ]
+     },
+     {
+      "point": {
+       "placeholder": true,
+       "label": "Expected shop-link revenue per user per year"
+      },
+      "caption": "shop-link revenue per user a year, team estimate",
+      "relation": "At one purchase in twenty",
+      "drivers": [
+       "Teen clothing spend sets the ceiling",
+       "Capture is an assumption"
+      ]
+     },
+     {
+      "point": {
+       "data_ref": "vpro"
+      },
+      "caption": "a month for Vercel Pro once SNOB earns anything",
+      "relation": "Free plan is non-commercial",
+      "drivers": [
+       "Hosting is not the constraint",
+       "Photo checks cost cents"
+      ]
+     }
+    ]
+   },
+   "tree_node": "n5b",
+   "basis": {
+    "header": "How the gap is built",
+    "terms": [
+     {
+      "point": {
+       "placeholder": true,
+       "label": "Average cost per paid install, North American e-commerce apps"
+      },
+      "caption": "per paid install"
+     },
+     {
+      "op": "÷",
+      "point": {
+       "placeholder": true,
+       "label": "Expected shop-link revenue per user per year"
+      },
+      "caption": "shop-link revenue per user a year"
+     },
+     {
+      "op": "=",
+      "point": {
+       "placeholder": true,
+       "label": "Paid install cost compared with first-year shop-link revenue per user"
+      },
+      "caption": "install cost compared with a year of revenue"
+     }
+    ]
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-5b1-0",
+     "description": "Average cost per paid install, North American e-commerce apps: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-5b1-1",
+     "description": "Expected shop-link revenue per user per year: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-5b1-2",
+     "description": "Paid install cost compared with first-year shop-link revenue per user: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "d6",
+   "role": "agenda_tracker",
+   "section_id": "6",
+   "status": "filled",
+   "archetype": "agenda-tracker",
+   "message_type": "navigation"
+  },
+  {
+   "id": "L6",
+   "role": "content",
+   "section_id": "6",
+   "status": "filled",
+   "lead_message": {
+    "text": "Three gated steps take SNOB from the Blind Jury to a public campus launch by mid-2027"
+   },
+   "message_type": "structure",
+   "archetype": "process-flow",
+   "unit_line": "**Launch phases**, January to June 2027",
+   "body": {
+    "kind": "process",
+    "steps": [
+     {
+      "header": "Prepare, Jan–Feb 2027",
+      "detail": [
+       "18+ sign-up reading store age signals",
+       "Collar-down photo guide and checks",
+       "Report, block and contact in the app",
+       "Jury threshold set at 10 votes"
+      ],
+      "footer": "Exit: safety basics live"
+     },
+     {
+      "header": "Campus beta, Mar–Apr 2027",
+      "detail": [
+       "One campus, invited league by league",
+       "Rate ten looks before posting",
+       "Verdict cards shared to TikTok and Instagram",
+       "One brand-paid jury panel"
+      ],
+      "emphasis": true,
+      "footer": "Gates: speed, habit, safety, money"
+     },
+     {
+      "header": "Public on campus, May–Jun 2027",
+      "detail": [
+       "Open sign-up on the first campus",
+       "Add campuses only while gates hold",
+       "Weekly gate review",
+       "National plan written, not launched"
+      ],
+      "footer": "National launch only after gates hold"
+     }
+    ]
+   },
+   "layout": {
+    "variant": "full"
+   },
+   "callout": {
+    "target": "Campus beta, Mar–Apr 2027",
+    "header": "Decision point",
+    "detail": "Go, fix or pivot on the four gates"
+   }
+  },
+  {
+   "id": "6a",
+   "role": "content",
+   "section_id": "6",
+   "status": "drafted",
+   "lead_message": {
+    "text": "Four gates decide go, fix or pivot, each with a threshold taken from the research"
+   },
+   "message_type": "item",
+   "archetype": "comparison-table",
+   "unit_line": "**Go, fix or pivot gates** for the campus beta, spring 2027",
+   "body": {
+    "kind": "table",
+    "table_type": "comparison",
+    "columns": [
+     "Threshold",
+     "Checked",
+     "If missed"
+    ],
+    "verdict_header": "Where the bar comes from",
+    "rows": [
+     {
+      "label": "Speed: minutes to a verdict at peak",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "tgt"
+        }
+       },
+       {
+        "text": "Weekly in the beta"
+       },
+       {
+        "text": "Early verdict at fewer votes; delay opening; never fake jurors"
+       }
+      ],
+      "note": "Cold-start estimate (2c)"
+     },
+     {
+      "label": "Habit: league members' DAU/MAU",
+      "highlight": true,
+      "cells": [
+       {
+        "point": {
+         "placeholder": true,
+         "label": "DAU/MAU a16z rates 'good' for an early social app"
+        }
+       },
+       {
+        "text": "End of the beta"
+       },
+       {
+        "text": "Below the 'OK' bar: fix leagues before adding campuses"
+       }
+      ],
+      "note": "Investor benchmark for social apps"
+     },
+     {
+      "label": "Safety: hours to act on a report",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "rep24"
+        }
+       },
+       {
+        "text": "Every report"
+       },
+       {
+        "text": "Pause uploads until the queue clears"
+       }
+      ],
+      "note": "Apple asks for timely action"
+     },
+     {
+      "label": "Money: brands paying for a jury panel",
+      "cells": [
+       {
+        "text": "At least one"
+       },
+       {
+        "text": "End of the beta"
+       },
+       {
+        "text": "Rethink revenue before any national launch"
+       }
+      ],
+      "note": "Revenue test (5a)"
+     }
+    ]
+   },
+   "layout": {
+    "variant": "full"
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-6a-0",
+     "description": "DAU/MAU a16z rates 'good' for an early social app: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "6b",
+   "role": "content",
+   "section_id": "6",
+   "status": "filled",
+   "lead_message": {
+    "text": "The path to a public campus launch fits in six months on free tools and one paid plan"
+   },
+   "message_type": "time-series",
+   "archetype": "timeline-roadmap",
+   "unit_line": "**Roadmap to a public campus launch**, January to June 2027",
+   "body": {
+    "kind": "timeline",
+    "periods": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ],
+    "rows": [
+     {
+      "label": "Safety and age checks",
+      "bars": [
+       {
+        "start": "Jan",
+        "end": "Feb",
+        "label": "18+ sign-up, photo guide, report and block"
+       }
+      ]
+     },
+     {
+      "label": "Jury and leagues",
+      "bars": [
+       {
+        "start": "Jan",
+        "end": "Feb",
+        "label": "10-vote threshold, verdict cards"
+       }
+      ]
+     },
+     {
+      "label": "Campus beta",
+      "bars": [
+       {
+        "start": "Mar",
+        "end": "Apr",
+        "label": "One campus, league invites",
+        "emphasis": true
+       }
+      ]
+     },
+     {
+      "label": "Brand panel",
+      "bars": [
+       {
+        "start": "Feb",
+        "end": "Apr",
+        "label": "Sign and run one paid panel"
+       }
+      ]
+     },
+     {
+      "label": "Public on campus",
+      "bars": [
+       {
+        "start": "May",
+        "end": "Jun",
+        "label": "Open sign-up; add campuses if gates hold"
+       }
+      ]
+     }
+    ],
+    "milestones": [
+     {
+      "at": "Apr",
+      "label": "Gate review"
+     },
+     {
+      "at": "May",
+      "label": "Go, fix or pivot"
+     }
+    ]
+   },
+   "so_what": "The only new cost is Vercel Pro once SNOB starts earning",
+   "so_what_style": "line"
+  },
+  {
+   "id": "app",
+   "role": "appendix_divider",
+   "status": "filled"
+  },
+  {
+   "id": "bx",
+   "role": "backup",
+   "section_id": "6",
+   "status": "filled",
+   "lead_message": {
+    "prefix": "BACKUP:",
+    "text": "Four branches were left out on purpose: two by agreement and two the evidence does not support"
+   },
+   "message_type": "item",
+   "archetype": "comparison-table",
+   "tree_node": [
+    "nx1",
+    "nx2",
+    "nx3",
+    "nx4"
+   ],
+   "unit_line": "**Branches of the issue tree not pursued**",
+   "body": {
+    "kind": "table",
+    "table_type": "definition",
+    "columns": [
+     "Hypothesis",
+     "Why it is not in the deck"
+    ],
+    "rows": [
+     {
+      "label": "Fashion spend",
+      "cells": [
+       {
+        "text": "Young people spend enough on clothes to make verdicts valuable"
+       },
+       {
+        "text": "Context SNOB cannot move; used only to size shop links (5a)"
+       }
+      ]
+     },
+     {
+      "label": "AI judges",
+      "cells": [
+       {
+        "text": "An AI rater could replace the human jury"
+       },
+       {
+        "text": "Only ? of young Americans trust AI for fashion advice (1b)"
+       }
+      ]
+     },
+     {
+      "label": "Native apps",
+      "cells": [
+       {
+        "text": "Build iOS and Android apps before launch"
+       },
+       {
+        "text": "Out of scope at the brief; age and safety rules still noted (3)"
+       }
+      ]
+     },
+     {
+      "label": "Outside the US",
+      "cells": [
+       {
+        "text": "Launch in the UK or EU at the same time"
+       },
+       {
+        "text": "Out of scope at the brief"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b1",
+   "role": "backup",
+   "section_id": "6",
+   "status": "filled",
+   "backup_of": "L1",
+   "lead_message": {
+    "prefix": "BACKUP:",
+    "text": "Every number is graded by source type and whether it was re-checked on its page"
+   },
+   "message_type": "item",
+   "archetype": "definition-table",
+   "unit_line": "**Source tiers and confidence grades**, as used in this document",
+   "body": {
+    "kind": "table",
+    "table_type": "definition",
+    "columns": [
+     "What it means"
+    ],
+    "rows": [
+     {
+      "label": "Tier T1 / T2",
+      "cells": [
+       {
+        "text": "Filings, regulators, peer-reviewed papers, company pages about themselves / research firms and industry bodies"
+       }
+      ]
+     },
+     {
+      "label": "Tier T3",
+      "cells": [
+       {
+        "text": "News reporting another source's number; used for past events and where the original was not public"
+       }
+      ]
+     },
+     {
+      "label": "Grade A",
+      "cells": [
+       {
+        "text": "T1 or T2, re-checked on the page, and a second source for headline numbers"
+       }
+      ]
+     },
+     {
+      "label": "Grade B",
+      "cells": [
+       {
+        "text": "The excerpt matches its source, but not yet re-checked or only one source"
+       }
+      ]
+     },
+     {
+      "label": "Grade C",
+      "cells": [
+       {
+        "text": "T3, or the page could not be re-checked; footnoted on the slide"
+       }
+      ]
+     },
+     {
+      "label": "Grade E",
+      "cells": [
+       {
+        "text": "Team estimate built from sourced inputs and stated assumptions"
+       }
+      ]
+     },
+     {
+      "label": "?",
+      "cells": [
+       {
+        "text": "Not yet re-checked on its page; the number is held back until it is"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "role": "backup",
+   "section_id": "6",
+   "status": "filled",
+   "backup_of": "2c1",
+   "lead_message": {
+    "prefix": "BACKUP:",
+    "text": "The cold-start estimate rests on four inputs, each with its basis and range"
+   },
+   "message_type": "item",
+   "archetype": "data-table",
+   "unit_line": "**Inputs to the daily-posters estimate**",
+   "body": {
+    "kind": "table",
+    "table_type": "comparison",
+    "columns": [
+     "Value",
+     "Basis",
+     "Range"
+    ],
+    "rows": [
+     {
+      "label": "Votes per verdict",
+      "highlight": true,
+      "cells": [
+       {
+        "point": {
+         "data_ref": "v"
+        }
+       },
+       {
+        "text": "Chosen at checkpoint 4; the lowest usable reliability tier"
+       },
+       {
+        "text": "Early verdict to standard"
+       }
+      ]
+     },
+     {
+      "label": "Minutes to a verdict",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "tgt"
+        }
+       },
+       {
+        "text": "Target set in this document"
+       },
+       {
+        "text": "Fixed"
+       }
+      ]
+     },
+     {
+      "label": "Peak-hour share of posts",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "peak"
+        }
+       },
+       {
+        "text": "Assumption: outfit posts bunch before school or work"
+       },
+       {
+        "text": "Spread out to sharp peak"
+       }
+      ]
+     },
+     {
+      "label": "Posts per poster a day",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "ppd"
+        }
+       },
+       {
+        "text": "Assumption: one outfit a day"
+       },
+       {
+        "text": "Every other day to daily"
+       }
+      ]
+     },
+     {
+      "label": "Looks per ballot",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "ballot"
+        }
+       },
+       {
+        "text": "Blind Jury code: a ballot must rate all ten"
+       },
+       {
+        "text": "Fixed"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b3",
+   "role": "backup",
+   "section_id": "6",
+   "status": "filled",
+   "backup_of": "2c1",
+   "lead_message": {
+    "prefix": "BACKUP:",
+    "text": "Votes per verdict and the peak-hour share move the cold-start estimate most"
+   },
+   "message_type": "component",
+   "archetype": "estimate-model",
+   "unit_line": "**Daily active posters needed for 10-minute verdicts**, people, team estimate; each driver moved alone across its range",
+   "body": {
+    "kind": "model",
+    "drivers": [
+     {
+      "point": {
+       "data_ref": "v"
+      },
+      "label": "Votes per verdict",
+      "basis": "checkpoint 4"
+     },
+     {
+      "point": {
+       "data_ref": "peak"
+      },
+      "label": "Peak-hour share of posts",
+      "basis": "assumption"
+     },
+     {
+      "point": {
+       "data_ref": "ppd"
+      },
+      "label": "Posts per poster a day",
+      "basis": "assumption"
+     }
+    ],
+    "result": {
+     "point": {
+      "data_ref": "dap"
+     },
+     "label": "Daily active posters",
+     "formula": "votes ÷ 10 minutes × 60 ÷ (peak share × posts a day)"
+    },
+    "sensitivity_header": "Daily active posters at each driver's low and high"
+   }
+  },
+  {
+   "id": "b4",
+   "role": "backup",
+   "section_id": "6",
+   "status": "filled",
+   "backup_of": "4a1",
+   "lead_message": {
+    "prefix": "BACKUP:",
+    "text": "Outfit and anonymous apps since 2009, with what happened to each"
+   },
+   "message_type": "item",
+   "archetype": "data-table",
+   "unit_line": "**Apps reviewed for sections 2 to 4**, as reported by the companies and the press",
+   "body": {
+    "kind": "table",
+    "table_type": "comparison",
+    "columns": [
+     "What it did",
+     "What happened",
+     "Why"
+    ],
+    "rows": [
+     {
+      "label": "Fashism",
+      "highlight": true,
+      "cells": [
+       {
+        "text": "Strangers voted on outfit photos"
+       },
+       {
+        "text": "Closed, 2013"
+       },
+       {
+        "text": "Revenue never covered costs"
+       }
+      ]
+     },
+     {
+      "label": "Go Try It On",
+      "cells": [
+       {
+        "text": "Community opinions on outfits"
+       },
+       {
+        "text": "Bought by Rent the Runway, 2013"
+       },
+       {
+        "text": "Team and technology deal"
+       }
+      ]
+     },
+     {
+      "label": "Polyvore",
+      "cells": [
+       {
+        "text": "Outfit collages and shopping"
+       },
+       {
+        "text": "Shut by its buyer, 2018"
+       },
+       {
+        "text": "Bought for its users and traffic"
+       }
+      ]
+     },
+     {
+      "label": "tbh",
+      "cells": [
+       {
+        "text": "Anonymous compliments for teens"
+       },
+       {
+        "text": "Shut by Facebook, 2018"
+       },
+       {
+        "text": "Low usage"
+       }
+      ]
+     },
+     {
+      "label": "Gas",
+      "cells": [
+       {
+        "text": "Anonymous compliments for teens"
+       },
+       {
+        "text": "Shut by Discord, 2023"
+       },
+       {
+        "text": "Bought mainly for the team"
+       }
+      ]
+     },
+     {
+      "label": "NGL",
+      "cells": [
+       {
+        "text": "Anonymous questions"
+       },
+       {
+        "text": "FTC order, 2024"
+       },
+       {
+        "text": "Minors, fake messages, paid reveals"
+       }
+      ]
+     },
+     {
+      "label": "BeReal",
+      "cells": [
+       {
+        "text": "Daily photo with friends"
+       },
+       {
+        "text": "Sold to Voodoo, 2024"
+       },
+       {
+        "text": "Faded, kept a daily core"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "b5",
+   "role": "backup",
+   "section_id": "6",
+   "status": "drafted",
+   "backup_of": "5a1",
+   "lead_message": {
+    "prefix": "BACKUP:",
+    "text": "Revenue benchmarks behind the money section, by model"
+   },
+   "message_type": "item",
+   "archetype": "data-table",
+   "unit_line": "**Revenue and cost benchmarks**, latest available",
+   "body": {
+    "kind": "table",
+    "table_type": "comparison",
+    "columns": [
+     "Benchmark",
+     "What it measures"
+    ],
+    "rows": [
+     {
+      "label": "Ads, Pinterest",
+      "cells": [
+       {
+        "point": {
+         "placeholder": true,
+         "label": "Pinterest revenue per monthly user, US and Canada, one quarter"
+        }
+       },
+       {
+        "text": "Revenue per monthly user, US and Canada, one quarter"
+       }
+      ]
+     },
+     {
+      "label": "Ads, Snapchat",
+      "cells": [
+       {
+        "point": {
+         "placeholder": true,
+         "label": "Snap revenue per daily user, North America, one quarter"
+        }
+       },
+       {
+        "text": "Revenue per daily user, North America, one quarter"
+       }
+      ]
+     },
+     {
+      "label": "Shop links",
+      "highlight": true,
+      "cells": [
+       {
+        "point": {
+         "placeholder": true,
+         "label": "Amazon Associates commission on apparel (US)"
+        }
+       },
+       {
+        "text": "Amazon commission on apparel"
+       }
+      ]
+     },
+     {
+      "label": "Subscription",
+      "cells": [
+       {
+        "point": {
+         "placeholder": true,
+         "label": "Median share of installs paying by day 35, freemium subscription apps"
+        }
+       },
+       {
+        "text": "Median installs paying by day 35, freemium apps"
+       }
+      ]
+     },
+     {
+      "label": "Paid install",
+      "cells": [
+       {
+        "point": {
+         "placeholder": true,
+         "label": "Average cost per paid install, North American e-commerce apps"
+        }
+       },
+       {
+        "text": "Average cost, North American e-commerce apps"
+       }
+      ]
+     },
+     {
+      "label": "Hosting",
+      "cells": [
+       {
+        "point": {
+         "data_ref": "vpro"
+        }
+       },
+       {
+        "text": "Vercel Pro seat a month; free plan bars commercial use"
+       }
+      ]
+     }
+    ]
+   },
+   "sticker": "ILLUSTRATIVE — DATA NEEDED",
+   "data_requirements": [
+    {
+     "id": "r-b5-0",
+     "description": "Pinterest revenue per monthly user, US and Canada, one quarter: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-b5-1",
+     "description": "Snap revenue per daily user, North America, one quarter: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-b5-2",
+     "description": "Amazon Associates commission on apparel (US): re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-b5-3",
+     "description": "Median share of installs paying by day 35, freemium subscription apps: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    },
+    {
+     "id": "r-b5-4",
+     "description": "Average cost per paid install, North American e-commerce apps: re-check on its source page before use",
+     "candidate_sources": [
+      "Source page listed in the workbook; host must be allowed in the environment"
+     ],
+     "status": "needed"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "role": "end_page",
+   "status": "filled"
+  }
+ ],
+ "data_points": [
+  {
+   "id": "v",
+   "slide_id": "2c1",
+   "label": "Jury votes a fit needs before it shows a verdict at launch",
+   "value": 10,
+   "unit": "votes",
+   "period": "Launch 2027",
+   "source_id": "u2",
+   "locator": "Checkpoint 4 answer",
+   "range": {
+    "low": 5,
+    "high": 20,
+    "basis": "Photofeeler-style reliability tiers: rough 10+, standard 20+; 5 = early verdict"
+   }
+  },
+  {
+   "id": "tgt",
+   "slide_id": "2c1",
+   "label": "Target minutes from upload to verdict at peak",
+   "value": 10,
+   "unit": "minutes",
+   "period": "Launch 2027",
+   "source_id": "u2",
+   "locator": "Checkpoint 3 and 4: target in this document"
+  },
+  {
+   "id": "ballot",
+   "slide_id": "L2",
+   "label": "Looks each juror rates per ballot",
+   "value": 10,
+   "unit": "looks",
+   "period": "Current build",
+   "source_id": "u1",
+   "excerpt": "altText={`Look ${s.idx + 1} of 10. An outfit photographed from the collar down.`}",
+   "locator": "src/jury/ui/Jury.tsx:172 (the ballot API rejects anything short of all ten: src/app/api/jury/ballot/route.ts:22)"
+  },
+  {
+   "id": "bph",
+   "slide_id": "2c1",
+   "label": "Ballots needed in the peak hour for a 10-minute verdict",
+   "value": 60,
+   "unit": "ballots",
+   "period": "Launch 2027",
+   "source_id": "s0",
+   "derived_from": [
+    "v",
+    "tgt"
+   ],
+   "formula": "votes per verdict ÷ target minutes × 60 minutes",
+   "calc": "v / tgt * 60",
+   "estimate": true,
+   "assumptions": [
+    "Each new ballot gives one vote to each of the oldest open fits, so a fit needs one ballot per vote",
+    "Posters rate before they post, as the Blind Jury already requires",
+    "No fake or paid jurors"
+   ]
+  },
+  {
+   "id": "peak",
+   "slide_id": "2c1",
+   "label": "Share of a day's posts made in the busiest hour",
+   "value": 0.2,
+   "unit": "%",
+   "period": "Launch 2027",
+   "source_id": "u3",
+   "locator": "Planning assumption",
+   "range": {
+    "low": 0.15,
+    "high": 0.3,
+    "basis": "assumption: evenly spread over about seven active hours, to a sharp morning peak"
+   }
+  },
+  {
+   "id": "ppd",
+   "slide_id": "2c1",
+   "label": "Fits posted per active poster per day",
+   "value": 1,
+   "unit": "posts",
+   "period": "Launch 2027",
+   "source_id": "u3",
+   "locator": "Planning assumption",
+   "range": {
+    "low": 0.5,
+    "high": 1,
+    "basis": "assumption: every other day to daily"
+   }
+  },
+  {
+   "id": "dap",
+   "slide_id": "2c1",
+   "label": "Daily active posters needed for verdicts within 10 minutes",
+   "value": 300,
+   "unit": "people",
+   "period": "Launch 2027",
+   "source_id": "s0",
+   "derived_from": [
+    "bph",
+    "peak",
+    "ppd"
+   ],
+   "formula": "ballots in the peak hour ÷ (peak-hour share × posts per poster per day)",
+   "calc": "bph / (peak * ppd)",
+   "estimate": true,
+   "assumptions": [
+    "Inputs as listed; ranges in the appendix"
+   ],
+   "range": {
+    "low": 100,
+    "high": 1600,
+    "basis": "each driver across its range (appendix)"
+   }
+  },
+  {
+   "id": "gv",
+   "slide_id": "3b1",
+   "label": "Google Cloud Vision SafeSearch price, 1,001 to 5 million images a month",
+   "value": 1.5,
+   "unit": "$",
+   "period": "Dec 2026",
+   "source_id": "gvis",
+   "excerpt": "Safe Search (explicit content) Detection 0 count to 1,000 count $0.00 (Free) 1,000 count to 5,000,000 count $1.50 5,000,000 count and above $0.60",
+   "locator": "Pricing table, per 1,000 units",
+   "definition": "$ per 1,000 images",
+   "verified": {
+    "by": "verifier",
+    "at": "2026-12-21",
+    "result": "match",
+    "note": "page opened during research; excerpt copied from it"
+   }
+  },
+  {
+   "id": "awsi",
+   "slide_id": "3b1",
+   "label": "Amazon Rekognition image moderation price per image, first million a month",
+   "value": 0.001,
+   "unit": "$",
+   "period": "Sep 2026",
+   "source_id": "awsrek",
+   "excerpt": "\"description\" : \"Images Processed: Non Free Tier : 0 - 1000000 images processed per month\" … \"USD\" : \"0.0010000000\"",
+   "locator": "SKU 22JVRTPVPTB5SRD7, USE1-Group2-ImagesProcessed",
+   "verified": {
+    "by": "verifier",
+    "at": "2026-12-21",
+    "result": "match",
+    "note": "page opened during research; excerpt copied from it"
+   }
+  },
+  {
+   "id": "aws",
+   "slide_id": "3b1",
+   "label": "Amazon Rekognition image moderation price per 1,000 images",
+   "value": 1.0,
+   "unit": "$",
+   "period": "Sep 2026",
+   "source_id": "s0",
+   "derived_from": [
+    "awsi"
+   ],
+   "formula": "$0.001 × 1,000",
+   "calc": "awsi * 1000"
+  },
+  {
+   "id": "apl150",
+   "slide_id": "3b1",
+   "label": "Apps Apple stopped from reaching customers for safety issues in a year",
+   "value": 150000,
+   "unit": "count",
+   "period": "2025",
+   "source_id": "applenews",
+   "excerpt": "Last year, we prevented over 150K apps with safety issues from reaching customers and terminated over 193K developer accounts for engaging in fraud and abuse.",
+   "locator": "News post",
+   "verified": {
+    "by": "verifier",
+    "at": "2026-12-21",
+    "result": "match",
+    "note": "page opened during research; excerpt copied from it"
+   }
+  },
+  {
+   "id": "vpro",
+   "slide_id": "5b1",
+   "label": "Vercel Pro price per developer seat a month",
+   "value": 20,
+   "unit": "$",
+   "period": "Nov 2026",
+   "source_id": "vhobby",
+   "excerpt": "Developer seats cost **$20 per user / month**, while Viewer seats are free",
+   "locator": "Upgrading to Pro, step 4",
+   "verified": {
+    "by": "verifier",
+    "at": "2026-12-21",
+    "result": "match",
+    "note": "page opened during research; excerpt copied from it"
+   }
+  },
+  {
+   "id": "rep24",
+   "slide_id": "6a",
+   "label": "Hours to act on a user report (team target)",
+   "value": 24,
+   "unit": "hours",
+   "period": "2027",
+   "source_id": "u2",
+   "locator": "Plan target"
+  }
+ ],
+ "sources": [
+  {
+   "id": "applenews",
+   "kind": "web",
+   "name": "Strengthening App Review Guidelines against nonconsensual intimate imagery and bait-and-switch apps",
+   "publisher": "Apple",
+   "url": "https://developer.apple.com/news/?id=vvzx6cul",
+   "accessed": "2026-12-21",
+   "published": "2026-10-16",
+   "tier": "T1"
+  },
+  {
+   "id": "awsrek",
+   "kind": "web",
+   "name": "AWS Price List API, Amazon Rekognition, US East",
+   "publisher": "Amazon Web Services",
+   "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRekognition/current/us-east-1/index.json",
+   "accessed": "2026-12-21",
+   "published": "2026-09-11",
+   "tier": "T1"
+  },
+  {
+   "id": "cnbcgas",
+   "kind": "web",
+   "name": "Discord is paying for teens to give each other compliments",
+   "publisher": "CNBC",
+   "url": "https://www.cnbc.com/2023/01/19/discord-is-paying-teens-to-give-each-other-compliments.html",
+   "accessed": "2026-12-21",
+   "published": "2023-01-19",
+   "tier": "T3",
+   "cites": "Discord statement on the acquisition; app-intelligence estimate of user spending"
+  },
+  {
+   "id": "gvis",
+   "kind": "web",
+   "name": "Cloud Vision API pricing",
+   "publisher": "Google Cloud",
+   "url": "https://cloud.google.com/vision/pricing",
+   "accessed": "2026-12-21",
+   "published": "2026",
+   "tier": "T1"
+  },
+  {
+   "id": "npr",
+   "kind": "web",
+   "name": "Instagram users hiding profiles (Mosseri on how teens use Instagram)",
+   "publisher": "NPR",
+   "url": "https://www.npr.org/2024/04/19/1245316400/grid-zero-instagram-users-hiding-profile-privacy",
+   "accessed": "2026-12-21",
+   "published": "2024-04-19",
+   "tier": "T3",
+   "cites": "Adam Mosseri on the 20VC podcast (audio; no transcript published)"
+  },
+  {
+   "id": "pacsun",
+   "kind": "web",
+   "name": "Meet the Drawbridge Generation: Pacsun's second annual Youth Report",
+   "publisher": "Pacsun (PR Newswire)",
+   "url": "https://www.prnewswire.com/news-releases/meet-the-drawbridge-generation-pacsuns-second-annual-youth-report-302874422.html",
+   "accessed": "2026-12-21",
+   "published": "2026-09-10",
+   "tier": "T2"
+  },
+  {
+   "id": "s0",
+   "kind": "derived",
+   "name": "Team analysis of the sources above"
+  },
+  {
+   "id": "u1",
+   "kind": "user_provided",
+   "name": "SNOB repository (Blind Jury and league code)",
+   "input_id": "repo"
+  },
+  {
+   "id": "u2",
+   "kind": "user_provided",
+   "name": "Launch planning choices confirmed by the founder at checkpoint 4",
+   "input_id": "cp4"
+  },
+  {
+   "id": "u3",
+   "kind": "user_provided",
+   "name": "Team planning assumptions for the founder to confirm",
+   "input_id": "assume"
+  },
+  {
+   "id": "vhobby",
+   "kind": "web",
+   "name": "Vercel Hobby plan",
+   "publisher": "Vercel",
+   "url": "https://vercel.com/docs/plans/hobby",
+   "accessed": "2026-12-21",
+   "published": "2026-11-12",
+   "tier": "T1"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "assume",
+   "kind": "qa_answer",
+   "label": "Team planning assumptions, shown to the founder for confirmation",
+   "content": "20% of a day's posts in the busiest hour; one fit per poster per day; 5% of clothing purchases through SNOB links"
+  },
+  {
+   "id": "repo",
+   "kind": "pasted_research",
+   "label": "SNOB repository code",
+   "content": "Blind Jury ballot requires all ten looks (src/app/api/jury/ballot/route.ts:22); jury photos framed from the collar down (src/jury/ui/Jury.tsx:172); league order is the best-three average (src/snob/data/derive.ts:50)"
+  },
+  {
+   "id": "cp4",
+   "kind": "qa_answer",
+   "label": "Choices confirmed by the founder at checkpoint 4",
+   "content": "Accept campus-first answer; 10 jury votes per verdict at launch; verdict target 10 minutes; report target 24 hours"
+  }
+ ]
+}
