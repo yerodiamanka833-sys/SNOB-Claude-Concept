@@ -1,9 +1,16 @@
 "use client";
+/**
+ * The critic's breakdown, shared by the reveal and the review sheets:
+ * the photo with calm callouts pinned to the garments, the box score as an
+ * inset grouped list, and the critic's notes (the critic's own punchline in
+ * Bodoni italic, everything else in the system face).
+ */
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { Fit } from "../data/fits";
 import { CATEGORIES, SECTION_TITLES, type Critique, type Intensity } from "../data/critic";
-import { FitImg, Label, Swatches } from "../components/Bits";
+import { FitImg } from "../components/Bits";
+import { springs } from "../apple/motion";
 
 /** Measure a box that fits `ratio` (w/h) inside the parent. */
 export function useContain(ratio: number) {
@@ -27,30 +34,12 @@ export function useContain(ratio: number) {
   return [ref, size] as const;
 }
 
-/* ───────── Red-pen markup on the photo ───────── */
+const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-function penEllipse(cx: number, cy: number, rx: number, ry: number, seed = 1) {
-  const pts: string[] = [];
-  const turns = 1.12;
-  const rot = (-7 + (seed % 5)) * (Math.PI / 180);
-  for (let i = 0; i <= 72; i++) {
-    const t = -0.6 + (i / 72) * Math.PI * 2 * turns;
-    const wob = 1 + 0.035 * Math.sin(t * 3 + seed) + (i / 72) * 0.06;
-    const x = Math.cos(t) * rx * wob;
-    const y = Math.sin(t) * ry * wob;
-    pts.push(`${(cx + x * Math.cos(rot) - y * Math.sin(rot)).toFixed(1)},${(cy + x * Math.sin(rot) + y * Math.cos(rot)).toFixed(1)}`);
-  }
-  return "M" + pts.join(" L");
-}
-function penSquiggle(x1: number, x2: number, y: number, amp: number) {
-  const pts: string[] = [];
-  const n = 28;
-  for (let i = 0; i <= n; i++) {
-    const x = x1 + ((x2 - x1) * i) / n;
-    pts.push(`${x.toFixed(1)},${(y + Math.sin(i * 1.3) * amp).toFixed(1)}`);
-  }
-  return "M" + pts.join(" L");
-}
+/* ───────── The photo, with callouts pinned to the garments ───────── */
+
+type Callout = { key: string; x: number; y: number; title: string; label: string; strong: boolean };
 
 export function MarkedPhoto({ fit, maxHeight = 520, showWeak = true, delay = 0.3 }: { fit: Fit; maxHeight?: number; showWeak?: boolean; delay?: number }) {
   const reduce = useReducedMotion();
@@ -58,109 +47,118 @@ export function MarkedPhoto({ fit, maxHeight = 520, showWeak = true, delay = 0.3
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const W = fit.w || 600;
   const H = fit.h || 900;
-  const s = fit.standoutIdx != null ? fit.garments[fit.standoutIdx] : null;
-  const wk = showWeak && fit.weaknessIdx != null && fit.weaknessIdx !== fit.standoutIdx ? fit.garments[fit.weaknessIdx] : null;
-  const ring = useMemo(() => {
-    if (!s) return null;
+  const s = fit.standoutIdx != null ? fit.garments?.[fit.standoutIdx] : undefined;
+  const wk = showWeak && fit.weaknessIdx != null && fit.weaknessIdx !== fit.standoutIdx ? fit.garments?.[fit.weaknessIdx] : undefined;
+
+  // Pins sit on the garment itself (never the body): wide boxes (open jackets, coats) are pinned off-centre,
+  // toward a panel or lapel rather than whatever shows between them; the weak piece is pinned near its hem.
+  const pinX = (x: number, w: number) => clamp(w > 0.4 ? x + w * 0.28 : x + w / 2, 0.08, 0.92);
+  const callouts: Callout[] = [];
+  if (s) {
     const [x, y, w, h] = s.box;
-    return penEllipse((x + w / 2) * W, (y + h / 2) * H, (w / 2) * W * 1.18 + 14, (h / 2) * H * 1.12 + 12, s.label.length);
-  }, [s, W, H]);
-  const squig = useMemo(() => {
-    if (!wk) return null;
+    callouts.push({ key: "s", x: pinX(x, w), y: clamp(y + h * 0.45, 0.06, 0.94), title: "Carried it", label: cap(s.label), strong: true });
+  }
+  if (wk) {
     const [x, y, w, h] = wk.box;
-    // Underline the garment itself (inside its box, near the hem), never the body below it.
-    return penSquiggle((x + w * 0.1) * W, (x + w * 0.9) * W, (y + h * 0.84) * H, 6);
-  }, [wk, W, H]);
-  const sLabelLeft = s ? s.box[0] + s.box[2] / 2 > 0.5 : false;
+    let py = clamp(y + h * 0.75, 0.06, 0.94);
+    const other = callouts[0];
+    if (other && Math.abs(py - other.y) < 0.09) py = other.y < 0.85 ? Math.min(0.94, other.y + 0.09) : other.y - 0.09;
+    callouts.push({ key: "w", x: pinX(x, w), y: py, title: "Hmm.", label: cap(wk.label), strong: false });
+  }
+
   return (
-    <div ref={ref} className="relative mx-auto" style={{ aspectRatio: `${W}/${H}`, maxHeight, maxWidth: "100%", height: "auto", width: `min(100%, ${(maxHeight * W) / H}px)` }}>
-      <FitImg fit={fit} className="absolute inset-0 w-full h-full" />
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 w-full h-full overflow-visible pointer-events-none" aria-hidden>
-        {ring && (
-          <motion.path
-            d={ring}
-            fill="none"
-            stroke="var(--flare)"
-            strokeWidth={3}
-            vectorEffect="non-scaling-stroke"
-            strokeLinecap="round"
-            initial={{ pathLength: reduce ? 1 : 0 }}
-            animate={inView ? { pathLength: 1 } : undefined}
-            transition={{ duration: reduce ? 0 : 0.9, delay, ease: [0.5, 0, 0.3, 1] }}
-          />
-        )}
-        {squig && (
-          <motion.path
-            d={squig}
-            fill="none"
-            stroke="var(--flare)"
-            strokeWidth={2.5}
-            vectorEffect="non-scaling-stroke"
-            strokeLinecap="round"
-            initial={{ pathLength: reduce ? 1 : 0 }}
-            animate={inView ? { pathLength: 1 } : undefined}
-            transition={{ duration: reduce ? 0 : 0.6, delay: delay + 0.9, ease: "easeOut" }}
-          />
-        )}
-      </svg>
-      {s && (
-        <motion.div
-          className="absolute t-critic text-[19px] text-flare whitespace-nowrap drop-shadow-[0_1px_6px_rgba(0,0,0,.35)]"
-          style={{
-            top: `${Math.max(2, (s.box[1] + s.box[3] / 2) * 100 - 4)}%`,
-            ...(sLabelLeft ? { right: `${(1 - s.box[0]) * 100 + 4}%` } : { left: `${(s.box[0] + s.box[2]) * 100 + 4}%` }),
-          }}
-          initial={{ opacity: 0, y: 6 }}
-          animate={inView ? { opacity: 1, y: 0 } : undefined}
-          transition={{ delay: delay + 0.8 }}
-        >
-          {sLabelLeft ? "carried it →" : "← carried it"}
-        </motion.div>
-      )}
-      {wk && (
-        <motion.div
-          className="absolute t-critic text-[17px] text-flare whitespace-nowrap drop-shadow-[0_1px_6px_rgba(0,0,0,.35)]"
-          style={{ top: `${Math.min(94, (wk.box[1] + wk.box[3] * 0.84) * 100 + 1.5)}%`, left: `${Math.max(2, (wk.box[0] + wk.box[2] * 0.1) * 100)}%` }}
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : undefined}
-          transition={{ delay: delay + 1.5 }}
-        >
-          hmm.
-        </motion.div>
-      )}
+    <div
+      ref={ref}
+      className="relative mx-auto"
+      style={{ aspectRatio: `${W}/${H}`, maxHeight, maxWidth: "100%", height: "auto", width: `min(100%, ${(maxHeight * W) / H}px)` }}
+    >
+      <div className="absolute inset-0 rounded-[22px] overflow-hidden" style={{ backgroundColor: fit.palette?.[1] ?? "var(--card)" }}>
+        <FitImg fit={fit} className="absolute inset-0 w-full h-full" />
+      </div>
+      {callouts.map((c, i) => {
+        const leftSide = c.x > 0.5; // capsule goes where there is more room
+        const d = delay + i * 0.18;
+        return (
+          <div key={c.key} className="absolute inset-0 pointer-events-none">
+            {/* the pin */}
+            <motion.span
+              aria-hidden
+              className="absolute w-4 h-4 -ml-2 -mt-2 rounded-full bg-white grid place-items-center shadow-[0_1px_4px_rgb(0_0_0/0.35),0_0_0_0.5px_rgb(0_0_0/0.12)]"
+              style={{ left: `${c.x * 100}%`, top: `${c.y * 100}%` }}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.3 }}
+              animate={inView ? { opacity: 1, scale: 1 } : undefined}
+              transition={reduce ? { duration: 0.2, delay: d } : { ...springs.snappy, delay: d }}
+            >
+              <span className="w-2 h-2 rounded-full" style={{ background: c.strong ? "var(--tint)" : "var(--label-3)" }} />
+            </motion.span>
+            {/* the capsule, beside the pin */}
+            <div
+              className="absolute -translate-y-1/2 flex"
+              style={{
+                top: `${c.y * 100}%`,
+                ...(leftSide ? { right: `calc(${(1 - c.x) * 100}% + 14px)`, justifyContent: "flex-end" } : { left: `calc(${c.x * 100}% + 14px)` }),
+                maxWidth: `calc(${(leftSide ? c.x : 1 - c.x) * 100}% - 20px)`,
+              }}
+            >
+              <motion.div
+                className={`material-thick material-edge rounded-[14px] pl-3 pr-3 py-[5px] flex flex-col min-w-0 max-w-full ${leftSide ? "items-end text-right" : ""}`}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, filter: "blur(6px)" }}
+                animate={inView ? { opacity: 1, scale: 1, filter: "blur(0px)" } : undefined}
+                transition={reduce ? { duration: 0.2, delay: d + 0.1 } : { ...springs.ui, delay: d + 0.1 }}
+                style={{ transformOrigin: leftSide ? "100% 50%" : "0% 50%" }}
+              >
+                <span className="t-footnote font-semibold text-label whitespace-nowrap">{c.title}</span>
+                <span className="t-caption-1 text-label-2 truncate max-w-full">{c.label}</span>
+              </motion.div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
 
-/* ───────── Box score ───────── */
+/* ───────── Box score: an inset grouped list ───────── */
 
 export function BoxScore({ cats }: { cats: Critique["cats"] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduce = useReducedMotion();
-  const max = Math.max(...Object.values(cats));
-  const min = Math.min(...Object.values(cats));
+  const values = Object.values(cats);
+  const max = Math.max(...values);
+  const min = Math.min(...values);
   return (
-    <div ref={ref} className="flex flex-col">
+    <div ref={ref} className="rounded-[18px] bg-card overflow-hidden" role="list" aria-label="Box score">
       {CATEGORIES.map((c, i) => {
         const v = cats[c.id];
         const hi = v === max;
-        const lo = v === min;
+        const lo = v === min && !hi;
+        const last = i === CATEGORIES.length - 1;
         return (
-          <div key={c.id} className="flex items-center gap-4 py-3 border-t border-line">
-            <span className="w-[118px] t-wide text-[12.5px] uppercase tracking-[0.03em]">{c.name}</span>
-            <div className="flex-1 h-[6px] bg-ink-4 relative">
-              <motion.div
-                className={`absolute inset-y-0 left-0 ${hi ? "bg-flare" : "bg-ink"}`}
-                initial={{ width: reduce ? `${v}%` : 0 }}
-                animate={inView ? { width: `${v}%` } : undefined}
-                transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : i * 0.08, ease: [0.2, 0.8, 0.2, 1] }}
-              />
+          <div key={c.id} role="listitem" aria-label={`${c.name}: ${v}${hi ? ", best" : lo ? ", worst" : ""}`} className="pl-4">
+            <div className={`flex items-center gap-3 pr-4 min-h-[48px] py-2 ${last ? "" : "shadow-[inset_0_-0.5px_0_var(--separator)]"}`}>
+              <div className="flex-1 min-w-0 flex items-center gap-2">
+                <span className="t-body text-label truncate">{c.name}</span>
+                {hi && (
+                  <span className="shrink-0 t-caption-2 font-semibold h-[18px] px-1.5 rounded-full inline-flex items-center bg-[color-mix(in_srgb,var(--tint)_18%,transparent)] text-tint-text">
+                    Best
+                  </span>
+                )}
+                {lo && <span className="shrink-0 t-caption-2 font-semibold h-[18px] px-1.5 rounded-full inline-flex items-center bg-fill text-label-2">Worst</span>}
+              </div>
+              <div className="relative shrink-0 w-[84px] h-[6px] rounded-full bg-fill-2 overflow-hidden" aria-hidden>
+                <motion.div
+                  className="absolute inset-0 rounded-full"
+                  style={{ background: hi ? "var(--tint)" : "var(--label-2)" }}
+                  initial={{ x: reduce ? `${v - 100}%` : "-100%" }}
+                  animate={inView ? { x: `${v - 100}%` } : undefined}
+                  transition={reduce ? { duration: 0 } : { ...springs.ui, delay: 0.1 + i * 0.06 }}
+                />
+              </div>
+              <span className={`shrink-0 w-7 text-right t-body font-semibold t-num ${hi ? "text-tint-text" : "text-label"}`} aria-hidden>
+                {v}
+              </span>
             </div>
-            <span className="t-cond text-[24px] w-9 text-right">{v}</span>
-            <span className="t-label w-10 text-ink-3" style={{ fontSize: 9 }}>
-              {hi ? "Best" : lo ? "Worst" : ""}
-            </span>
           </div>
         );
       })}
@@ -172,44 +170,54 @@ export function BoxScore({ cats }: { cats: Critique["cats"] }) {
 
 export function CriticNotes({ c, intensity, fit }: { c: Critique; intensity: Intensity; fit: Fit }) {
   const T = SECTION_TITLES[intensity];
-  const items = [
-    { k: T.carried, v: c.carried, n: "01" },
-    { k: T.held, v: c.held, n: "02" },
-    { k: T.fix, v: c.fix, n: "03" },
-    { k: T.dest, v: c.destination, n: "04" },
+  const notes = [
+    { k: T.carried, v: c.carried },
+    { k: T.held, v: c.held },
+    { k: T.fix, v: c.fix },
   ];
   return (
-    <div className="flex flex-col">
-      {items.map((it) => (
-        <div key={it.n} className="grid grid-cols-[34px_1fr] py-4 border-t border-line">
-          <span className="t-label text-flare pt-1">{it.n}</span>
-          <div>
-            <Label className="mb-1.5">{it.k}</Label>
-            <p className={`${it.n === "04" ? "t-critic text-[21px] leading-[1.15]" : "text-[16.5px] leading-snug font-medium"}`}>{it.v}</p>
-          </div>
-        </div>
-      ))}
-      {fit.garments?.length > 0 && (
-        <div className="grid grid-cols-[34px_1fr] py-4 border-t border-line">
-          <span className="t-label text-flare pt-1">05</span>
-          <div>
-            <Label className="mb-2.5">Identified</Label>
-            <div className="flex flex-col gap-1.5">
-              {fit.garments.map((g, i) => (
-                <div key={i} className="flex items-baseline gap-3 text-[14px]">
-                  <span className="t-wide uppercase text-[12px] tracking-[0.04em] w-[84px] shrink-0">{g.label}</span>
-                  <span className="text-ink-2">{g.detail || "—"}</span>
-                </div>
-              ))}
+    <div className="flex flex-col gap-4">
+      <div className="rounded-[18px] bg-card overflow-hidden">
+        {notes.map((n, i) => (
+          <div key={n.k} className="pl-4">
+            <div className={`pr-4 py-3 ${i < notes.length - 1 ? "shadow-[inset_0_-0.5px_0_var(--separator)]" : ""}`}>
+              <div className="t-footnote font-semibold text-label-2">{n.k}</div>
+              <p className="t-body text-label mt-0.5">{n.v}</p>
             </div>
-            {fit.palette?.length > 0 && (
-              <div className="flex items-center gap-3 mt-4">
-                <Swatches colors={fit.palette} size={18} />
-                <span className="t-label text-ink-3">Palette</span>
-              </div>
-            )}
           </div>
-        </div>
+        ))}
+      </div>
+
+      {/* the critic's own punchline: the one place Bodoni speaks here */}
+      <figure className="rounded-[18px] bg-card px-4 pt-3 pb-4">
+        <figcaption className="t-footnote font-semibold text-label-2">{T.dest}</figcaption>
+        <blockquote className="t-critic text-[1.5rem] leading-[1.16] text-label mt-1.5">{c.destination}</blockquote>
+      </figure>
+
+      {fit.garments?.length > 0 && (
+        <section>
+          <h4 className="t-headline text-label px-1 pb-2 pt-2">Identified</h4>
+          <div className="rounded-[18px] bg-card overflow-hidden">
+            {fit.garments.map((g, i) => (
+              <div key={i} className="pl-4">
+                <div className="flex items-center gap-3 pr-4 min-h-[44px] py-2 shadow-[inset_0_-0.5px_0_var(--separator)]">
+                  <span className="t-body text-label shrink-0">{cap(g.label)}</span>
+                  <span className="flex-1 min-w-0 text-right t-subhead text-label-2 truncate">{g.detail}</span>
+                </div>
+              </div>
+            ))}
+            {fit.palette?.length > 0 ? (
+              <div className="flex items-center gap-3 pl-4 pr-4 min-h-[44px] py-2">
+                <span className="t-body text-label flex-1">Palette</span>
+                <span className="flex items-center -space-x-1" aria-label={`Palette: ${fit.palette.join(", ")}`} role="img">
+                  {fit.palette.map((col, i) => (
+                    <span key={i} className="w-5 h-5 rounded-full shadow-[0_0_0_2px_var(--card),inset_0_0_0_0.5px_rgb(0_0_0/0.18)]" style={{ background: col }} />
+                  ))}
+                </span>
+              </div>
+            ) : null}
+          </div>
+        </section>
       )}
     </div>
   );

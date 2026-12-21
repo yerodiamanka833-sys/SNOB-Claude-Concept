@@ -1,4 +1,4 @@
-import { clamp, hash, pick, rng } from "../lib/rand";
+import { clamp, hash, rng } from "../lib/rand";
 import type { Fit } from "./fits";
 
 export type Intensity = "supportive" | "honest" | "ruthless";
@@ -233,7 +233,7 @@ export function critique(fit: Fit, score: number, intensity: Intensity, seed = f
   const weakness = fit.weakness || "the proportions between top and bottom";
   let carried = cap(end(standout));
   let held = cap(end(weakness));
-  let fix = cap(end(fit.fix || "Commit to one hero piece and let everything else support it"));
+  const fix = cap(end(fit.fix || "Commit to one hero piece and let everything else support it"));
   if (intensity === "ruthless") {
     carried = cap(end(standout)) + " Barely.";
     held = cap(end(weakness)) + " Obviously.";

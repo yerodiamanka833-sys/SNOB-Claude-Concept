@@ -62,9 +62,11 @@ export class VelocityTracker {
   reset() {
     this.samples = [];
   }
+  /** px/s over the last 100ms; 0 if the pointer has been still for 40ms (a held finger throws nothing) */
   get velocity() {
     const s = this.samples;
     if (s.length < 2) return 0;
+    if (performance.now() - s[s.length - 1].t > 40) return 0;
     const a = s[0];
     const b = s[s.length - 1];
     const dt = (b.t - a.t) / 1000;

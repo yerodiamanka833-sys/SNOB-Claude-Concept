@@ -60,7 +60,7 @@ export function Ring({
             strokeDasharray={c}
             initial={{ strokeDashoffset: reduce ? c * (1 - value / 100) : c }}
             animate={{ strokeDashoffset: c * (1 - Math.max(0, Math.min(100, value)) / 100) }}
-            transition={{ duration: reduce ? 0 : duration, delay, ease: [0.2, 0.8, 0.2, 1] }}
+            transition={reduce ? { duration: 0 } : { type: "spring", visualDuration: duration * 0.7, bounce: 0, delay }}
           />
         )}
       </svg>

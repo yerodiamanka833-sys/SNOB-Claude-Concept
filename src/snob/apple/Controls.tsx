@@ -36,7 +36,7 @@ export function Button({
 }) {
   const v: Record<string, string> = {
     filled: "bg-tint text-on-tint",
-    tinted: "bg-[color-mix(in_srgb,var(--tint)_16%,transparent)] text-tint-text",
+    tinted: "bg-card text-tint-text",
     gray: "bg-fill text-label",
     plain: "bg-transparent text-tint-text",
     ink: "bg-label text-bg",

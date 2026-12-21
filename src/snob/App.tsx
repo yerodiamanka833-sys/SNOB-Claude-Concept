@@ -30,13 +30,11 @@ const TABS: { id: Tab; label: string; icon: typeof SToday }[] = [
 export default function App({ framed }: { framed: boolean }) {
   const s = useSnob();
   const ui = useUI();
-  const [hydrated, setHydrated] = useState(false);
+  const [hydrated, setHydrated] = useState(() => useSnob.persist.hasHydrated());
   const [visited, setVisited] = useState<Record<Tab, boolean>>({ today: true, ranks: false, judge: false, you: false });
 
   useEffect(() => {
-    const un = useSnob.persist.onFinishHydration(() => setHydrated(true));
-    if (useSnob.persist.hasHydrated()) setHydrated(true);
-    return un;
+    return useSnob.persist.onFinishHydration(() => setHydrated(true));
   }, []);
 
   // Powder only — make sure no stale "dark" from an old session sticks.
@@ -49,7 +47,8 @@ export default function App({ framed }: { framed: boolean }) {
     if (s.submission?.userFit) registerFit(s.submission.userFit);
   }, [s.submission]);
 
-  useEffect(() => setVisited((v) => ({ ...v, [s.tab]: true })), [s.tab]);
+  // mount a tab's screen the first time it is opened (adjusting state during render, not in an effect)
+  if (!visited[s.tab]) setVisited((v) => ({ ...v, [s.tab]: true }));
 
   // The simulated jury returns a verdict ~14s after an appeal is filed (survives reloads).
   const appeal = s.submission?.appeal;
@@ -76,7 +75,7 @@ export default function App({ framed }: { framed: boolean }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="absolute inset-0 overflow-hidden bg-bg text-ink" id="snob-app" style={{ containerType: "inline-size" }}>
-        {framed && <StatusBar dark={s.tab === "judge"} />}
+        {framed && <StatusBar dark={s.tab === "judge" || ui.capture || ui.recap} />}
 
         <Stage>
           {/* Screens stay mounted so each keeps its scroll position; tabs switch instantly, as on iOS */}
